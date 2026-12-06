@@ -1,0 +1,6 @@
+# Smoke: fastest possible correctness check (seconds on CPU). Not for results.
+protein: { esm2_model: esm2_t6_8M_UR50D, freeze: true, transformer_block: false }
+model: { proj_dim: 32, classifier_hidden: 32 }
+training: { epochs: 1, batch_size: 8, num_workers: 0 }
+curriculum: { enabled: false }
+_note: "Tiny toy run to prove the pipeline wires together end-to-end."

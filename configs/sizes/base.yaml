@@ -1,0 +1,4 @@
+# Base: main GPU experiments (the reproduction target scale).
+protein: { esm2_model: esm2_t33_650M_UR50D, freeze: true }
+model: { proj_dim: 256, classifier_hidden: 512 }
+training: { epochs: 50, batch_size: 64, mixed_precision: true }

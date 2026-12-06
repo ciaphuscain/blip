@@ -1,0 +1,31 @@
+# Development Roadmap
+
+Incremental cycle: **Investigate → Specify → Design → Implement → Test →
+Measure → Diagnose → Improve → Document → Reassess.** Each milestone exits on an
+*evidence* gate, not "code runs."
+
+| Milestone | Deliverable | Exit criterion | Depends on |
+|---|---|---|---|
+| **M0** ✅ | Spec, literature review, assumption register, repo skeleton, device mgmt, configs, ADRs, compute feasibility | Scope + foundational assumptions clear; CPU suite green | — |
+| **M1** | Prediction data pipeline, molecular + protein standardization, label-quality report, **leakage audit**, frozen manifests, all split definitions | Data + evaluation partitions reproducible & leakage-audited | M0 |
+| **M2** | Reproduce ESP-DTI baseline (Wu et al., AAAI-26) incl. PSS curriculum; training config; reproduction comparison; failure analysis | Baseline understood & reproduced to the extent possible; gaps documented | M1, reference repo |
+| **M3** | ESP-DTI-BLIP: encoder experiments, contrastive baseline, cross-attention, ITM matching, ablations, cold/cross-domain eval, calibration/uncertainty | Evidence for/against each added component under cold splits | M2 |
+| **M4** | Structural data ingestion, protein/ligand prep, pocket extraction, quality filtering, leakage-controlled splits | Structural training examples reproducible & valid | M1 |
+| **M5** | Molecular representation, pocket encoder, initial generative model, training + sampling, reconstruction, baseline eval | Model produces measurable, evaluated 3D structures | M4 |
+| **M6** | Improved conditional generation; diffusion vs flow-matching; equivariance + stereochemistry tests; conditionality + generalization experiments | Improvements supported by held-out evidence; **genuine pocket conditioning shown** | M5 |
+| **M7** | ESP-DTI-Eval: chemical validation, validated docking protocol, ADMET, synthetic feasibility, optional MD, independent ranking | Evaluator reproducible; limitations documented; docking validated before ranking | M4 (+M3 signal) |
+| **M8** | Formal interfaces, integrated generate→evaluate workflow, candidate reports, end-to-end tests, provenance | Pipeline runs without hiding invalid candidates/failures | M3, M6, M7 |
+| **M9** | Baseline comparisons, ablations, generalization, uncertainty, external validation, CPU/GPU perf reports | Every important claim has supporting evidence | M8 |
+| **M10** | Research report, diagrams, dataset docs, configs, reproduction guide, model cards, limitations, demo | Another researcher can reproduce & critically assess | M9 |
+
+## Priority ordering (P0 first)
+
+1. Data quality & leakage control (M1) — **P0**
+2. Baseline reproduction (M2) — P0
+3. BLIP extension experiments (M3) — P1
+4. Structural generation baseline (M4–M5) — P1
+5. Independent evaluation (M7) — P1
+6. Integration (M8) — P2
+7. External validation (M9) — P2
+
+Deferred (not now): MLflow/Optuna infra, multi-GPU, Eval→Gen feedback loop.

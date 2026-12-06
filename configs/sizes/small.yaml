@@ -1,0 +1,4 @@
+# Small: serious CPU experiments / GPU development.
+protein: { esm2_model: esm2_t12_35M_UR50D, freeze: true }
+model: { proj_dim: 128, classifier_hidden: 256 }
+training: { epochs: 20, batch_size: 32 }

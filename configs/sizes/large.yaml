@@ -1,0 +1,4 @@
+# Large: optional larger GPU experiments (partial ESM fine-tuning).
+protein: { esm2_model: esm2_t33_650M_UR50D, freeze: false }
+model: { proj_dim: 512, classifier_hidden: 1024 }
+training: { epochs: 80, batch_size: 32, mixed_precision: true, grad_accum_steps: 2 }

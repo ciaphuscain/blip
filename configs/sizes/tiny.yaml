@@ -1,0 +1,4 @@
+# Tiny: CPU debugging / small experiments.
+protein: { esm2_model: esm2_t6_8M_UR50D, freeze: true }
+model: { proj_dim: 64, classifier_hidden: 128 }
+training: { epochs: 5, batch_size: 16, num_workers: 2 }

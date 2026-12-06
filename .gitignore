@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# Testing / tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Data & artifacts (tracked only via manifests/splits, never raw bytes)
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+experiments/*
+!experiments/.gitkeep
+
+# Embedding caches (ESM-2 / ChemBERTa outputs cached to disk)
+*.lmdb
+*.h5
+*.npy
+*.npz
+cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store

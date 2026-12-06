@@ -1,0 +1,82 @@
+# ESP-DTI default configuration.
+# Size profiles in configs/sizes/*.yaml override the model/training blocks.
+# Values marked UNSPECIFIED-IN-PAPER are reproduction gaps for the ESP-DTI
+# baseline (Wu et al., AAAI-26) and must be swept, not invented.
+
+size: base
+seed: 42
+device: auto            # auto | cpu | cuda | cuda:<idx> | mps
+
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  manifests: data/manifests
+  splits: data/splits
+  checkpoints: checkpoints
+  experiments: experiments
+
+data:
+  dataset: human        # human | celegans | biosnap | bindingdb
+  split: random         # random | drug_cold | scaffold_cold | target_cold | family | joint_cold | cross_domain
+  # Baseline split ratios (from the paper):
+  #   human/celegans: 80/10/10 ; bindingdb/biosnap: 70/10/20
+  val_fraction: 0.10
+  test_fraction: 0.10
+
+molecular:
+  # Baseline drug encoder = Morgan || MACCS || descriptors (RDKit).
+  morgan_bits: 2048
+  morgan_radius: 2
+  use_maccs: true
+  use_descriptors: true
+  standardize:
+    strip_salts: true
+    normalize_charges: true
+    canonical_tautomer: true     # documented transform; applied before dedup
+    preserve_stereo: true
+
+protein:
+  encoder: esm2
+  esm2_model: esm2_t30_150M_UR50D   # CPU-dev default; base/large use 650M on GPU
+  freeze: true                      # frozen + cached embeddings => CPU-viable
+  pool: mean                        # baseline uses mean pooling over residues
+  transformer_block: true           # baseline adds a self-attn+FFN block on top
+
+model:
+  proj_dim: 256            # k in z = h(x)/||h(x)|| ; baseline value UNSPECIFIED-IN-PAPER
+  classifier_hidden: 512   # 2-layer MLP head
+  temperature_learnable: true
+
+loss:
+  # L_total = L_cls + lambda_clip * L_clip + lambda_contrast * L_contrast
+  lambda_clip: 1.0         # UNSPECIFIED-IN-PAPER -> sweep
+  lambda_contrast: 1.0     # UNSPECIFIED-IN-PAPER -> sweep
+  # Correctness note: vanilla symmetric InfoNCE assumes in-batch non-matches are
+  # true negatives. A protein binds many drugs; investigate multi-positive /
+  # duplicate-aware batching to avoid false-negative contamination.
+  contrastive: infonce
+
+curriculum:
+  # Progressive Sample Selection Strategy (PSS), hard-first.
+  enabled: true
+  alpha_0: 0.90            # initial easy-confidence threshold
+  alpha_min: 0.50          # floor
+  alpha_delta: 0.05        # UNSPECIFIED-IN-PAPER (schedule step) -> sweep
+  recall_beta: 0.50        # recall easy subset when |hard|/|S0| < beta
+
+training:
+  epochs: 50
+  batch_size: 64
+  lr: 0.001                # Adam, from paper
+  optimizer: adam
+  weight_decay: 0.0
+  num_workers: 2
+  mixed_precision: false   # GPU-only; enable per hardware
+  grad_accum_steps: 1
+
+eval:
+  metrics: [auroc, auprc, f1, mcc]
+  calibrate_on: val        # never on test
+
+logging:
+  manifest_dir: experiments
