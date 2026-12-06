@@ -29,3 +29,10 @@ Measure → Diagnose → Improve → Document → Reassess.** Each milestone exi
 7. External validation (M9) — P2
 
 Deferred (not now): MLflow/Optuna infra, multi-GPU, Eval→Gen feedback loop.
+
+## Beyond M10
+
+With GPUs and corpus-scale data available, the forward plan — stronger
+leak-free prediction and a redesign toward usable generation (joint atom–bond
+modeling, stereochemistry, a validated real docking engine), each with go/no-go
+gates — is in [`docs/next-phase-plan.md`](next-phase-plan.md).

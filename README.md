@@ -32,6 +32,7 @@ Read these to assess the project:
 - [`docs/model-cards.md`](docs/model-cards.md) — per-subsystem cards.
 - [`docs/reproduction.md`](docs/reproduction.md) — how to run everything.
 - [`docs/roadmap.md`](docs/roadmap.md) · per-milestone: `docs/experiments/m{1..9}-report.md`.
+- [`docs/next-phase-plan.md`](docs/next-phase-plan.md) — forward plan for stronger prediction + usable generation (with GPUs/data).
 
 Run the whole generate→evaluate stack on synthetic data in seconds (no download):
 
