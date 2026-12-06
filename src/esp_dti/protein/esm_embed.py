@@ -8,24 +8,33 @@ keys; train-only standardization).
 Backend selection and network reality in this environment:
   * fair-esm downloads weights from ``dl.fbaipublicfiles.com``, which is blocked
     here (403 from the egress proxy), so we load ESM-2 from HuggingFace
-    (``facebook/esm2_*``), which is reachable. The model name is normalised to the
-    HF id. Weights are cached by transformers; embeddings are cached by us.
+    (``facebook/esm2_*``). HuggingFace's newer Xet storage host
+    (``cas-server.xethub.hf.co``) is ALSO blocked here, so we set
+    ``HF_HUB_DISABLE_XET=1`` to force the classic (allowed) LFS download path.
+    Weights are cached by transformers; embeddings are cached by us.
   * All compute runs on the resolved device (CPU by default). GPU only changes
-    speed, never whether embeddings exist — consistent with the CPU-mandatory
-    principle.
+    speed and the feasible model size, never whether embeddings exist —
+    consistent with the CPU-mandatory principle. The default is the smallest
+    ESM-2 (``esm2_t6_8M_UR50D``, 320-d) for CPU feasibility; the paper used a
+    larger variant. Pick a bigger model on GPU via ``model_name``.
 
-This module is imported lazily (only when protein_backend="esm"); the CPU smoke
-path uses the simple backend and never touches transformers or the network.
+This module is imported lazily (only when protein_backend="esm"); the simple
+backend never touches transformers or the network.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 from typing import ClassVar
 
 import numpy as np
+
+# HuggingFace Xet storage host is blocked by the egress proxy here; force the
+# classic LFS download path, which is allowed. Set before transformers imports.
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
 # Short name -> HuggingFace id. fair-esm names map to facebook/<name>.
 _HF_IDS = {

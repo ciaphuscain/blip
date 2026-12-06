@@ -1,0 +1,137 @@
+{
+  "dataset": "human-random",
+  "findings": [
+    {
+      "check": "compound_exact",
+      "count": 329,
+      "detail": "shared inchikey between train and test",
+      "examples": [
+        "AAOVKJBEBIDNHE-UHFFFAOYSA-N",
+        "AEMFNILZOJDQLW-QAGGRKNESA-N",
+        "AFSHUZFNMVJNKX-CLFAGFIQSA-N",
+        "AHANXAKGNAKFSK-PDBXOOCHSA-N",
+        "AJTVSSFTXWNIRG-UHFFFAOYSA-N"
+      ],
+      "severity": "EXPECTED"
+    },
+    {
+      "check": "compound_connectivity",
+      "count": 330,
+      "detail": "shared connectivity_key between train and test",
+      "examples": [
+        "AAOVKJBEBIDNHE",
+        "AEMFNILZOJDQLW",
+        "AFSHUZFNMVJNKX",
+        "AHANXAKGNAKFSK",
+        "AJTVSSFTXWNIRG"
+      ],
+      "severity": "EXPECTED"
+    },
+    {
+      "check": "protein_exact",
+      "count": 382,
+      "detail": "shared seq_hash between train and test",
+      "examples": [
+        "003ec3fbbc3acd938bdd51e67f6dd84a4e8d5b6c",
+        "013def6e0f29b7c225fe24a83ca19746cedcb771",
+        "01657adf96dfbee496575bdf9614dcba7dab8b29",
+        "02b81e9527821bda7e5339602fd52df38de36640",
+        "035a8f5a13a59853ea8bf66dde68c7048d8a2fc6"
+      ],
+      "severity": "EXPECTED"
+    },
+    {
+      "check": "scaffold_overlap",
+      "count": 188,
+      "detail": "shared Bemis-Murcko scaffolds",
+      "examples": [
+        "C(/C=C1\\CCCC2CCCC12)=C1CCCCC1",
+        "C(=C(c1ccccc1)c1ccccc1)c1ccccc1",
+        "C(=C\\c1ccccc1)/CN1CCN(C(c2ccccc2)c2ccccc2)CC1",
+        "C(=C\\c1ccccc1)/c1ccccc1",
+        "C1=C2C(CCC3CCCC[C@H]23)C2CCC3CCCCC3[C@H]2C1"
+      ],
+      "severity": "WARN"
+    },
+    {
+      "check": "duplicate_pairs",
+      "count": 90,
+      "detail": "identical (drug,protein) pairs in train and test",
+      "examples": [
+        "AAOVKJBEBIDNHE-UHFFFAOYSA-N||8523b2124f5c6c5159dd48945917ae6d7786b260",
+        "APIXJSLKIYYUKG-UHFFFAOYSA-N||b1ac552de5c7074ff03f25683bbb91f7ec621256",
+        "AQHHHDLHHXJYJD-UHFFFAOYSA-N||99960ad1810e976dfe2bd374fafd7423aaff638a",
+        "BCFGMOOMADDAQU-UHFFFAOYSA-N||07a2d884c6a84a3e484fa71a0278f59f6eb6f87e",
+        "BIIVYFLTOXDAOV-YVEFUNNKSA-N||630d09f6d92b44e5af401f036aa2a697bc8b1d07"
+      ],
+      "severity": "CRITICAL"
+    },
+    {
+      "check": "compound_near_dup",
+      "count": 332,
+      "detail": "test compounds with Tanimoto>=0.9 to a train compound (capped at 2000 uniques/side)",
+      "examples": [
+        {
+          "tanimoto": 1.0,
+          "test": "XHBVYDAKJHETMP-UHFFFAOYSA-N",
+          "train": "XHBVYDAKJHETMP-UHFFFAOYSA-N"
+        },
+        {
+          "tanimoto": 1.0,
+          "test": "HWCCUVUOTVCFDM-UHFFFAOYSA-N",
+          "train": "HWCCUVUOTVCFDM-UHFFFAOYSA-N"
+        },
+        {
+          "tanimoto": 1.0,
+          "test": "MWRBNPKJOOWZPW-NYVOMTAGSA-N",
+          "train": "MWRBNPKJOOWZPW-NYVOMTAGSA-N"
+        },
+        {
+          "tanimoto": 1.0,
+          "test": "RWSXRVCMGQZWBV-WDSKDSINSA-N",
+          "train": "RWSXRVCMGQZWBV-WDSKDSINSA-N"
+        },
+        {
+          "tanimoto": 1.0,
+          "test": "UQFRSHRWRKYNDE-UHFFFAOYSA-N",
+          "train": "UQFRSHRWRKYNDE-UHFFFAOYSA-N"
+        }
+      ],
+      "severity": "EXPECTED"
+    },
+    {
+      "check": "protein_near_homolog",
+      "count": 385,
+      "detail": "test proteins sharing a MinHash-LSH homology cluster with a train protein (approximate; capped at 2000/side; MMseqs2 upgrade pending)",
+      "examples": [
+        {
+          "shared_cluster": 219,
+          "test": "5861ed3ca30854e85b1b81ddcd0caa6814d41f9d"
+        },
+        {
+          "shared_cluster": 42,
+          "test": "630d09f6d92b44e5af401f036aa2a697bc8b1d07"
+        },
+        {
+          "shared_cluster": 51,
+          "test": "b912c0df2b1382a290b9acb418f450cdd6579ee4"
+        },
+        {
+          "shared_cluster": 1226,
+          "test": "48b9ec950ecd1db9ee2b4ea7315b91bc9a68380e"
+        },
+        {
+          "shared_cluster": 194,
+          "test": "e083947bc55f1bef8ed0cf6e4baa6101df13073c"
+        }
+      ],
+      "severity": "EXPECTED"
+    }
+  ],
+  "n_test": 673,
+  "n_train": 5382,
+  "n_val": 673,
+  "passed": false,
+  "protein_identity_method": "approximate (k-mer Jaccard)",
+  "split_type": "random"
+}

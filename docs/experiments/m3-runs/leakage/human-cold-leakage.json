@@ -1,0 +1,125 @@
+{
+  "dataset": "human-cold",
+  "findings": [
+    {
+      "check": "compound_exact",
+      "count": 10,
+      "detail": "shared inchikey between train and test",
+      "examples": [
+        "AZDRQVAHHNSJOQ-UHFFFAOYSA-N",
+        "BDAGIHXWWSANSR-UHFFFAOYSA-N",
+        "KRKNYBCHXYNGOX-UHFFFAOYSA-N",
+        "NBIIXXVUZAFLBC-UHFFFAOYSA-N",
+        "QAOWNCQODCNURD-UHFFFAOYSA-N"
+      ],
+      "severity": "CRITICAL"
+    },
+    {
+      "check": "compound_connectivity",
+      "count": 33,
+      "detail": "shared connectivity_key between train and test",
+      "examples": [
+        "AZDRQVAHHNSJOQ",
+        "BAWFJGJZGIEFAR",
+        "BDAGIHXWWSANSR",
+        "BHTRKEVKTKCXOH",
+        "BNABBHGYYMZMOA"
+      ],
+      "severity": "CRITICAL"
+    },
+    {
+      "check": "protein_exact",
+      "count": 0,
+      "detail": "shared seq_hash between train and test",
+      "examples": [],
+      "severity": "EXPECTED"
+    },
+    {
+      "check": "scaffold_overlap",
+      "count": 49,
+      "detail": "shared Bemis-Murcko scaffolds",
+      "examples": [
+        "C(=C\\c1ccccc1)/c1ccccc1",
+        "C1=C2C(CCC3CCCC[C@@H]23)C2CC[C@H]3CCCCC3[C@H]2C1",
+        "C1=C2C3CCCCC3CCC2C2CCC3CCCCC3C2C1",
+        "C1=C2CCCCC2[C@H]2CCC3CCC[C@H]3[C@@H]2C1",
+        "C1=C2c3cccc4[nH]cc(c34)C[C@H]2NCC1"
+      ],
+      "severity": "WARN"
+    },
+    {
+      "check": "duplicate_pairs",
+      "count": 0,
+      "detail": "identical (drug,protein) pairs in train and test",
+      "examples": [],
+      "severity": "EXPECTED"
+    },
+    {
+      "check": "compound_near_dup",
+      "count": 40,
+      "detail": "test compounds with Tanimoto>=0.9 to a train compound (capped at 2000 uniques/side)",
+      "examples": [
+        {
+          "tanimoto": 1.0,
+          "test": "MPDGHEJMBKOTSU-YKLVYJNSSA-N",
+          "train": "MPDGHEJMBKOTSU-PMTKVOBESA-N"
+        },
+        {
+          "tanimoto": 1.0,
+          "test": "XLYOFNOQVPJJNP-IGMARMGPSA-N",
+          "train": "XLYOFNOQVPJJNP-UHFFFAOYSA-N"
+        },
+        {
+          "tanimoto": 1.0,
+          "test": "QTBSBXVTEAMEQO-UHFFFAOYSA-N",
+          "train": "QTBSBXVTEAMEQO-UHFFFAOYSA-N"
+        },
+        {
+          "tanimoto": 1.0,
+          "test": "JERGUCIJOXJXHF-TVWVXWENSA-N",
+          "train": "JERGUCIJOXJXHF-BZXJGPHVSA-N"
+        },
+        {
+          "tanimoto": 1.0,
+          "test": "MPDGHEJMBKOTSU-AWOGJAJBSA-N",
+          "train": "MPDGHEJMBKOTSU-PMTKVOBESA-N"
+        }
+      ],
+      "severity": "CRITICAL"
+    },
+    {
+      "check": "protein_near_homolog",
+      "count": 6,
+      "detail": "test proteins sharing a MinHash-LSH homology cluster with a train protein (approximate; capped at 2000/side; MMseqs2 upgrade pending)",
+      "examples": [
+        {
+          "shared_cluster": 734,
+          "test": "1af88c32111d4ea341baf43ca765d32b196581d7"
+        },
+        {
+          "shared_cluster": 531,
+          "test": "b25b9032bc8db8ebe9eb1955e79f3e6a0891c2f1"
+        },
+        {
+          "shared_cluster": 917,
+          "test": "b61fc111f35887ad2828aec6d07157f8ed695e1f"
+        },
+        {
+          "shared_cluster": 1116,
+          "test": "f8ae753a53526a9e4d9420684be4511c4d0c0d34"
+        },
+        {
+          "shared_cluster": 349,
+          "test": "27533e6fe54ad360409f63a76484a38e598ef1d7"
+        }
+      ],
+      "severity": "EXPECTED"
+    }
+  ],
+  "n_test": 343,
+  "n_train": 3627,
+  "n_val": 147,
+  "passed": false,
+  "protein_identity_method": "approximate (k-mer Jaccard)",
+  "split_type": "cold:drug_id+target_id"
+}
