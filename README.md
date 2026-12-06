@@ -18,9 +18,17 @@ trainable systems over shared infrastructure:
 
 ## Status
 
-**M0 — research specification + repository skeleton.** No model code yet.
-See [`docs/roadmap.md`](docs/roadmap.md) for milestones and
+**M1 — data engineering + leakage control.** Standardization, splits, and a
+leakage auditor, validated on the real DrugBAN Human benchmark (findings:
+[`docs/experiments/m1-report.md`](docs/experiments/m1-report.md)). No model code
+yet. See [`docs/roadmap.md`](docs/roadmap.md) for milestones and
 [`docs/project-specification.md`](docs/project-specification.md) for scope.
+
+Run the M1 pipeline on a DTI CSV (SMILES/sequence/label columns):
+
+```bash
+python scripts/run_m1.py --input data/raw/human.csv --name human --cross-domain
+```
 
 ## Design invariants
 

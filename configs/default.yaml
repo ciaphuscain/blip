@@ -32,8 +32,10 @@ molecular:
   standardize:
     strip_salts: true
     normalize_charges: true
-    canonical_tautomer: true     # documented transform; applied before dedup
-    preserve_stereo: true
+    canonical_tautomer: false    # OFF by default: RDKit's canonicalizer can strip
+                                 # stereo (observed on alanine). When on, it is
+                                 # skipped per-molecule if it would remove stereo.
+    preserve_stereo: true        # hard invariant; distinct stereoisomers kept apart
 
 protein:
   encoder: esm2

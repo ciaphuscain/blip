@@ -7,7 +7,7 @@ Measure → Diagnose → Improve → Document → Reassess.** Each milestone exi
 | Milestone | Deliverable | Exit criterion | Depends on |
 |---|---|---|---|
 | **M0** ✅ | Spec, literature review, assumption register, repo skeleton, device mgmt, configs, ADRs, compute feasibility | Scope + foundational assumptions clear; CPU suite green | — |
-| **M1** | Prediction data pipeline, molecular + protein standardization, label-quality report, **leakage audit**, frozen manifests, all split definitions | Data + evaluation partitions reproducible & leakage-audited | M0 |
+| **M1** ✅ | Prediction data pipeline, molecular + protein standardization, label-quality report, **leakage audit**, frozen manifests, all split definitions | Data + evaluation partitions reproducible & leakage-audited (validated on DrugBAN Human; 2 certified-clean cold protocols) | M0 |
 | **M2** | Reproduce ESP-DTI baseline (Wu et al., AAAI-26) incl. PSS curriculum; training config; reproduction comparison; failure analysis | Baseline understood & reproduced to the extent possible; gaps documented | M1, reference repo |
 | **M3** | ESP-DTI-BLIP: encoder experiments, contrastive baseline, cross-attention, ITM matching, ablations, cold/cross-domain eval, calibration/uncertainty | Evidence for/against each added component under cold splits | M2 |
 | **M4** | Structural data ingestion, protein/ligand prep, pocket extraction, quality filtering, leakage-controlled splits | Structural training examples reproducible & valid | M1 |

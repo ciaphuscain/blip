@@ -33,6 +33,16 @@ Record every rejected molecule and why. Do not collapse distinct stereoisomers.
 Baseline drug features to reproduce: Morgan (r=2, 2048 bits) ∥ MACCS (167) ∥
 RDKit descriptors. Graph/ChemBERTa features are extension pathways (M3).
 
+**M1 finding — tautomer canonicalization vs. stereochemistry.** RDKit's
+`TautomerEnumerator.Canonicalize` can strip stereochemistry at centers it deems
+tautomer-labile (observed: both alanine enantiomers → `CC(N)C(=O)O`, losing the
+stereocenter). Because "do not collapse stereoisomers" is a hard invariant,
+tautomer canonicalization is **off by default**; when explicitly enabled it is
+applied per-molecule only if it does not remove stereo, and any skip is recorded
+as the flag `tautomer_skipped_stereo_loss`. Dedup therefore uses the full
+(stereo-aware) InChIKey; the connectivity key (InChIKey first block) is used only
+for stereo-insensitive *grouping* in the leakage audit, never to merge records.
+
 ## 3. Protein standardization (M1)
 
 UniProt ID, canonical sequence, species, isoform/construct distinction
