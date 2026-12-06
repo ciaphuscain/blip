@@ -74,3 +74,42 @@ preserved.
 - **Needs experiments:** BLIP cross-attention/ITM benefit; drug encoder choice;
   structural protein pathway; Gen generative family + molecular representation +
   conditioning mechanism; evaluator independence in practice.
+
+## Built system (M10)
+
+What was actually implemented across M1–M9. The evaluator lives in
+`esp_dti.dti_eval` (the M0 `evaluation` package is a redirect stub) and the
+end-to-end workflow in `esp_dti.pipeline` (complementing the typed contracts in
+`esp_dti.integration.interfaces`).
+
+```mermaid
+flowchart TD
+  subgraph D[Data + leakage control]
+    CSV[DrugBAN Human CSV] --> STD[standardize + certified-clean cold splits  M1]
+    PDB[RCSB PDB/SDF] --> ING[parse to prep to pocket to quality to manifest  M4]
+  end
+  STD --> BLIP[ESP-DTI-BLIP: DTI prediction  M2/M3]
+  ING --> GEN[ESP-DTI-Gen: pocket-conditioned 3D generation  M5/M6]
+  GEN -->|coords + atom types| DEC[valence-aware decoder]
+  DEC --> EVAL[ESP-DTI-Eval: chem / SA / ADMET / docking  M7]
+  ING -->|pocket geometry| EVAL
+  EVAL --> RANK[transparent ranking]
+  GEN -.-> PIPE[pipeline: generate to evaluate + provenance  M8]
+  EVAL -.-> PIPE
+  PIPE --> REP[candidate reports JSON + Markdown]
+```
+
+Candidate flow through the pipeline, including the places where honesty is
+enforced (invalid kept, docking gated):
+
+```mermaid
+flowchart LR
+  S[generated sample: coords + types] --> DD{decode to valid graph?}
+  DD -->|valid| C[chem: QED / PAINS / descriptors, then SA, then ADMET]
+  DD -->|invalid / decode fails| X[kept + flagged, ranked last]
+  POSE[pose + pocket geometry] --> VV{docking proxy validated? native-pose recognition}
+  VV -->|yes| DK[pose score enters composite]
+  VV -->|no| EXc[docking excluded + flagged]
+  C --> RR[composite rank over available signals]
+  DK --> RR
+```

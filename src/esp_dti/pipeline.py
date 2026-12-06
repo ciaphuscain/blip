@@ -10,6 +10,12 @@ The generator and evaluator stay decoupled — the generator produces (coords,
 atom-types); the pipeline decodes those to molecules and hands them, plus the
 pocket geometry, to the independent evaluator. Swapping either side only requires
 honoring the small Protocols below.
+
+Relation to `esp_dti.integration.interfaces`: that module holds the formal
+Part-VIII cross-subsystem *data contracts* (BlipPrediction / GenCandidate /
+EvalReport) with full provenance fields. This module is the concrete M8 workflow
+and its serializable report records (`CandidateRecord` / `PocketReport`); the two
+are complementary (contracts vs. runnable pipeline), not competing.
 """
 
 from __future__ import annotations

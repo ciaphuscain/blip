@@ -18,16 +18,25 @@ trainable systems over shared infrastructure:
 
 ## Status
 
-**M1 — data engineering + leakage control.** Standardization, splits, and a
-leakage auditor, validated on the real DrugBAN Human benchmark (findings:
-[`docs/experiments/m1-report.md`](docs/experiments/m1-report.md)). No model code
-yet. See [`docs/roadmap.md`](docs/roadmap.md) for milestones and
-[`docs/project-specification.md`](docs/project-specification.md) for scope.
+**Complete through M10 (CPU).** All three subsystems are built, integrated, and
+evidenced; the full test suite (120 tests) passes CPU-only. Honest headline: this
+is a correct, leakage-controlled, reproducible *method* — not a usable drug
+designer. The structural track runs in a 6-complex memorization regime; corpus
+scale, a real docking engine, and external validation are gated on blocked data
+hosts/tools, not on the code.
 
-Run the M1 pipeline on a DTI CSV (SMILES/sequence/label columns):
+Read these to assess the project:
+
+- [`docs/REPORT.md`](docs/REPORT.md) — research report (methods, results, limits).
+- [`docs/evidence-ledger.md`](docs/evidence-ledger.md) — every claim → its evidence.
+- [`docs/model-cards.md`](docs/model-cards.md) — per-subsystem cards.
+- [`docs/reproduction.md`](docs/reproduction.md) — how to run everything.
+- [`docs/roadmap.md`](docs/roadmap.md) · per-milestone: `docs/experiments/m{1..9}-report.md`.
+
+Run the whole generate→evaluate stack on synthetic data in seconds (no download):
 
 ```bash
-python scripts/run_m1.py --input data/raw/human.csv --name human --cross-domain
+python -I scripts/demo.py
 ```
 
 ## Design invariants
@@ -43,9 +52,9 @@ python scripts/run_m1.py --input data/raw/human.csv --name human --cross-domain
 ## Quick start (CPU-only)
 
 ```bash
-pip install -e .            # core only: numpy, pandas, pyyaml (no CUDA)
+pip install -e ".[ml-cpu]"  # CPU ML stack: numpy, torch (CPU), rdkit, transformers, scipy
 python scripts/show_env.py  # print detected compute environment
-python -m pytest -q         # CPU test suite (passes without torch/rdkit)
+python -m pytest -q         # full suite: 120 passed (CPU-only)
 ```
 
 For the ML stack (torch CPU wheel, RDKit, etc.) see
@@ -58,9 +67,10 @@ For the ML stack (torch CPU wheel, RDKit, etc.) see
 configs/      default.yaml + size profiles (smoke/tiny/small/base/large)
 data/         raw/ processed/ manifests/ splits/  (bytes untracked; manifests versioned)
 docs/         specification, research, datasets, architecture (+ ADRs), experiments
-src/esp_dti/  common/ molecular/ protein/ datasets/ dti_blip/ dti_gen/ evaluation/ integration/
-tests/        CPU-first unit tests
-scripts/      operational scripts
+src/esp_dti/  common/ molecular/ protein/ datasets/ structural/ dti_blip/ dti_gen/
+              dti_eval/ (evaluator) pipeline.py (M8 workflow) integration/ (typed contracts)
+tests/        CPU-first unit tests (120)
+scripts/      run_m1..run_m9 drivers + demo.py (self-contained)
 ```
 
 ## Reference baseline
