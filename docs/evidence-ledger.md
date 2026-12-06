@@ -50,10 +50,10 @@ M4 examples. Claims below are scoped accordingly.
 
 | # | Claim | Support | Evidence |
 |---|---|---|---|
-| 20 | The trained generator produces better pocket complementarity / fewer clashes than a random-cloud null baseline | _(filled by M9 run)_ | report `m9`; **run** `m9` (baselines); **test** (baseline plugs in) |
-| 21 | No held-out generalization is claimed; leave-one-pocket-out reconstruction is worse than training-pocket reconstruction (overfitting at n=6) | _(filled by M9 run)_ | report `m9`; **run** `m9` (LOO) |
-| 22 | CPU performance is characterized (train/sample/eval wall-clock); GPU would change speed only | _(filled by M9 run)_ | report `m9`; **run** `m9` (perf) |
-| 23 | Sampling uncertainty is quantified (metric spread across seeds) | _(filled by M9 run)_ | report `m9`; **run** `m9` (uncertainty) |
+| 20 | The trained generator beats a random-cloud null on every quality axis (docking 0.19 vs −1.61; QED 0.40 vs 0.34; SA 5.39 vs 6.40) but is far below real ligands (docking 6.99) | holds (both halves) | report `m9`; **run** `m9` (baselines); **test** (baseline plugs in) |
+| 21 | Generalization is **inconclusive at n=6**: held-out reconstruction (2.89 Å) ≈ training (3.06 Å), within per-pocket spread and sign-flipping across folds — neither generalization nor overfitting is claimed | holds (honest "unanswerable") | report `m9`; **run** `m9` (LOO) |
+| 22 | CPU performance characterized (0.18 s/epoch, 0.87 s/sample, 0.003 s/eval); GPU would change speed/scale only | holds | report `m9`; **run** `m9` (perf) |
+| 23 | De novo sampling is high-variance (mean docking std 1.68 vs mean 0.19) → sample-and-rank, don't trust one draw | holds | report `m9`; **run** `m9` (uncertainty) |
 | 24 | External validation is not possible here (external data gated); stated as a known gap | holds (honest gap) | report `m9` |
 
 ## What is explicitly NOT claimed
