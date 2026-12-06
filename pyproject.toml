@@ -27,7 +27,8 @@ ml-cpu = [
   "torch>=2.2",
   "rdkit>=2023.9",
   "scikit-learn>=1.3",
-  "biopython>=1.81",
+  "scipy>=1.11",          # pocket KD-tree, structural distance checks (M4)
+  "transformers>=4.40",   # ESM-2 protein backend, esp_dti.protein.esm_embed (M2/M3)
 ]
 # GPU extras: install torch's CUDA build per your hardware (see docs/cpu-setup.md
 # / a future gpu-setup.md). Kept separate so CPU users never see CUDA deps.

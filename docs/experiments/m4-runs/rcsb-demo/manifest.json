@@ -1,0 +1,445 @@
+{
+  "dataset": "rcsb-demo",
+  "hash": "259148cbd6526d6c3daa91975f079970f25367fb",
+  "summary": {
+    "dataset": "rcsb-demo",
+    "n_examples": 6,
+    "n_passed": 6,
+    "n_failed": 0,
+    "n_train": 3,
+    "n_val": 1,
+    "n_test": 2,
+    "split_passed": true,
+    "hash": "259148cbd6526d6c3daa91975f079970f25367fb"
+  },
+  "config": {
+    "cutoff": 8.0,
+    "split_by": "ligand",
+    "quality": {
+      "max_resolution": 3.0,
+      "min_ligand_heavy": 6,
+      "max_ligand_heavy": 70,
+      "min_pocket_residues": 5,
+      "require_known_resolution": false
+    },
+    "ligand_map": {
+      "1IEP": "STI",
+      "3PBL": "ETQ",
+      "4DKL": "BF0",
+      "2RH1": "CAU",
+      "1STP": "BTN",
+      "3ERT": "OHT"
+    },
+    "source": "RCSB files.rcsb.org"
+  },
+  "split": {
+    "train": [
+      0,
+      1,
+      4
+    ],
+    "val": [
+      5
+    ],
+    "test": [
+      2,
+      3
+    ],
+    "meta": {
+      "type": "structural_cluster_cold:ligand",
+      "n": 6,
+      "n_clusters": 6,
+      "val_frac": 0.0,
+      "test_frac": 0.34,
+      "seed": 42
+    }
+  },
+  "split_audit": {
+    "split_type": "structural_cluster_cold:ligand",
+    "passed": true,
+    "findings": [
+      {
+        "check": "protein_cluster",
+        "count": 0,
+        "severity": "EXPECTED"
+      },
+      {
+        "check": "ligand_cluster",
+        "count": 0,
+        "severity": "EXPECTED"
+      },
+      {
+        "check": "pocket_signature",
+        "count": 0,
+        "severity": "EXPECTED"
+      },
+      {
+        "check": "pdb_id",
+        "count": 0,
+        "severity": "EXPECTED"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "pdb_id": "1IEP",
+      "pocket_signature": "LGQYGEVYETVAVKTEFKEAVMKILVQLGYIITEFMTYGNLNFIHRDRNCLVKVADFGLLFD",
+      "pocket_center": [
+        15.012,
+        54.018,
+        14.874
+      ],
+      "n_pocket_residues": 62,
+      "pocket_sequence": "LGQYGEVYETVAVKTEFKEAVMKILVQLGYIITEFMTYGNLNFIHRDRNCLVKVADFGLLFD",
+      "ligand_resname": "STI",
+      "ligand_smiles": "[H]c1nc(N([H])c2c([H])c(N([H])C(=O)c3c([H])c([H])c(C([H])([H])N4C([H])([H])C([H])([H])N(C([H])([H])[H])C([H])([H])C4([H])[H])c([H])c3[H])c([H])c([H])c2C([H])([H])[H])nc(-c2c([H])nc([H])c([H])c2[H])c1[H]",
+      "ligand_heavy_atoms": 37,
+      "ligand_elements": [
+        "C",
+        "C",
+        "C",
+        "C",
+        "N",
+        "C",
+        "C",
+        "C",
+        "C",
+        "N",
+        "C",
+        "N",
+        "N",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "N",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "N",
+        "C",
+        "C",
+        "N",
+        "C",
+        "C",
+        "C",
+        "O",
+        "C"
+      ],
+      "resolution": 2.1,
+      "passed": true,
+      "quality": {
+        "passed": true,
+        "reasons": [],
+        "flags": [],
+        "metrics": {
+          "ligand_heavy_atoms": 37,
+          "resolution": 2.1,
+          "pocket_residues": 62,
+          "min_ligand_protein_dist": 2.668
+        }
+      },
+      "flags": [
+        "waters_present:172",
+        "ligand_from_sdf"
+      ]
+    },
+    {
+      "pdb_id": "1STP",
+      "pocket_signature": "YNQLGSTFYESAVGNAEYWVAWKRNAHSATTWTQWLLTSLVGHDTF",
+      "pocket_center": [
+        12.143,
+        2.507,
+        -9.147
+      ],
+      "n_pocket_residues": 46,
+      "pocket_sequence": "YNQLGSTFYESAVGNAEYWVAWKRNAHSATTWTQWLLTSLVGHDTF",
+      "ligand_resname": "BTN",
+      "ligand_smiles": "[H]OC(=O)C([H])([H])C([H])([H])C([H])([H])C([H])([H])[C@]1([H])SC([H])([H])[C@]2([H])N([H])C(=O)N([H])[C@]12[H]",
+      "ligand_heavy_atoms": 16,
+      "ligand_elements": [
+        "C",
+        "O",
+        "O",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "S",
+        "C",
+        "C",
+        "N",
+        "C",
+        "O",
+        "N",
+        "C"
+      ],
+      "resolution": 2.6,
+      "passed": true,
+      "quality": {
+        "passed": true,
+        "reasons": [],
+        "flags": [],
+        "metrics": {
+          "ligand_heavy_atoms": 16,
+          "resolution": 2.6,
+          "pocket_residues": 46,
+          "min_ligand_protein_dist": 2.585
+        }
+      },
+      "flags": [
+        "waters_present:84",
+        "ligand_from_sdf"
+      ]
+    },
+    {
+      "pdb_id": "2RH1",
+      "pocket_signature": "MVGHCWTSIDVLCVTAITSIYCDFFTNQYAIASSIVSFYWFFVNIVYILNWGY",
+      "pocket_center": [
+        -29.834,
+        9.572,
+        6.847
+      ],
+      "n_pocket_residues": 53,
+      "pocket_sequence": "MVGHCWTSIDVLCVTAITSIYCDFFTNQYAIASSIVSFYWFFVNIVYILNWGY",
+      "ligand_resname": "CAU",
+      "ligand_smiles": "[H]O[C@]([H])(C([H])([H])Oc1c([H])c([H])c([H])c2c1c1c([H])c([H])c([H])c([H])c1n2[H])C([H])([H])N([H])C([H])(C([H])([H])[H])C([H])([H])[H]",
+      "ligand_heavy_atoms": 22,
+      "ligand_elements": [
+        "O",
+        "C",
+        "C",
+        "N",
+        "C",
+        "C",
+        "C",
+        "C",
+        "O",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "N",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C"
+      ],
+      "resolution": 2.4,
+      "passed": true,
+      "quality": {
+        "passed": true,
+        "reasons": [],
+        "flags": [],
+        "metrics": {
+          "ligand_heavy_atoms": 22,
+          "resolution": 2.4,
+          "pocket_residues": 53,
+          "min_ligand_protein_dist": 2.608
+        }
+      },
+      "flags": [
+        "waters_present:48",
+        "ligand_from_sdf"
+      ]
+    },
+    {
+      "pdb_id": "3ERT",
+      "pocket_signature": "LMMGLLTNLADELMWLEILMIGLVRLLFAVEGMVIFLMSNKGMEHLYMKCVVLL",
+      "pocket_center": [
+        31.432,
+        -0.644,
+        26.357
+      ],
+      "n_pocket_residues": 54,
+      "pocket_sequence": "LMMGLLTNLADELMWLEILMIGLVRLLFAVEGMVIFLMSNKGMEHLYMKCVVLL",
+      "ligand_resname": "OHT",
+      "ligand_smiles": "[H]Oc1c([H])c([H])c(/C(=C(/c2c([H])c([H])c([H])c([H])c2[H])C([H])([H])C([H])([H])[H])c2c([H])c([H])c(OC([H])([H])C([H])([H])N(C([H])([H])[H])C([H])([H])[H])c([H])c2[H])c([H])c1[H]",
+      "ligand_heavy_atoms": 29,
+      "ligand_elements": [
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "O",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "O",
+        "C",
+        "C",
+        "N",
+        "C",
+        "C",
+        "C",
+        "C"
+      ],
+      "resolution": 1.9,
+      "passed": true,
+      "quality": {
+        "passed": true,
+        "reasons": [],
+        "flags": [],
+        "metrics": {
+          "ligand_heavy_atoms": 29,
+          "resolution": 1.9,
+          "pocket_residues": 54,
+          "min_ligand_protein_dist": 2.421
+        }
+      },
+      "flags": [
+        "altloc_resolved:30",
+        "waters_present:79",
+        "ligand_from_sdf"
+      ]
+    },
+    {
+      "pdb_id": "3PBL",
+      "pocket_signature": "YVWVLFVTLDVMMCTAIVSLNCSISNFVIYSSVSFYWFFLTHVLTYTTWGY",
+      "pocket_center": [
+        0.133,
+        -14.014,
+        9.585
+      ],
+      "n_pocket_residues": 51,
+      "pocket_sequence": "YVWVLFVTLDVMMCTAIVSLNCSISNFVIYSSVSFYWFFLTHVLTYTTWGY",
+      "ligand_resname": "ETQ",
+      "ligand_smiles": "[H]Oc1c(C(=O)N([H])C([H])([H])[C@@]2([H])N(C([H])([H])C([H])([H])[H])C([H])([H])C([H])([H])C2([H])[H])c(OC([H])([H])[H])c(Cl)c([H])c1C([H])([H])C([H])([H])[H]",
+      "ligand_heavy_atoms": 23,
+      "ligand_elements": [
+        "C",
+        "N",
+        "O",
+        "CL",
+        "C",
+        "N",
+        "O",
+        "C",
+        "O",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C"
+      ],
+      "resolution": 2.89,
+      "passed": true,
+      "quality": {
+        "passed": true,
+        "reasons": [],
+        "flags": [],
+        "metrics": {
+          "ligand_heavy_atoms": 23,
+          "resolution": 2.89,
+          "pocket_residues": 51,
+          "min_ligand_protein_dist": 2.702
+        }
+      },
+      "flags": [
+        "ligand_from_sdf"
+      ]
+    },
+    {
+      "pdb_id": "4DKL",
+      "pocket_signature": "YATLQIIDYYNMFTLFENLKICVFAFCWTPIHIYVIKAQWCIALGYTNS",
+      "pocket_center": [
+        -28.374,
+        -10.768,
+        -10.334
+      ],
+      "n_pocket_residues": 49,
+      "pocket_sequence": "YATLQIIDYYNMFTLFENLKICVFAFCWTPIHIYVIKAQWCIALGYTNS",
+      "ligand_resname": "BF0",
+      "ligand_smiles": "[H]Oc1c([H])c([H])c2c3c1O[C@]1([H])[C@]34C([H])([H])C([H])([H])N(C([H])([H])C3([H])C([H])([H])C3([H])[H])[C@]([H])(C2([H])[H])[C@]4(O[H])C([H])([H])C([H])([H])[C@@]1([H])N([H])C(=O)C([H])([H])C([H])([H])C(=O)OC([H])([H])[H]",
+      "ligand_heavy_atoms": 33,
+      "ligand_elements": [
+        "C",
+        "C",
+        "C",
+        "C",
+        "N",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "O",
+        "C",
+        "C",
+        "O",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "O",
+        "C",
+        "C",
+        "C",
+        "N",
+        "C",
+        "O",
+        "C",
+        "C",
+        "C",
+        "O",
+        "O",
+        "C"
+      ],
+      "resolution": 2.8,
+      "passed": true,
+      "quality": {
+        "passed": true,
+        "reasons": [],
+        "flags": [
+          "possible_covalent_ligand(1.51A)"
+        ],
+        "metrics": {
+          "ligand_heavy_atoms": 33,
+          "resolution": 2.8,
+          "pocket_residues": 49,
+          "min_ligand_protein_dist": 1.507
+        }
+      },
+      "flags": [
+        "waters_present:37",
+        "ligand_from_sdf"
+      ]
+    }
+  ]
+}
