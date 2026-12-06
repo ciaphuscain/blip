@@ -1,0 +1,4018 @@
+[
+  {
+    "pocket_id": "1IEP",
+    "n_generated": 6,
+    "generation_quality": {
+      "n_samples": 6,
+      "validity_rate": 1.0,
+      "validity_rate_perceive": 0.0,
+      "mean_clash_rate": 0.0766063150931572,
+      "mean_frac_bonded_nn": 0.2757938284254074,
+      "mean_min_pair_dist": 0.3327488732757047,
+      "unique_valid_smiles": 6,
+      "mean_pocket_containment": 1.0
+    },
+    "docking_validation": {
+      "passed": true,
+      "mean_frac_decoys_below_native": 1.0,
+      "native_best_rate": 1.0,
+      "n_complexes": 6,
+      "n_decoys": 20,
+      "thresholds": {
+        "min_frac_decoys_below": 0.75,
+        "min_native_best_rate": 0.66
+      },
+      "per_complex": [
+        {
+          "pdb_id": "1IEP",
+          "native_score": 7.5844,
+          "mean_decoy_score": -5.3877,
+          "max_decoy_score": 0.1935,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "1STP",
+          "native_score": 8.4786,
+          "mean_decoy_score": -5.633,
+          "max_decoy_score": -0.8861,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "2RH1",
+          "native_score": 8.0862,
+          "mean_decoy_score": -5.495,
+          "max_decoy_score": 1.6882,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3ERT",
+          "native_score": 6.0345,
+          "mean_decoy_score": -5.503,
+          "max_decoy_score": 2.1334,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3PBL",
+          "native_score": 7.513,
+          "mean_decoy_score": -5.1205,
+          "max_decoy_score": 0.7668,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "4DKL",
+          "native_score": 4.2445,
+          "mean_decoy_score": -3.069,
+          "max_decoy_score": 1.8356,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "cid": "1IEP_native",
+        "source": "native",
+        "rank": 1,
+        "valid": true,
+        "composite": 0.6872,
+        "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+        "n_atoms": 37,
+        "decode_flags": [
+          "native_reference_pose"
+        ],
+        "evaluation": {
+          "cid": "1IEP_native",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+            "error": null,
+            "mol_weight": 493.62,
+            "logp": 4.59,
+            "tpsa": 86.28,
+            "h_donors": 2,
+            "h_acceptors": 7,
+            "rotatable_bonds": 7,
+            "aromatic_rings": 4,
+            "fraction_csp3": 0.241,
+            "formal_charge": 0,
+            "heavy_atoms": 37,
+            "qed": 0.3894,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": false,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 493.62,
+              "logp": 4.59,
+              "tpsa": 86.28,
+              "hbd": 2,
+              "hba": 7,
+              "rotatable_bonds": 7,
+              "molar_refractivity": 146.89,
+              "n_atoms": 37,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 2.332,
+          "docking_score": 7.58440885094893,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.5,
+            "qed": 0.3894,
+            "sa_norm": 0.852,
+            "normalized": {
+              "qed": 0.3894,
+              "sa": 0.852,
+              "rules": 0.5,
+              "docking": 1.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.6872,
+          "rank": 1,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1IEP_gen3",
+        "source": "generated",
+        "rank": 2,
+        "valid": true,
+        "composite": 0.5687,
+        "smiles": "BC12NC3(CC)NC(CC(C)(C)C)(C1C)N32",
+        "n_atoms": 16,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:16/38"
+        ],
+        "evaluation": {
+          "cid": "1IEP_gen3",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "BC12NC3(CC)NC(CC(C)(C)C)(C1C)N32",
+            "error": null,
+            "mol_weight": 221.16,
+            "logp": 0.628,
+            "tpsa": 27.3,
+            "h_donors": 2,
+            "h_acceptors": 3,
+            "rotatable_bonds": 2,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 16,
+            "qed": 0.6695,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 221.16,
+              "logp": 0.628,
+              "tpsa": 27.3,
+              "hbd": 2,
+              "hba": 3,
+              "rotatable_bonds": 2,
+              "molar_refractivity": 68.37,
+              "n_atoms": 16,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 5.703,
+          "docking_score": 2.12592142036092,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.6695,
+            "sa_norm": 0.4774,
+            "normalized": {
+              "qed": 0.6695,
+              "sa": 0.4774,
+              "rules": 0.75,
+              "docking": 0.408
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.5687,
+          "rank": 2,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1IEP_gen0",
+        "source": "generated",
+        "rank": 3,
+        "valid": true,
+        "composite": 0.4266,
+        "smiles": "C1C2C34N5C36OC13C24C536",
+        "n_atoms": 9,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:9/37"
+        ],
+        "evaluation": {
+          "cid": "1IEP_gen0",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "C1C2C34N5C36OC13C24C536",
+            "error": null,
+            "mol_weight": 117.11,
+            "logp": -0.694,
+            "tpsa": 12.24,
+            "h_donors": 0,
+            "h_acceptors": 2,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 9,
+            "qed": 0.389,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 117.11,
+              "logp": -0.694,
+              "tpsa": 12.24,
+              "hbd": 0,
+              "hba": 2,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 24.39,
+              "n_atoms": 9,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 7.85,
+          "docking_score": 1.8111712402361153,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.389,
+            "sa_norm": 0.2389,
+            "normalized": {
+              "qed": 0.389,
+              "sa": 0.2389,
+              "rules": 0.75,
+              "docking": 0.3738
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4266,
+          "rank": 3,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1IEP_gen5",
+        "source": "generated",
+        "rank": 4,
+        "valid": true,
+        "composite": 0.4241,
+        "smiles": "CCCCCC12ON1C(C)C2C",
+        "n_atoms": 12,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:12/33"
+        ],
+        "evaluation": {
+          "cid": "1IEP_gen5",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CCCCCC12ON1C(C)C2C",
+            "error": null,
+            "mol_weight": 169.27,
+            "logp": 2.548,
+            "tpsa": 15.54,
+            "h_donors": 0,
+            "h_acceptors": 2,
+            "rotatable_bonds": 4,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 12,
+            "qed": 0.4745,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": true,
+            "reasons": {
+              "mw": 169.27,
+              "logp": 2.548,
+              "tpsa": 15.54,
+              "hbd": 0,
+              "hba": 2,
+              "rotatable_bonds": 4,
+              "molar_refractivity": 48.42,
+              "n_atoms": 12,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 4.562,
+          "docking_score": -1.29979764083553,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4745,
+            "sa_norm": 0.6042,
+            "normalized": {
+              "qed": 0.4745,
+              "sa": 0.6042,
+              "rules": 0.75,
+              "docking": 0.0364
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4241,
+          "rank": 4,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1IEP_gen4",
+        "source": "generated",
+        "rank": 5,
+        "valid": true,
+        "composite": 0.3914,
+        "smiles": "OCC12N3CC31C21CC12n1on12",
+        "n_atoms": 12,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:12/33"
+        ],
+        "evaluation": {
+          "cid": "1IEP_gen4",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "OCC12N3CC31C21CC12n1on12",
+            "error": null,
+            "mol_weight": 165.15,
+            "logp": -1.4,
+            "tpsa": 46.24,
+            "h_donors": 1,
+            "h_acceptors": 3,
+            "rotatable_bonds": 1,
+            "aromatic_rings": 1,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 12,
+            "qed": 0.5205,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 165.15,
+              "logp": -1.4,
+              "tpsa": 46.24,
+              "hbd": 1,
+              "hba": 3,
+              "rotatable_bonds": 1,
+              "molar_refractivity": 34.36,
+              "n_atoms": 12,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 7.427,
+          "docking_score": -0.7732145550291951,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.5205,
+            "sa_norm": 0.2859,
+            "normalized": {
+              "qed": 0.5205,
+              "sa": 0.2859,
+              "rules": 0.75,
+              "docking": 0.0935
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.3914,
+          "rank": 5,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1IEP_gen1",
+        "source": "generated",
+        "rank": 6,
+        "valid": true,
+        "composite": 0.3739,
+        "smiles": "CCC1C23C45OC46C47C28C12C31C63C86C54C36C217",
+        "n_atoms": 16,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:16/38"
+        ],
+        "evaluation": {
+          "cid": "1IEP_gen1",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CCC1C23C45OC46C47C28C12C31C63C86C54C36C217",
+            "error": null,
+            "mol_weight": 202.21,
+            "logp": 0.548,
+            "tpsa": 12.53,
+            "h_donors": 0,
+            "h_acceptors": 1,
+            "rotatable_bonds": 1,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 16,
+            "qed": 0.5656,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 202.21,
+              "logp": 0.548,
+              "tpsa": 12.53,
+              "hbd": 0,
+              "hba": 1,
+              "rotatable_bonds": 1,
+              "molar_refractivity": 44.66,
+              "n_atoms": 16,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 8.822,
+          "docking_score": -0.7744221509331362,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.5656,
+            "sa_norm": 0.1309,
+            "normalized": {
+              "qed": 0.5656,
+              "sa": 0.1309,
+              "rules": 0.75,
+              "docking": 0.0934
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.3739,
+          "rank": 6,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1IEP_gen2",
+        "source": "generated",
+        "rank": 7,
+        "valid": true,
+        "composite": 0.3614,
+        "smiles": "NC12C(C1C13CC1C3)N2C12C3(Cl)C14C15OC14C352",
+        "n_atoms": 17,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:17/36"
+        ],
+        "evaluation": {
+          "cid": "1IEP_gen2",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "NC12C(C1C13CC1C3)N2C12C3(Cl)C14C15OC14C352",
+            "error": null,
+            "mol_weight": 244.68,
+            "logp": -0.37,
+            "tpsa": 41.56,
+            "h_donors": 1,
+            "h_acceptors": 3,
+            "rotatable_bonds": 2,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 17,
+            "qed": 0.5325,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 244.68,
+              "logp": -0.37,
+              "tpsa": 41.56,
+              "hbd": 1,
+              "hba": 3,
+              "rotatable_bonds": 2,
+              "molar_refractivity": 53.92,
+              "n_atoms": 17,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 7.674,
+          "docking_score": -1.6353343832387175,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.5325,
+            "sa_norm": 0.2584,
+            "normalized": {
+              "qed": 0.5325,
+              "sa": 0.2584,
+              "rules": 0.75,
+              "docking": 0.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.3614,
+          "rank": 7,
+          "flags": []
+        },
+        "error": null
+      }
+    ],
+    "provenance": {
+      "created_utc": "2026-12-06T18:05:57.049370+00:00",
+      "git_commit": "c8b922f1672c82d5882e9871bb4abc255adbb5d2",
+      "versions": {
+        "numpy": "2.5.3",
+        "torch": "2.15.0",
+        "rdkit": "2026.9.3"
+      },
+      "seed": 0,
+      "generator": {
+        "method": "flow",
+        "epochs": 150,
+        "timesteps": 100,
+        "final_train_loss": 1.8716
+      },
+      "decoder": "decode_to_mol_valence",
+      "notes": [
+        "generated molecules are single-bond connectivity graphs (bond orders not perceived); docking is a validated geometric proxy, not an affinity"
+      ]
+    }
+  },
+  {
+    "pocket_id": "1STP",
+    "n_generated": 6,
+    "generation_quality": {
+      "n_samples": 6,
+      "validity_rate": 1.0,
+      "validity_rate_perceive": 0.0,
+      "mean_clash_rate": 0.0061057816956183565,
+      "mean_frac_bonded_nn": 0.39894957983193274,
+      "mean_min_pair_dist": 0.6978284617265066,
+      "unique_valid_smiles": 6,
+      "mean_pocket_containment": 1.0
+    },
+    "docking_validation": {
+      "passed": true,
+      "mean_frac_decoys_below_native": 1.0,
+      "native_best_rate": 1.0,
+      "n_complexes": 6,
+      "n_decoys": 20,
+      "thresholds": {
+        "min_frac_decoys_below": 0.75,
+        "min_native_best_rate": 0.66
+      },
+      "per_complex": [
+        {
+          "pdb_id": "1IEP",
+          "native_score": 7.5844,
+          "mean_decoy_score": -5.3877,
+          "max_decoy_score": 0.1935,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "1STP",
+          "native_score": 8.4786,
+          "mean_decoy_score": -5.633,
+          "max_decoy_score": -0.8861,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "2RH1",
+          "native_score": 8.0862,
+          "mean_decoy_score": -5.495,
+          "max_decoy_score": 1.6882,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3ERT",
+          "native_score": 6.0345,
+          "mean_decoy_score": -5.503,
+          "max_decoy_score": 2.1334,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3PBL",
+          "native_score": 7.513,
+          "mean_decoy_score": -5.1205,
+          "max_decoy_score": 0.7668,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "4DKL",
+          "native_score": 4.2445,
+          "mean_decoy_score": -3.069,
+          "max_decoy_score": 1.8356,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "cid": "1STP_native",
+        "source": "native",
+        "rank": 1,
+        "valid": true,
+        "composite": 0.7393,
+        "smiles": "O=C(O)CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@@H]21",
+        "n_atoms": 16,
+        "decode_flags": [
+          "native_reference_pose"
+        ],
+        "evaluation": {
+          "cid": "1STP_native",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "O=C(O)CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@@H]21",
+            "error": null,
+            "mol_weight": 244.32,
+            "logp": 0.797,
+            "tpsa": 78.43,
+            "h_donors": 3,
+            "h_acceptors": 3,
+            "rotatable_bonds": 5,
+            "aromatic_rings": 0,
+            "fraction_csp3": 0.8,
+            "formal_charge": 0,
+            "heavy_atoms": 16,
+            "qed": 0.4935,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 244.32,
+              "logp": 0.797,
+              "tpsa": 78.43,
+              "hbd": 3,
+              "hba": 3,
+              "rotatable_bonds": 5,
+              "molar_refractivity": 61.59,
+              "n_atoms": 16,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 3.644,
+          "docking_score": 8.478646727649672,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4935,
+            "sa_norm": 0.7062,
+            "normalized": {
+              "qed": 0.4935,
+              "sa": 0.7062,
+              "rules": 0.75,
+              "docking": 1.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.7393,
+          "rank": 1,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1STP_gen4",
+        "source": "generated",
+        "rank": 2,
+        "valid": true,
+        "composite": 0.6356,
+        "smiles": "CCC",
+        "n_atoms": 3,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:3/17"
+        ],
+        "evaluation": {
+          "cid": "1STP_gen4",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CCC",
+            "error": null,
+            "mol_weight": 44.1,
+            "logp": 1.416,
+            "tpsa": 0.0,
+            "h_donors": 0,
+            "h_acceptors": 0,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 3,
+            "qed": 0.3855,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": true,
+            "reasons": {
+              "mw": 44.1,
+              "logp": 1.416,
+              "tpsa": 0.0,
+              "hbd": 0,
+              "hba": 0,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 15.97,
+              "n_atoms": 3,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 1.755,
+          "docking_score": 3.9512747380386752,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.3855,
+            "sa_norm": 0.9161,
+            "normalized": {
+              "qed": 0.3855,
+              "sa": 0.9161,
+              "rules": 0.75,
+              "docking": 0.6225
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.6356,
+          "rank": 2,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1STP_gen2",
+        "source": "generated",
+        "rank": 3,
+        "valid": true,
+        "composite": 0.4756,
+        "smiles": "COC1OC1C",
+        "n_atoms": 6,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:6/21"
+        ],
+        "evaluation": {
+          "cid": "1STP_gen2",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "COC1OC1C",
+            "error": null,
+            "mol_weight": 88.11,
+            "logp": 0.378,
+            "tpsa": 21.76,
+            "h_donors": 0,
+            "h_acceptors": 2,
+            "rotatable_bonds": 1,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 6,
+            "qed": 0.432,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 88.11,
+              "logp": 0.378,
+              "tpsa": 21.76,
+              "hbd": 0,
+              "hba": 2,
+              "rotatable_bonds": 1,
+              "molar_refractivity": 21.34,
+              "n_atoms": 6,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 3.499,
+          "docking_score": -1.4522506252630238,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.432,
+            "sa_norm": 0.7223,
+            "normalized": {
+              "qed": 0.432,
+              "sa": 0.7223,
+              "rules": 0.75,
+              "docking": 0.1718
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4756,
+          "rank": 3,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1STP_gen0",
+        "source": "generated",
+        "rank": 4,
+        "valid": true,
+        "composite": 0.4537,
+        "smiles": "NCC12C34C5C13[PH]524",
+        "n_atoms": 7,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:7/20"
+        ],
+        "evaluation": {
+          "cid": "1STP_gen0",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "NCC12C34C5C13[PH]524",
+            "error": null,
+            "mol_weight": 111.08,
+            "logp": -0.652,
+            "tpsa": 26.02,
+            "h_donors": 1,
+            "h_acceptors": 1,
+            "rotatable_bonds": 1,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 7,
+            "qed": 0.4468,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 111.08,
+              "logp": -0.652,
+              "tpsa": 26.02,
+              "hbd": 1,
+              "hba": 1,
+              "rotatable_bonds": 1,
+              "molar_refractivity": 29.35,
+              "n_atoms": 7,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 7.664,
+          "docking_score": 1.1941436369253027,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4468,
+            "sa_norm": 0.2596,
+            "normalized": {
+              "qed": 0.4468,
+              "sa": 0.2596,
+              "rules": 0.75,
+              "docking": 0.3925
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4537,
+          "rank": 4,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1STP_gen1",
+        "source": "generated",
+        "rank": 5,
+        "valid": true,
+        "composite": 0.4133,
+        "smiles": "OPCC1C2NC12",
+        "n_atoms": 7,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:7/21"
+        ],
+        "evaluation": {
+          "cid": "1STP_gen1",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "OPCC1C2NC12",
+            "error": null,
+            "mol_weight": 117.09,
+            "logp": -0.458,
+            "tpsa": 42.17,
+            "h_donors": 2,
+            "h_acceptors": 2,
+            "rotatable_bonds": 2,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 7,
+            "qed": 0.3794,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 117.09,
+              "logp": -0.458,
+              "tpsa": 42.17,
+              "hbd": 2,
+              "hba": 2,
+              "rotatable_bonds": 2,
+              "molar_refractivity": 29.6,
+              "n_atoms": 7,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 5.993,
+          "docking_score": -1.0989134091672763,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.3794,
+            "sa_norm": 0.4452,
+            "normalized": {
+              "qed": 0.3794,
+              "sa": 0.4452,
+              "rules": 0.75,
+              "docking": 0.2013
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4133,
+          "rank": 5,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1STP_gen3",
+        "source": "generated",
+        "rank": 6,
+        "valid": true,
+        "composite": 0.4103,
+        "smiles": "ClC1C(C2CC2)C12C1C3NC312",
+        "n_atoms": 11,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:11/30"
+        ],
+        "evaluation": {
+          "cid": "1STP_gen3",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "ClC1C(C2CC2)C12C1C3NC312",
+            "error": null,
+            "mol_weight": 167.64,
+            "logp": 0.974,
+            "tpsa": 21.94,
+            "h_donors": 1,
+            "h_acceptors": 1,
+            "rotatable_bonds": 1,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 11,
+            "qed": 0.4565,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 167.64,
+              "logp": 0.974,
+              "tpsa": 21.94,
+              "hbd": 1,
+              "hba": 1,
+              "rotatable_bonds": 1,
+              "molar_refractivity": 41.43,
+              "n_atoms": 11,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 6.228,
+          "docking_score": -1.9346610404388185,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4565,
+            "sa_norm": 0.4191,
+            "normalized": {
+              "qed": 0.4565,
+              "sa": 0.4191,
+              "rules": 0.75,
+              "docking": 0.1316
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4103,
+          "rank": 6,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "1STP_gen5",
+        "source": "generated",
+        "rank": 7,
+        "valid": true,
+        "composite": 0.3883,
+        "smiles": "BrC1CO1",
+        "n_atoms": 4,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:4/16"
+        ],
+        "evaluation": {
+          "cid": "1STP_gen5",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "BrC1CO1",
+            "error": null,
+            "mol_weight": 122.95,
+            "logp": 0.738,
+            "tpsa": 12.53,
+            "h_donors": 0,
+            "h_acceptors": 1,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 4,
+            "qed": 0.3415,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 122.95,
+              "logp": 0.738,
+              "tpsa": 12.53,
+              "hbd": 0,
+              "hba": 1,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 18.67,
+              "n_atoms": 4,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 3.889,
+          "docking_score": -3.512994811967779,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.3415,
+            "sa_norm": 0.679,
+            "normalized": {
+              "qed": 0.3415,
+              "sa": 0.679,
+              "rules": 0.75,
+              "docking": 0.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.3883,
+          "rank": 7,
+          "flags": []
+        },
+        "error": null
+      }
+    ],
+    "provenance": {
+      "created_utc": "2026-12-06T18:05:57.049370+00:00",
+      "git_commit": "c8b922f1672c82d5882e9871bb4abc255adbb5d2",
+      "versions": {
+        "numpy": "2.5.3",
+        "torch": "2.15.0",
+        "rdkit": "2026.9.3"
+      },
+      "seed": 0,
+      "generator": {
+        "method": "flow",
+        "epochs": 150,
+        "timesteps": 100,
+        "final_train_loss": 1.8716
+      },
+      "decoder": "decode_to_mol_valence",
+      "notes": [
+        "generated molecules are single-bond connectivity graphs (bond orders not perceived); docking is a validated geometric proxy, not an affinity"
+      ]
+    }
+  },
+  {
+    "pocket_id": "2RH1",
+    "n_generated": 6,
+    "generation_quality": {
+      "n_samples": 6,
+      "validity_rate": 1.0,
+      "validity_rate_perceive": 0.0,
+      "mean_clash_rate": 0.0038588984839543765,
+      "mean_frac_bonded_nn": 0.43227141128683777,
+      "mean_min_pair_dist": 0.7712105313936869,
+      "unique_valid_smiles": 6,
+      "mean_pocket_containment": 1.0
+    },
+    "docking_validation": {
+      "passed": true,
+      "mean_frac_decoys_below_native": 1.0,
+      "native_best_rate": 1.0,
+      "n_complexes": 6,
+      "n_decoys": 20,
+      "thresholds": {
+        "min_frac_decoys_below": 0.75,
+        "min_native_best_rate": 0.66
+      },
+      "per_complex": [
+        {
+          "pdb_id": "1IEP",
+          "native_score": 7.5844,
+          "mean_decoy_score": -5.3877,
+          "max_decoy_score": 0.1935,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "1STP",
+          "native_score": 8.4786,
+          "mean_decoy_score": -5.633,
+          "max_decoy_score": -0.8861,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "2RH1",
+          "native_score": 8.0862,
+          "mean_decoy_score": -5.495,
+          "max_decoy_score": 1.6882,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3ERT",
+          "native_score": 6.0345,
+          "mean_decoy_score": -5.503,
+          "max_decoy_score": 2.1334,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3PBL",
+          "native_score": 7.513,
+          "mean_decoy_score": -5.1205,
+          "max_decoy_score": 0.7668,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "4DKL",
+          "native_score": 4.2445,
+          "mean_decoy_score": -3.069,
+          "max_decoy_score": 1.8356,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "cid": "2RH1_native",
+        "source": "native",
+        "rank": 1,
+        "valid": true,
+        "composite": 0.861,
+        "smiles": "CC(C)NC[C@H](O)COc1cccc2[nH]c3ccccc3c12",
+        "n_atoms": 22,
+        "decode_flags": [
+          "native_reference_pose"
+        ],
+        "evaluation": {
+          "cid": "2RH1_native",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC(C)NC[C@H](O)COc1cccc2[nH]c3ccccc3c12",
+            "error": null,
+            "mol_weight": 298.39,
+            "logp": 3.059,
+            "tpsa": 57.28,
+            "h_donors": 3,
+            "h_acceptors": 3,
+            "rotatable_bonds": 6,
+            "aromatic_rings": 3,
+            "fraction_csp3": 0.333,
+            "formal_charge": 0,
+            "heavy_atoms": 22,
+            "qed": 0.6553,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": true,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": true,
+            "reasons": {
+              "mw": 298.39,
+              "logp": 3.059,
+              "tpsa": 57.28,
+              "hbd": 3,
+              "hba": 3,
+              "rotatable_bonds": 6,
+              "molar_refractivity": 90.45,
+              "n_atoms": 22,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 2.603,
+          "docking_score": 8.086183462959907,
+          "docking_note": null,
+          "subscores": {
+            "rules": 1.0,
+            "qed": 0.6553,
+            "sa_norm": 0.8219,
+            "normalized": {
+              "qed": 0.6553,
+              "sa": 0.8219,
+              "rules": 1.0,
+              "docking": 1.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.861,
+          "rank": 1,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "2RH1_gen1",
+        "source": "generated",
+        "rank": 2,
+        "valid": true,
+        "composite": 0.4661,
+        "smiles": "C1CN1",
+        "n_atoms": 3,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:3/28"
+        ],
+        "evaluation": {
+          "cid": "2RH1_gen1",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "C1CN1",
+            "error": null,
+            "mol_weight": 43.07,
+            "logp": -0.41,
+            "tpsa": 21.94,
+            "h_donors": 1,
+            "h_acceptors": 1,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 3,
+            "qed": 0.3661,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 43.07,
+              "logp": -0.41,
+              "tpsa": 21.94,
+              "hbd": 1,
+              "hba": 1,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 12.87,
+              "n_atoms": 3,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 1.869,
+          "docking_score": 1.3089781844252883,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.3661,
+            "sa_norm": 0.9034,
+            "normalized": {
+              "qed": 0.3661,
+              "sa": 0.9034,
+              "rules": 0.75,
+              "docking": 0.0854
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4661,
+          "rank": 2,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "2RH1_gen2",
+        "source": "generated",
+        "rank": 3,
+        "valid": true,
+        "composite": 0.433,
+        "smiles": "CCC12CC13CC23",
+        "n_atoms": 7,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:7/29"
+        ],
+        "evaluation": {
+          "cid": "2RH1_gen2",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CCC12CC13CC23",
+            "error": null,
+            "mol_weight": 94.16,
+            "logp": 1.806,
+            "tpsa": 0.0,
+            "h_donors": 0,
+            "h_acceptors": 0,
+            "rotatable_bonds": 1,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 7,
+            "qed": 0.4645,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": true,
+            "reasons": {
+              "mw": 94.16,
+              "logp": 1.806,
+              "tpsa": 0.0,
+              "hbd": 0,
+              "hba": 0,
+              "rotatable_bonds": 1,
+              "molar_refractivity": 27.88,
+              "n_atoms": 7,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 5.113,
+          "docking_score": 1.5410941945563836,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4645,
+            "sa_norm": 0.543,
+            "normalized": {
+              "qed": 0.4645,
+              "sa": 0.543,
+              "rules": 0.75,
+              "docking": 0.1167
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.433,
+          "rank": 3,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "2RH1_gen4",
+        "source": "generated",
+        "rank": 4,
+        "valid": true,
+        "composite": 0.4306,
+        "smiles": "CNN(O)OC",
+        "n_atoms": 6,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:6/22"
+        ],
+        "evaluation": {
+          "cid": "2RH1_gen4",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CNN(O)OC",
+            "error": null,
+            "mol_weight": 92.1,
+            "logp": -0.627,
+            "tpsa": 44.73,
+            "h_donors": 2,
+            "h_acceptors": 4,
+            "rotatable_bonds": 2,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 6,
+            "qed": 0.4452,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 92.1,
+              "logp": -0.627,
+              "tpsa": 44.73,
+              "hbd": 2,
+              "hba": 4,
+              "rotatable_bonds": 2,
+              "molar_refractivity": 19.69,
+              "n_atoms": 6,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 4.181,
+          "docking_score": 1.1134841481211477,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4452,
+            "sa_norm": 0.6466,
+            "normalized": {
+              "qed": 0.4452,
+              "sa": 0.6466,
+              "rules": 0.75,
+              "docking": 0.059
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4306,
+          "rank": 4,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "2RH1_gen3",
+        "source": "generated",
+        "rank": 5,
+        "valid": true,
+        "composite": 0.4051,
+        "smiles": "C1CN1CC12C3C1N32",
+        "n_atoms": 8,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:8/37"
+        ],
+        "evaluation": {
+          "cid": "2RH1_gen3",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "C1CN1CC12C3C1N32",
+            "error": null,
+            "mol_weight": 108.14,
+            "logp": -0.879,
+            "tpsa": 6.02,
+            "h_donors": 0,
+            "h_acceptors": 2,
+            "rotatable_bonds": 2,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 8,
+            "qed": 0.4236,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 108.14,
+              "logp": -0.879,
+              "tpsa": 6.02,
+              "hbd": 0,
+              "hba": 2,
+              "rotatable_bonds": 2,
+              "molar_refractivity": 28.59,
+              "n_atoms": 8,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 4.239,
+          "docking_score": 0.676192203142821,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4236,
+            "sa_norm": 0.6401,
+            "normalized": {
+              "qed": 0.4236,
+              "sa": 0.6401,
+              "rules": 0.75,
+              "docking": 0.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4051,
+          "rank": 5,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "2RH1_gen0",
+        "source": "generated",
+        "rank": 6,
+        "valid": true,
+        "composite": 0.3747,
+        "smiles": "CC1C2C13C21C24CN2C341",
+        "n_atoms": 9,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:9/28"
+        ],
+        "evaluation": {
+          "cid": "2RH1_gen0",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC1C2C13C21C24CN2C341",
+            "error": null,
+            "mol_weight": 117.15,
+            "logp": 0.073,
+            "tpsa": 3.01,
+            "h_donors": 0,
+            "h_acceptors": 1,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 9,
+            "qed": 0.4057,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 117.15,
+              "logp": 0.073,
+              "tpsa": 3.01,
+              "hbd": 0,
+              "hba": 1,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 29.69,
+              "n_atoms": 9,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 7.602,
+          "docking_score": 1.9043290651412963,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4057,
+            "sa_norm": 0.2664,
+            "normalized": {
+              "qed": 0.4057,
+              "sa": 0.2664,
+              "rules": 0.75,
+              "docking": 0.1657
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.3747,
+          "rank": 6,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "2RH1_gen5",
+        "source": "generated",
+        "rank": 7,
+        "valid": true,
+        "composite": 0.353,
+        "smiles": "C1NP1",
+        "n_atoms": 3,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:3/24"
+        ],
+        "evaluation": {
+          "cid": "2RH1_gen5",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "C1NP1",
+            "error": null,
+            "mol_weight": 61.02,
+            "logp": 0.141,
+            "tpsa": 21.94,
+            "h_donors": 1,
+            "h_acceptors": 1,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 3,
+            "qed": 0.3121,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 61.02,
+              "logp": 0.141,
+              "tpsa": 21.94,
+              "hbd": 1,
+              "hba": 1,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 16.32,
+              "n_atoms": 3,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 6.881,
+          "docking_score": 1.664327771804836,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.3121,
+            "sa_norm": 0.3466,
+            "normalized": {
+              "qed": 0.3121,
+              "sa": 0.3466,
+              "rules": 0.75,
+              "docking": 0.1334
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.353,
+          "rank": 7,
+          "flags": []
+        },
+        "error": null
+      }
+    ],
+    "provenance": {
+      "created_utc": "2026-12-06T18:05:57.049370+00:00",
+      "git_commit": "c8b922f1672c82d5882e9871bb4abc255adbb5d2",
+      "versions": {
+        "numpy": "2.5.3",
+        "torch": "2.15.0",
+        "rdkit": "2026.9.3"
+      },
+      "seed": 0,
+      "generator": {
+        "method": "flow",
+        "epochs": 150,
+        "timesteps": 100,
+        "final_train_loss": 1.8716
+      },
+      "decoder": "decode_to_mol_valence",
+      "notes": [
+        "generated molecules are single-bond connectivity graphs (bond orders not perceived); docking is a validated geometric proxy, not an affinity"
+      ]
+    }
+  },
+  {
+    "pocket_id": "3ERT",
+    "n_generated": 6,
+    "generation_quality": {
+      "n_samples": 6,
+      "validity_rate": 1.0,
+      "validity_rate_perceive": 0.0,
+      "mean_clash_rate": 0.014158172981702397,
+      "mean_frac_bonded_nn": 0.47833647833647835,
+      "mean_min_pair_dist": 0.518402506907781,
+      "unique_valid_smiles": 6,
+      "mean_pocket_containment": 1.0
+    },
+    "docking_validation": {
+      "passed": true,
+      "mean_frac_decoys_below_native": 1.0,
+      "native_best_rate": 1.0,
+      "n_complexes": 6,
+      "n_decoys": 20,
+      "thresholds": {
+        "min_frac_decoys_below": 0.75,
+        "min_native_best_rate": 0.66
+      },
+      "per_complex": [
+        {
+          "pdb_id": "1IEP",
+          "native_score": 7.5844,
+          "mean_decoy_score": -5.3877,
+          "max_decoy_score": 0.1935,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "1STP",
+          "native_score": 8.4786,
+          "mean_decoy_score": -5.633,
+          "max_decoy_score": -0.8861,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "2RH1",
+          "native_score": 8.0862,
+          "mean_decoy_score": -5.495,
+          "max_decoy_score": 1.6882,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3ERT",
+          "native_score": 6.0345,
+          "mean_decoy_score": -5.503,
+          "max_decoy_score": 2.1334,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3PBL",
+          "native_score": 7.513,
+          "mean_decoy_score": -5.1205,
+          "max_decoy_score": 0.7668,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "4DKL",
+          "native_score": 4.2445,
+          "mean_decoy_score": -3.069,
+          "max_decoy_score": 1.8356,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "cid": "3ERT_native",
+        "source": "native",
+        "rank": 1,
+        "valid": true,
+        "composite": 0.7257,
+        "smiles": "CC/C(=C(\\c1ccc(O)cc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+        "n_atoms": 29,
+        "decode_flags": [
+          "native_reference_pose"
+        ],
+        "evaluation": {
+          "cid": "3ERT_native",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC/C(=C(\\c1ccc(O)cc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+            "error": null,
+            "mol_weight": 387.52,
+            "logp": 5.702,
+            "tpsa": 32.7,
+            "h_donors": 1,
+            "h_acceptors": 3,
+            "rotatable_bonds": 8,
+            "aromatic_rings": 3,
+            "fraction_csp3": 0.231,
+            "formal_charge": 0,
+            "heavy_atoms": 29,
+            "qed": 0.5032,
+            "lipinski_violations": 1,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 1,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": false,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 387.52,
+              "logp": 5.702,
+              "tpsa": 32.7,
+              "hbd": 1,
+              "hba": 3,
+              "rotatable_bonds": 8,
+              "molar_refractivity": 121.25,
+              "n_atoms": 29,
+              "ro5_failed_terms": [
+                "logP>5"
+              ]
+            }
+          },
+          "sa_score": 2.138,
+          "docking_score": 6.034454458879338,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.5,
+            "qed": 0.5032,
+            "sa_norm": 0.8736,
+            "normalized": {
+              "qed": 0.5032,
+              "sa": 0.8736,
+              "rules": 0.5,
+              "docking": 1.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.7257,
+          "rank": 1,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3ERT_gen5",
+        "source": "generated",
+        "rank": 2,
+        "valid": true,
+        "composite": 0.6717,
+        "smiles": "CCCB1CC1(C)B1NC1N",
+        "n_atoms": 11,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:11/22"
+        ],
+        "evaluation": {
+          "cid": "3ERT_gen5",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CCCB1CC1(C)B1NC1N",
+            "error": null,
+            "mol_weight": 149.84,
+            "logp": 0.623,
+            "tpsa": 47.96,
+            "h_donors": 2,
+            "h_acceptors": 2,
+            "rotatable_bonds": 3,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 11,
+            "qed": 0.4571,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 149.84,
+              "logp": 0.623,
+              "tpsa": 47.96,
+              "hbd": 2,
+              "hba": 2,
+              "rotatable_bonds": 3,
+              "molar_refractivity": 50.89,
+              "n_atoms": 11,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 5.992,
+          "docking_score": 5.9756333516576285,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4571,
+            "sa_norm": 0.4453,
+            "normalized": {
+              "qed": 0.4571,
+              "sa": 0.4453,
+              "rules": 0.75,
+              "docking": 0.985
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.6717,
+          "rank": 2,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3ERT_gen4",
+        "source": "generated",
+        "rank": 3,
+        "valid": true,
+        "composite": 0.6622,
+        "smiles": "CC(CCF)C1(N)C2(C3CO3)CC34OC3C412",
+        "n_atoms": 16,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:16/22"
+        ],
+        "evaluation": {
+          "cid": "3ERT_gen4",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC(CCF)C1(N)C2(C3CO3)CC34OC3C412",
+            "error": null,
+            "mol_weight": 225.26,
+            "logp": 0.62,
+            "tpsa": 51.08,
+            "h_donors": 1,
+            "h_acceptors": 3,
+            "rotatable_bonds": 4,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 16,
+            "qed": 0.7135,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 225.26,
+              "logp": 0.62,
+              "tpsa": 51.08,
+              "hbd": 1,
+              "hba": 3,
+              "rotatable_bonds": 4,
+              "molar_refractivity": 53.5,
+              "n_atoms": 16,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 6.661,
+          "docking_score": 5.039527643720739,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.7135,
+            "sa_norm": 0.371,
+            "normalized": {
+              "qed": 0.7135,
+              "sa": 0.371,
+              "rules": 0.75,
+              "docking": 0.7464
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.6622,
+          "rank": 3,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3ERT_gen2",
+        "source": "generated",
+        "rank": 4,
+        "valid": true,
+        "composite": 0.5301,
+        "smiles": "CC(C1C2C34N5C13C254)C12B3C4(Cl)C1C342",
+        "n_atoms": 14,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:14/26"
+        ],
+        "evaluation": {
+          "cid": "3ERT_gen2",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC(C1C2C34N5C13C254)C12B3C4(Cl)C1C342",
+            "error": null,
+            "mol_weight": 199.45,
+            "logp": 0.604,
+            "tpsa": 3.01,
+            "h_donors": 0,
+            "h_acceptors": 1,
+            "rotatable_bonds": 2,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 14,
+            "qed": 0.3576,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 199.45,
+              "logp": 0.604,
+              "tpsa": 3.01,
+              "hbd": 0,
+              "hba": 1,
+              "rotatable_bonds": 2,
+              "molar_refractivity": 49.39,
+              "n_atoms": 14,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 7.811,
+          "docking_score": 5.043115849786753,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.3576,
+            "sa_norm": 0.2432,
+            "normalized": {
+              "qed": 0.3576,
+              "sa": 0.2432,
+              "rules": 0.75,
+              "docking": 0.7473
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.5301,
+          "rank": 4,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3ERT_gen1",
+        "source": "generated",
+        "rank": 5,
+        "valid": true,
+        "composite": 0.4301,
+        "smiles": "CC12C3C14OC324",
+        "n_atoms": 6,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:6/27"
+        ],
+        "evaluation": {
+          "cid": "3ERT_gen1",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC12C3C14OC324",
+            "error": null,
+            "mol_weight": 80.09,
+            "logp": 0.157,
+            "tpsa": 12.53,
+            "h_donors": 0,
+            "h_acceptors": 1,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 6,
+            "qed": 0.3774,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 80.09,
+              "logp": 0.157,
+              "tpsa": 12.53,
+              "hbd": 0,
+              "hba": 1,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 18.14,
+              "n_atoms": 6,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 5.335,
+          "docking_score": 2.9373640919885924,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.3774,
+            "sa_norm": 0.5183,
+            "normalized": {
+              "qed": 0.3774,
+              "sa": 0.5183,
+              "rules": 0.75,
+              "docking": 0.2106
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4301,
+          "rank": 5,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3ERT_gen0",
+        "source": "generated",
+        "rank": 6,
+        "valid": true,
+        "composite": 0.3699,
+        "smiles": "CCC1C23C45C(C6O[SH]6Br)C46C47CS1428C67C538",
+        "n_atoms": 16,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:16/25"
+        ],
+        "evaluation": {
+          "cid": "3ERT_gen0",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CCC1C23C45C(C6O[SH]6Br)C46C47CS1428C67C538",
+            "error": null,
+            "mol_weight": 315.26,
+            "logp": 1.89,
+            "tpsa": 12.53,
+            "h_donors": 1,
+            "h_acceptors": 1,
+            "rotatable_bonds": 2,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 16,
+            "qed": 0.6063,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": true,
+            "reasons": {
+              "mw": 315.26,
+              "logp": 1.89,
+              "tpsa": 12.53,
+              "hbd": 1,
+              "hba": 1,
+              "rotatable_bonds": 2,
+              "molar_refractivity": 68.6,
+              "n_atoms": 16,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 8.291,
+          "docking_score": 2.1117386255986053,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.6063,
+            "sa_norm": 0.1899,
+            "normalized": {
+              "qed": 0.6063,
+              "sa": 0.1899,
+              "rules": 0.75,
+              "docking": 0.0002
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.3699,
+          "rank": 6,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3ERT_gen3",
+        "source": "generated",
+        "rank": 7,
+        "valid": true,
+        "composite": 0.2964,
+        "smiles": "CC1C2C34N(N)C35N3C15C31C35C67C24C63C175",
+        "n_atoms": 15,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:15/34"
+        ],
+        "evaluation": {
+          "cid": "3ERT_gen3",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC1C2C34N(N)C35N3C15C31C35C67C24C63C175",
+            "error": null,
+            "mol_weight": 193.21,
+            "logp": -1.289,
+            "tpsa": 32.04,
+            "h_donors": 1,
+            "h_acceptors": 3,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 15,
+            "qed": 0.3836,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 193.21,
+              "logp": -1.289,
+              "tpsa": 32.04,
+              "hbd": 1,
+              "hba": 3,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 43.61,
+              "n_atoms": 15,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 8.59,
+          "docking_score": 2.1110334519287925,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.3836,
+            "sa_norm": 0.1567,
+            "normalized": {
+              "qed": 0.3836,
+              "sa": 0.1567,
+              "rules": 0.75,
+              "docking": 0.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.2964,
+          "rank": 7,
+          "flags": []
+        },
+        "error": null
+      }
+    ],
+    "provenance": {
+      "created_utc": "2026-12-06T18:05:57.049370+00:00",
+      "git_commit": "c8b922f1672c82d5882e9871bb4abc255adbb5d2",
+      "versions": {
+        "numpy": "2.5.3",
+        "torch": "2.15.0",
+        "rdkit": "2026.9.3"
+      },
+      "seed": 0,
+      "generator": {
+        "method": "flow",
+        "epochs": 150,
+        "timesteps": 100,
+        "final_train_loss": 1.8716
+      },
+      "decoder": "decode_to_mol_valence",
+      "notes": [
+        "generated molecules are single-bond connectivity graphs (bond orders not perceived); docking is a validated geometric proxy, not an affinity"
+      ]
+    }
+  },
+  {
+    "pocket_id": "3PBL",
+    "n_generated": 6,
+    "generation_quality": {
+      "n_samples": 6,
+      "validity_rate": 1.0,
+      "validity_rate_perceive": 0.0,
+      "mean_clash_rate": 0.0024284357617690953,
+      "mean_frac_bonded_nn": 0.556722330273055,
+      "mean_min_pair_dist": 0.8765721420447031,
+      "unique_valid_smiles": 6,
+      "mean_pocket_containment": 1.0
+    },
+    "docking_validation": {
+      "passed": true,
+      "mean_frac_decoys_below_native": 1.0,
+      "native_best_rate": 1.0,
+      "n_complexes": 6,
+      "n_decoys": 20,
+      "thresholds": {
+        "min_frac_decoys_below": 0.75,
+        "min_native_best_rate": 0.66
+      },
+      "per_complex": [
+        {
+          "pdb_id": "1IEP",
+          "native_score": 7.5844,
+          "mean_decoy_score": -5.3877,
+          "max_decoy_score": 0.1935,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "1STP",
+          "native_score": 8.4786,
+          "mean_decoy_score": -5.633,
+          "max_decoy_score": -0.8861,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "2RH1",
+          "native_score": 8.0862,
+          "mean_decoy_score": -5.495,
+          "max_decoy_score": 1.6882,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3ERT",
+          "native_score": 6.0345,
+          "mean_decoy_score": -5.503,
+          "max_decoy_score": 2.1334,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3PBL",
+          "native_score": 7.513,
+          "mean_decoy_score": -5.1205,
+          "max_decoy_score": 0.7668,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "4DKL",
+          "native_score": 4.2445,
+          "mean_decoy_score": -3.069,
+          "max_decoy_score": 1.8356,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "cid": "3PBL_native",
+        "source": "native",
+        "rank": 1,
+        "valid": true,
+        "composite": 0.9077,
+        "smiles": "CCc1cc(Cl)c(OC)c(C(=O)NC[C@@H]2CCCN2CC)c1O",
+        "n_atoms": 23,
+        "decode_flags": [
+          "native_reference_pose"
+        ],
+        "evaluation": {
+          "cid": "3PBL_native",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CCc1cc(Cl)c(OC)c(C(=O)NC[C@@H]2CCCN2CC)c1O",
+            "error": null,
+            "mol_weight": 340.85,
+            "logp": 2.831,
+            "tpsa": 61.8,
+            "h_donors": 2,
+            "h_acceptors": 4,
+            "rotatable_bonds": 6,
+            "aromatic_rings": 1,
+            "fraction_csp3": 0.588,
+            "formal_charge": 0,
+            "heavy_atoms": 23,
+            "qed": 0.8356,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": true,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": true,
+            "reasons": {
+              "mw": 340.85,
+              "logp": 2.831,
+              "tpsa": 61.8,
+              "hbd": 2,
+              "hba": 4,
+              "rotatable_bonds": 6,
+              "molar_refractivity": 91.65,
+              "n_atoms": 23,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 2.932,
+          "docking_score": 7.513042694573983,
+          "docking_note": null,
+          "subscores": {
+            "rules": 1.0,
+            "qed": 0.8356,
+            "sa_norm": 0.7853,
+            "normalized": {
+              "qed": 0.8356,
+              "sa": 0.7853,
+              "rules": 1.0,
+              "docking": 1.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.9077,
+          "rank": 1,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3PBL_gen0",
+        "source": "generated",
+        "rank": 2,
+        "valid": true,
+        "composite": 0.564,
+        "smiles": "CC1C2OC12C",
+        "n_atoms": 6,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:6/27"
+        ],
+        "evaluation": {
+          "cid": "3PBL_gen0",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC1C2OC12C",
+            "error": null,
+            "mol_weight": 84.12,
+            "logp": 0.794,
+            "tpsa": 12.53,
+            "h_donors": 0,
+            "h_acceptors": 1,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 6,
+            "qed": 0.3953,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 84.12,
+              "logp": 0.794,
+              "tpsa": 12.53,
+              "hbd": 0,
+              "hba": 1,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 22.44,
+              "n_atoms": 6,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 3.768,
+          "docking_score": 3.509103388867107,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.3953,
+            "sa_norm": 0.6924,
+            "normalized": {
+              "qed": 0.3953,
+              "sa": 0.6924,
+              "rules": 0.75,
+              "docking": 0.5231
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.564,
+          "rank": 2,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3PBL_gen4",
+        "source": "generated",
+        "rank": 3,
+        "valid": true,
+        "composite": 0.5303,
+        "smiles": "CC12C3C1N32",
+        "n_atoms": 5,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:5/23"
+        ],
+        "evaluation": {
+          "cid": "3PBL_gen4",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC12C3C1N32",
+            "error": null,
+            "mol_weight": 67.09,
+            "logp": -0.175,
+            "tpsa": 3.01,
+            "h_donors": 0,
+            "h_acceptors": 1,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 5,
+            "qed": 0.3552,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 67.09,
+              "logp": -0.175,
+              "tpsa": 3.01,
+              "hbd": 0,
+              "hba": 1,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 17.82,
+              "n_atoms": 5,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 4.243,
+          "docking_score": 3.197704495346601,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.3552,
+            "sa_norm": 0.6397,
+            "normalized": {
+              "qed": 0.3552,
+              "sa": 0.6397,
+              "rules": 0.75,
+              "docking": 0.486
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.5303,
+          "rank": 3,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3PBL_gen3",
+        "source": "generated",
+        "rank": 4,
+        "valid": true,
+        "composite": 0.4666,
+        "smiles": "CCC1(C23OC24CC43C)C2C(C)C21",
+        "n_atoms": 13,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:13/36"
+        ],
+        "evaluation": {
+          "cid": "3PBL_gen3",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CCC1(C23OC24CC43C)C2C(C)C21",
+            "error": null,
+            "mol_weight": 176.26,
+            "logp": 2.21,
+            "tpsa": 12.53,
+            "h_donors": 0,
+            "h_acceptors": 1,
+            "rotatable_bonds": 2,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 13,
+            "qed": 0.5876,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": true,
+            "reasons": {
+              "mw": 176.26,
+              "logp": 2.21,
+              "tpsa": 12.53,
+              "hbd": 0,
+              "hba": 1,
+              "rotatable_bonds": 2,
+              "molar_refractivity": 48.14,
+              "n_atoms": 13,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 5.725,
+          "docking_score": 0.38437175574848875,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.5876,
+            "sa_norm": 0.475,
+            "normalized": {
+              "qed": 0.5876,
+              "sa": 0.475,
+              "rules": 0.75,
+              "docking": 0.151
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4666,
+          "rank": 4,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3PBL_gen5",
+        "source": "generated",
+        "rank": 5,
+        "valid": true,
+        "composite": 0.4666,
+        "smiles": "CCCN",
+        "n_atoms": 4,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:4/22"
+        ],
+        "evaluation": {
+          "cid": "3PBL_gen5",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CCCN",
+            "error": null,
+            "mol_weight": 59.11,
+            "logp": 0.355,
+            "tpsa": 26.02,
+            "h_donors": 1,
+            "h_acceptors": 1,
+            "rotatable_bonds": 1,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 4,
+            "qed": 0.4633,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 59.11,
+              "logp": 0.355,
+              "tpsa": 26.02,
+              "hbd": 1,
+              "hba": 1,
+              "rotatable_bonds": 1,
+              "molar_refractivity": 19.35,
+              "n_atoms": 4,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 2.008,
+          "docking_score": -0.8832332269215748,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4633,
+            "sa_norm": 0.888,
+            "normalized": {
+              "qed": 0.4633,
+              "sa": 0.888,
+              "rules": 0.75,
+              "docking": 0.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4666,
+          "rank": 5,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3PBL_gen1",
+        "source": "generated",
+        "rank": 6,
+        "valid": true,
+        "composite": 0.4515,
+        "smiles": "CC1C(C)C12C1(C)C(C)[SH]12(C)C",
+        "n_atoms": 12,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:12/28"
+        ],
+        "evaluation": {
+          "cid": "3PBL_gen1",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC1C(C)C12C1(C)C(C)[SH]12(C)C",
+            "error": null,
+            "mol_weight": 186.36,
+            "logp": 2.518,
+            "tpsa": 0.0,
+            "h_donors": 1,
+            "h_acceptors": 0,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 12,
+            "qed": 0.436,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": true,
+            "reasons": {
+              "mw": 186.36,
+              "logp": 2.518,
+              "tpsa": 0.0,
+              "hbd": 1,
+              "hba": 0,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 59.76,
+              "n_atoms": 12,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 6.164,
+          "docking_score": 1.5090228737643783,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.436,
+            "sa_norm": 0.4262,
+            "normalized": {
+              "qed": 0.436,
+              "sa": 0.4262,
+              "rules": 0.75,
+              "docking": 0.2849
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4515,
+          "rank": 6,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "3PBL_gen2",
+        "source": "generated",
+        "rank": 7,
+        "valid": true,
+        "composite": 0.4187,
+        "smiles": "CN1CC12CC21C2CC21",
+        "n_atoms": 9,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:9/27"
+        ],
+        "evaluation": {
+          "cid": "3PBL_gen2",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CN1CC12CC21C2CC21",
+            "error": null,
+            "mol_weight": 121.18,
+            "logp": 0.71,
+            "tpsa": 3.01,
+            "h_donors": 0,
+            "h_acceptors": 1,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 9,
+            "qed": 0.4265,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 121.18,
+              "logp": 0.71,
+              "tpsa": 3.01,
+              "hbd": 0,
+              "hba": 1,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 34.01,
+              "n_atoms": 9,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 5.74,
+          "docking_score": 0.40807417763859527,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4265,
+            "sa_norm": 0.4733,
+            "normalized": {
+              "qed": 0.4265,
+              "sa": 0.4733,
+              "rules": 0.75,
+              "docking": 0.1538
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4187,
+          "rank": 7,
+          "flags": []
+        },
+        "error": null
+      }
+    ],
+    "provenance": {
+      "created_utc": "2026-12-06T18:05:57.049370+00:00",
+      "git_commit": "c8b922f1672c82d5882e9871bb4abc255adbb5d2",
+      "versions": {
+        "numpy": "2.5.3",
+        "torch": "2.15.0",
+        "rdkit": "2026.9.3"
+      },
+      "seed": 0,
+      "generator": {
+        "method": "flow",
+        "epochs": 150,
+        "timesteps": 100,
+        "final_train_loss": 1.8716
+      },
+      "decoder": "decode_to_mol_valence",
+      "notes": [
+        "generated molecules are single-bond connectivity graphs (bond orders not perceived); docking is a validated geometric proxy, not an affinity"
+      ]
+    }
+  },
+  {
+    "pocket_id": "4DKL",
+    "n_generated": 6,
+    "generation_quality": {
+      "n_samples": 6,
+      "validity_rate": 1.0,
+      "validity_rate_perceive": 0.0,
+      "mean_clash_rate": 0.011683052070048975,
+      "mean_frac_bonded_nn": 0.49972060619119446,
+      "mean_min_pair_dist": 0.5324448098738989,
+      "unique_valid_smiles": 6,
+      "mean_pocket_containment": 1.0
+    },
+    "docking_validation": {
+      "passed": true,
+      "mean_frac_decoys_below_native": 1.0,
+      "native_best_rate": 1.0,
+      "n_complexes": 6,
+      "n_decoys": 20,
+      "thresholds": {
+        "min_frac_decoys_below": 0.75,
+        "min_native_best_rate": 0.66
+      },
+      "per_complex": [
+        {
+          "pdb_id": "1IEP",
+          "native_score": 7.5844,
+          "mean_decoy_score": -5.3877,
+          "max_decoy_score": 0.1935,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "1STP",
+          "native_score": 8.4786,
+          "mean_decoy_score": -5.633,
+          "max_decoy_score": -0.8861,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "2RH1",
+          "native_score": 8.0862,
+          "mean_decoy_score": -5.495,
+          "max_decoy_score": 1.6882,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3ERT",
+          "native_score": 6.0345,
+          "mean_decoy_score": -5.503,
+          "max_decoy_score": 2.1334,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "3PBL",
+          "native_score": 7.513,
+          "mean_decoy_score": -5.1205,
+          "max_decoy_score": 0.7668,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        },
+        {
+          "pdb_id": "4DKL",
+          "native_score": 4.2445,
+          "mean_decoy_score": -3.069,
+          "max_decoy_score": 1.8356,
+          "frac_decoys_below_native": 1.0,
+          "native_is_best": true
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "cid": "4DKL_native",
+        "source": "native",
+        "rank": 1,
+        "valid": true,
+        "composite": 0.7221,
+        "smiles": "COC(=O)CCC(=O)N[C@@H]1CC[C@@]2(O)[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5",
+        "n_atoms": 33,
+        "decode_flags": [
+          "native_reference_pose"
+        ],
+        "evaluation": {
+          "cid": "4DKL_native",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "COC(=O)CCC(=O)N[C@@H]1CC[C@@]2(O)[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5",
+            "error": null,
+            "mol_weight": 456.54,
+            "logp": 1.394,
+            "tpsa": 108.33,
+            "h_donors": 3,
+            "h_acceptors": 7,
+            "rotatable_bonds": 6,
+            "aromatic_rings": 1,
+            "fraction_csp3": 0.68,
+            "formal_charge": 0,
+            "heavy_atoms": 33,
+            "qed": 0.5554,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": true,
+            "is_lead_like": false,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 456.54,
+              "logp": 1.394,
+              "tpsa": 108.33,
+              "hbd": 3,
+              "hba": 7,
+              "rotatable_bonds": 6,
+              "molar_refractivity": 117.97,
+              "n_atoms": 33,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 5.252,
+          "docking_score": 4.244464361923986,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.5554,
+            "sa_norm": 0.5276,
+            "normalized": {
+              "qed": 0.5554,
+              "sa": 0.5276,
+              "rules": 0.75,
+              "docking": 1.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.7221,
+          "rank": 1,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "4DKL_gen0",
+        "source": "generated",
+        "rank": 2,
+        "valid": true,
+        "composite": 0.5813,
+        "smiles": "CPSC12C(C[PH]3(O)CC3C)C13ON32",
+        "n_atoms": 14,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:14/24"
+        ],
+        "evaluation": {
+          "cid": "4DKL_gen0",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CPSC12C(C[PH]3(O)CC3C)C13ON32",
+            "error": null,
+            "mol_weight": 251.23,
+            "logp": 1.285,
+            "tpsa": 35.77,
+            "h_donors": 1,
+            "h_acceptors": 4,
+            "rotatable_bonds": 4,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 14,
+            "qed": 0.603,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": true,
+            "reasons": {
+              "mw": 251.23,
+              "logp": 1.285,
+              "tpsa": 35.77,
+              "hbd": 1,
+              "hba": 4,
+              "rotatable_bonds": 4,
+              "molar_refractivity": 63.44,
+              "n_atoms": 14,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 7.944,
+          "docking_score": 2.890779930571033,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.603,
+            "sa_norm": 0.2284,
+            "normalized": {
+              "qed": 0.603,
+              "sa": 0.2284,
+              "rules": 0.75,
+              "docking": 0.6825
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.5813,
+          "rank": 2,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "4DKL_gen1",
+        "source": "generated",
+        "rank": 3,
+        "valid": true,
+        "composite": 0.5734,
+        "smiles": "COOC12CC3C4(C)C35C1(OCCCO)C245",
+        "n_atoms": 16,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:16/26"
+        ],
+        "evaluation": {
+          "cid": "4DKL_gen1",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "COOC12CC3C4(C)C35C1(OCCCO)C245",
+            "error": null,
+            "mol_weight": 224.26,
+            "logp": 0.494,
+            "tpsa": 47.92,
+            "h_donors": 1,
+            "h_acceptors": 4,
+            "rotatable_bonds": 6,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 16,
+            "qed": 0.4052,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 224.26,
+              "logp": 0.494,
+              "tpsa": 47.92,
+              "hbd": 1,
+              "hba": 4,
+              "rotatable_bonds": 6,
+              "molar_refractivity": 52.29,
+              "n_atoms": 16,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 7.243,
+          "docking_score": 3.4002275299038276,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4052,
+            "sa_norm": 0.3063,
+            "normalized": {
+              "qed": 0.4052,
+              "sa": 0.3063,
+              "rules": 0.75,
+              "docking": 0.802
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.5734,
+          "rank": 3,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "4DKL_gen2",
+        "source": "generated",
+        "rank": 4,
+        "valid": true,
+        "composite": 0.5319,
+        "smiles": "OCC1C2(NO2)C12OC21C23C4C2C431",
+        "n_atoms": 13,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:13/25"
+        ],
+        "evaluation": {
+          "cid": "4DKL_gen2",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "OCC1C2(NO2)C12OC21C23C4C2C431",
+            "error": null,
+            "mol_weight": 177.16,
+            "logp": -1.393,
+            "tpsa": 67.23,
+            "h_donors": 2,
+            "h_acceptors": 4,
+            "rotatable_bonds": 1,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 13,
+            "qed": 0.4837,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 177.16,
+              "logp": -1.393,
+              "tpsa": 67.23,
+              "hbd": 2,
+              "hba": 4,
+              "rotatable_bonds": 1,
+              "molar_refractivity": 35.92,
+              "n_atoms": 13,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 6.975,
+          "docking_score": 2.390842199441756,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.4837,
+            "sa_norm": 0.3361,
+            "normalized": {
+              "qed": 0.4837,
+              "sa": 0.3361,
+              "rules": 0.75,
+              "docking": 0.5653
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.5319,
+          "rank": 4,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "4DKL_gen5",
+        "source": "generated",
+        "rank": 5,
+        "valid": true,
+        "composite": 0.4945,
+        "smiles": "CC1C2OC12",
+        "n_atoms": 5,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:5/20"
+        ],
+        "evaluation": {
+          "cid": "4DKL_gen5",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC1C2OC12",
+            "error": null,
+            "mol_weight": 70.09,
+            "logp": 0.403,
+            "tpsa": 12.53,
+            "h_donors": 0,
+            "h_acceptors": 1,
+            "rotatable_bonds": 0,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 5,
+            "qed": 0.3758,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 70.09,
+              "logp": 0.403,
+              "tpsa": 12.53,
+              "hbd": 0,
+              "hba": 1,
+              "rotatable_bonds": 0,
+              "molar_refractivity": 17.82,
+              "n_atoms": 5,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 3.293,
+          "docking_score": 1.156536948250388,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.3758,
+            "sa_norm": 0.7452,
+            "normalized": {
+              "qed": 0.3758,
+              "sa": 0.7452,
+              "rules": 0.75,
+              "docking": 0.2758
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4945,
+          "rank": 5,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "4DKL_gen3",
+        "source": "generated",
+        "rank": 6,
+        "valid": true,
+        "composite": 0.4198,
+        "smiles": "CCOC12C34OC3(CO)C13C1(OC)C5(CC)C42C513",
+        "n_atoms": 18,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:18/33"
+        ],
+        "evaluation": {
+          "cid": "4DKL_gen3",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CCOC12C34OC3(CO)C13C1(OC)C5(CC)C42C513",
+            "error": null,
+            "mol_weight": 248.28,
+            "logp": 0.084,
+            "tpsa": 51.22,
+            "h_donors": 1,
+            "h_acceptors": 4,
+            "rotatable_bonds": 5,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 18,
+            "qed": 0.7003,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 248.28,
+              "logp": 0.084,
+              "tpsa": 51.22,
+              "hbd": 1,
+              "hba": 4,
+              "rotatable_bonds": 5,
+              "molar_refractivity": 57.75,
+              "n_atoms": 18,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 7.312,
+          "docking_score": -0.019695104221504986,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.7003,
+            "sa_norm": 0.2987,
+            "normalized": {
+              "qed": 0.7003,
+              "sa": 0.2987,
+              "rules": 0.75,
+              "docking": 0.0
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.4198,
+          "rank": 6,
+          "flags": []
+        },
+        "error": null
+      },
+      {
+        "cid": "4DKL_gen4",
+        "source": "generated",
+        "rank": 7,
+        "valid": true,
+        "composite": 0.3855,
+        "smiles": "CC(ONN)C(O)C(F)(CN)NBr",
+        "n_atoms": 13,
+        "decode_flags": [
+          "valence_aware_decoder",
+          "bond_orders_not_perceived",
+          "kept_largest_fragment:13/21"
+        ],
+        "evaluation": {
+          "cid": "4DKL_gen4",
+          "valid": true,
+          "chem": {
+            "valid": true,
+            "smiles": "CC(ONN)C(O)C(F)(CN)NBr",
+            "error": null,
+            "mol_weight": 261.1,
+            "logp": -1.345,
+            "tpsa": 105.56,
+            "h_donors": 5,
+            "h_acceptors": 6,
+            "rotatable_bonds": 6,
+            "aromatic_rings": 0,
+            "fraction_csp3": 1.0,
+            "formal_charge": 0,
+            "heavy_atoms": 13,
+            "qed": 0.1752,
+            "lipinski_violations": 0,
+            "passes_ro5": true,
+            "passes_veber": true,
+            "pains_alerts": []
+          },
+          "admet": {
+            "passes_ro5": true,
+            "lipinski_violations": 0,
+            "passes_veber": true,
+            "passes_ghose": false,
+            "is_lead_like": true,
+            "high_gi_absorption": true,
+            "bbb_permeant_heuristic": false,
+            "reasons": {
+              "mw": 261.1,
+              "logp": -1.345,
+              "tpsa": 105.56,
+              "hbd": 5,
+              "hba": 6,
+              "rotatable_bonds": 6,
+              "molar_refractivity": 48.83,
+              "n_atoms": 13,
+              "ro5_failed_terms": []
+            }
+          },
+          "sa_score": 5.407,
+          "docking_score": 1.1304815144664655,
+          "docking_note": null,
+          "subscores": {
+            "rules": 0.75,
+            "qed": 0.1752,
+            "sa_norm": 0.5103,
+            "normalized": {
+              "qed": 0.1752,
+              "sa": 0.5103,
+              "rules": 0.75,
+              "docking": 0.2697
+            },
+            "weights_used": {
+              "qed": 0.3,
+              "sa": 0.2,
+              "rules": 0.2,
+              "docking": 0.3
+            }
+          },
+          "composite": 0.3855,
+          "rank": 7,
+          "flags": []
+        },
+        "error": null
+      }
+    ],
+    "provenance": {
+      "created_utc": "2026-12-06T18:05:57.049370+00:00",
+      "git_commit": "c8b922f1672c82d5882e9871bb4abc255adbb5d2",
+      "versions": {
+        "numpy": "2.5.3",
+        "torch": "2.15.0",
+        "rdkit": "2026.9.3"
+      },
+      "seed": 0,
+      "generator": {
+        "method": "flow",
+        "epochs": 150,
+        "timesteps": 100,
+        "final_train_loss": 1.8716
+      },
+      "decoder": "decode_to_mol_valence",
+      "notes": [
+        "generated molecules are single-bond connectivity graphs (bond orders not perceived); docking is a validated geometric proxy, not an affinity"
+      ]
+    }
+  }
+]
