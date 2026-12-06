@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from esp_dti.dti_gen.represent import decode_to_mol
+from esp_dti.dti_gen.represent import decode_to_mol, decode_to_mol_valence
 
 _CLASH = 0.9     # Å: closer than this between heavy atoms is unphysical
 _BOND_HI = 2.0   # Å: typical heavy-atom covalent bond upper bound
@@ -39,9 +39,16 @@ def geometry_metrics(coords: np.ndarray) -> dict:
     }
 
 
-def validity(types: np.ndarray, coords: np.ndarray) -> dict:
-    mol, flags = decode_to_mol(types, coords)
-    ok = mol is not None and not any("failed" in f or "no_valid" in f for f in flags)
+def validity(types: np.ndarray, coords: np.ndarray, *, decoder: str = "valence") -> dict:
+    """Decode a point cloud and report whether it yields a sanitizable molecule.
+
+    decoder: "valence" (M6 valence-aware connectivity decoder, default) or
+    "perceive" (M5 RDKit geometry bond perception). The two are reported
+    side-by-side by evaluate_samples so the M6 validity gain is measurable."""
+    decode = decode_to_mol_valence if decoder == "valence" else decode_to_mol
+    mol, flags = decode(types, coords)
+    bad = ("failed", "no_valid", "no_fragment", "no_atoms")
+    ok = mol is not None and not any(any(b in f for b in bad) for f in flags)
     smiles = None
     if ok:
         from rdkit import Chem
@@ -64,14 +71,17 @@ def pocket_containment(coords: np.ndarray, example) -> float:
 
 
 def evaluate_samples(samples, example=None) -> dict:
-    """samples: list of (coords, type_idx). Aggregate validity + geometry (+ containment)."""
-    geos, valids, contains = [], [], []
+    """samples: list of (coords, type_idx). Aggregate validity + geometry (+ containment).
+
+    Reports validity under both decoders so the M6 valence-aware decoder's gain
+    over M5 geometry perception is visible in the same run."""
+    geos, valids, valids_m5, contains = [], [], [], []
     smiles = []
     for coords, types in samples:
-        g = geometry_metrics(coords)
-        v = validity(types, coords)
-        geos.append(g)
+        geos.append(geometry_metrics(coords))
+        v = validity(types, coords, decoder="valence")
         valids.append(v["valid"])
+        valids_m5.append(validity(types, coords, decoder="perceive")["valid"])
         if v["smiles"]:
             smiles.append(v["smiles"])
         if example is not None:
@@ -84,6 +94,7 @@ def evaluate_samples(samples, example=None) -> dict:
     out = {
         "n_samples": len(samples),
         "validity_rate": float(np.mean(valids)) if valids else 0.0,
+        "validity_rate_perceive": float(np.mean(valids_m5)) if valids_m5 else 0.0,
         "mean_clash_rate": meanf("clash_rate"),
         "mean_frac_bonded_nn": meanf("frac_bonded_nn"),
         "mean_min_pair_dist": meanf("min_pair_dist"),

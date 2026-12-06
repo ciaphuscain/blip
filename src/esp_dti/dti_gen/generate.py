@@ -15,7 +15,9 @@ import torch
 from esp_dti.common.device import resolve_device
 from esp_dti.common.seeding import seed_everything
 from esp_dti.dti_gen.diffusion import PocketConditionedDenoiser, PocketDiffusion
+from esp_dti.dti_gen.flow import PocketFlow
 from esp_dti.dti_gen.represent import N_LIGAND_TYPES
+from esp_dti.dti_gen.size_prior import SizePrior
 
 
 @dataclass
@@ -28,6 +30,7 @@ class GenConfig:
     epochs: int = 100
     lr: float = 1e-3
     batch_size: int = 8
+    method: str = "diffusion"      # "diffusion" (DDPM) | "flow" (rectified flow)
     device: str = "cpu"
     seed: int = 42
 
@@ -68,10 +71,17 @@ class Generator:
         self.device = resolve_device(self.cfg.device)
         denoiser = PocketConditionedDenoiser(self.cfg.feat_dim, self.cfg.hidden_dim,
                                              self.cfg.n_layers)
-        self.model = PocketDiffusion(denoiser, timesteps=self.cfg.timesteps).to(self.device)
+        if self.cfg.method == "flow":
+            self.model = PocketFlow(denoiser, timesteps=self.cfg.timesteps).to(self.device)
+        elif self.cfg.method == "diffusion":
+            self.model = PocketDiffusion(denoiser, timesteps=self.cfg.timesteps).to(self.device)
+        else:
+            raise ValueError(f"unknown method {self.cfg.method!r} (diffusion|flow)")
+        self.size_prior: SizePrior | None = None
 
     def train(self, examples, *, verbose: bool = False):
         seed_everything(self.cfg.seed)
+        self.size_prior = SizePrior.fit(examples)
         opt = torch.optim.AdamW(self.model.parameters(), lr=self.cfg.lr)
         rng = np.random.default_rng(self.cfg.seed)
         history = []
@@ -100,21 +110,45 @@ class Generator:
                 torch.tensor(pt, device=self.device).unsqueeze(0),
                 torch.ones(1, m, dtype=torch.bool, device=self.device))
 
-    def sample(self, example, n_atoms: int | None = None, *, seed=None):
-        """Sample a ligand conditioned on example's pocket. Returns (coords, type_idx)."""
+    def sample(self, example, n_atoms: int | None = None, *, use_size_prior: bool = False,
+               seed=None):
+        """Sample a ligand conditioned on example's pocket. Returns (coords, type_idx).
+
+        Atom count precedence: explicit `n_atoms` > size prior (if `use_size_prior`
+        and a prior was fit during train) > the reference ligand's count. The size
+        prior makes sampling self-contained (no need to be told the molecule size).
+        """
         self.model.eval()
-        n = n_atoms or example.n_ligand
+        if n_atoms is not None:
+            n = n_atoms
+        elif use_size_prior and self.size_prior is not None:
+            rng = np.random.default_rng(seed)
+            n = self.size_prior.sample(example.n_pocket, rng)
+        else:
+            n = example.n_ligand
         pc, pt, pmask = self._pocket_tensors(example)
         return self.model.sample(n, pt, pc, pmask, device=self.device, seed=seed)
 
     def reconstruct(self, example, *, start_t: int | None = None, seed=None):
         """Noise the real ligand to start_t then denoise; return (coords, type_idx, rmsd)."""
+        return self.reconstruct_cross(example, example, start_t=start_t, seed=seed)
+
+    def reconstruct_cross(self, lig_example, pocket_example, *, start_t: int | None = None,
+                          seed=None):
+        """Noise `lig_example`'s ligand, then denoise it conditioned on
+        `pocket_example`'s pocket; RMSD is to the original ligand pose.
+
+        When the two examples differ this is the pocket-conditioning counterfactual:
+        holding the ligand and the noise fixed, only the conditioning pocket
+        changes, so any RMSD gap between the correct pocket (self) and a wrong one
+        (cross) is attributable to the pocket conditioning — direct evidence of
+        whether changing the pocket changes the output."""
         self.model.eval()
-        pc, pt, pmask = self._pocket_tensors(example)
-        x0 = torch.tensor(example.ligand_coords, device=self.device).float().unsqueeze(0)
+        pc, pt, pmask = self._pocket_tensors(pocket_example)
+        x0 = torch.tensor(lig_example.ligand_coords, device=self.device).float().unsqueeze(0)
         st = start_t if start_t is not None else self.cfg.timesteps // 2
-        coords, type_idx = self.model.sample(example.n_ligand, pt, pc, pmask,
+        coords, type_idx = self.model.sample(lig_example.n_ligand, pt, pc, pmask,
                                              device=self.device, start_x=x0,
                                              start_t=st, seed=seed)
-        rmsd = float(np.sqrt(((coords - example.ligand_coords) ** 2).sum(axis=1).mean()))
+        rmsd = float(np.sqrt(((coords - lig_example.ligand_coords) ** 2).sum(axis=1).mean()))
         return coords, type_idx, rmsd

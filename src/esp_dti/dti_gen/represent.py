@@ -27,6 +27,16 @@ POCKET_ELEMENTS = ["UNK", "C", "N", "O", "S"]
 POCKET_ELEM_TO_IDX = {e: i for i, e in enumerate(POCKET_ELEMENTS)}
 N_POCKET_TYPES = len(POCKET_ELEMENTS)
 
+# Single-bond covalent radii (Å, Cordero et al. 2008) and conservative neutral
+# max valences, used by the valence-aware decoder (M6). Valences are capped at
+# values RDKit sanitizes for a *neutral* atom so a single-bonded skeleton is
+# almost always sanitizable; hypervalent S/P ligands are allowed their higher
+# default valences.
+COVALENT_RADII = {"C": 0.76, "N": 0.71, "O": 0.66, "S": 1.05, "F": 0.57,
+                  "P": 1.07, "CL": 1.02, "BR": 1.20, "I": 1.39, "B": 0.84}
+MAX_VALENCE = {"C": 4, "N": 3, "O": 2, "S": 6, "F": 1, "P": 5, "CL": 1,
+               "BR": 1, "I": 1, "B": 3}
+
 
 @dataclass
 class GenExample:
@@ -168,3 +178,84 @@ def decode_to_mol(types: np.ndarray, coords: np.ndarray):
         return mol, flags
     except Exception as e:  # noqa: BLE001
         return mol, [*flags, f"bond_perception_failed:{type(e).__name__}"]
+
+
+def decode_to_mol_valence(types: np.ndarray, coords: np.ndarray, *, tol: float = 0.45):
+    """Valence-aware point-cloud → RDKit mol (M6 improved decoder).
+
+    Instead of RDKit's geometry bond perception (which fails on noisy generated
+    clouds because over-/under-bonded atoms break valence), build connectivity
+    *by construction*: propose covalent bonds by distance, then add them greedily
+    shortest-first while respecting a conservative per-element max valence, keep
+    the largest connected fragment, and sanitize. This guarantees a valence-legal
+    graph whenever any bond survives.
+
+    Honest scope: bonds are assigned as **single** (orders are not perceived from
+    geometry), so this measures *connectivity validity* — a sanitizable molecular
+    graph — not correct bond orders or the true molecule. Returns (mol or None,
+    flags)."""
+    from rdkit import Chem
+    from rdkit.Chem import RWMol
+    from rdkit.Geometry import Point3D
+
+    flags = ["valence_aware_decoder", "bond_orders_not_perceived"]
+    syms, kept = [], []
+    for i, t in enumerate(types):
+        sym = LIGAND_ELEMENTS[int(t)]
+        if sym != "UNK" and sym in COVALENT_RADII:
+            syms.append(sym)
+            kept.append(i)
+    n = len(syms)
+    if n == 0:
+        return None, [*flags, "no_valid_atoms"]
+
+    pts = np.asarray(coords)[kept]
+    radii = np.array([COVALENT_RADII[s] for s in syms])
+    maxval = [MAX_VALENCE[s] for s in syms]
+
+    # candidate bonds: distance under summed covalent radii + tolerance
+    diff = pts[:, None, :] - pts[None, :, :]
+    dist = np.sqrt((diff ** 2).sum(-1))
+    cand = []
+    for i in range(n):
+        for j in range(i + 1, n):
+            cutoff = radii[i] + radii[j] + tol
+            if 0.4 < dist[i, j] <= cutoff:
+                cand.append((dist[i, j] / (radii[i] + radii[j]), i, j))
+    cand.sort()
+
+    used = [0] * n
+    bonds = []
+    for _ratio, i, j in cand:
+        if used[i] < maxval[i] and used[j] < maxval[j]:
+            bonds.append((i, j))
+            used[i] += 1
+            used[j] += 1
+
+    rw = RWMol()
+    for s in syms:
+        rw.AddAtom(Chem.Atom(s if len(s) == 1 else s.capitalize()))
+    for i, j in bonds:
+        rw.AddBond(i, j, Chem.BondType.SINGLE)
+    conf = Chem.Conformer(n)
+    for k in range(n):
+        x, y, z = pts[k]
+        conf.SetAtomPosition(k, Point3D(float(x), float(y), float(z)))
+    mol = rw.GetMol()
+    mol.AddConformer(conf, assignId=True)
+
+    # keep the largest connected fragment (drop stray unbonded atoms)
+    try:
+        frags = Chem.GetMolFrags(mol, asMols=True, sanitizeFrags=False)
+    except Exception:  # noqa: BLE001
+        frags = [mol]
+    if not frags:
+        return None, [*flags, "no_fragment"]
+    mol = max(frags, key=lambda m: m.GetNumAtoms())
+    if mol.GetNumAtoms() < n:
+        flags.append(f"kept_largest_fragment:{mol.GetNumAtoms()}/{n}")
+    try:
+        Chem.SanitizeMol(mol)
+        return mol, flags
+    except Exception as e:  # noqa: BLE001
+        return mol, [*flags, f"sanitize_failed:{type(e).__name__}"]
