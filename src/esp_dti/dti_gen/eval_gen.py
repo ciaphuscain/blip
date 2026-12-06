@@ -1,0 +1,94 @@
+"""Evaluation of generated 3D structures (M5).
+
+Reports measurable, honest metrics — not a claim of drug-likeness:
+  * validity    — fraction whose perceived molecule sanitizes in RDKit.
+  * geometry    — nearest-neighbour distance sanity and clash rate (atoms closer
+                  than a physical minimum are unphysical).
+  * containment — fraction of generated atoms within the pocket's spatial extent
+                  (did the model place the ligand in the pocket?).
+  * reconstruction RMSD — for the denoise-a-known-ligand sanity check.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+from esp_dti.dti_gen.represent import decode_to_mol
+
+_CLASH = 0.9     # Å: closer than this between heavy atoms is unphysical
+_BOND_HI = 2.0   # Å: typical heavy-atom covalent bond upper bound
+
+
+def geometry_metrics(coords: np.ndarray) -> dict:
+    coords = np.asarray(coords)
+    n = len(coords)
+    if n < 2:
+        return {"n_atoms": int(n), "min_pair_dist": None, "clash_rate": 0.0,
+                "frac_bonded_nn": 0.0}
+    diff = coords[:, None, :] - coords[None, :, :]
+    d = np.sqrt((diff ** 2).sum(-1))
+    iu = np.triu_indices(n, k=1)
+    pair = d[iu]
+    np.fill_diagonal(d, np.inf)
+    nn = d.min(axis=1)  # nearest-neighbour distance per atom
+    return {
+        "n_atoms": int(n),
+        "min_pair_dist": float(pair.min()),
+        "clash_rate": float((pair < _CLASH).mean()),
+        "frac_bonded_nn": float(((nn >= _CLASH) & (nn <= _BOND_HI)).mean()),
+    }
+
+
+def validity(types: np.ndarray, coords: np.ndarray) -> dict:
+    mol, flags = decode_to_mol(types, coords)
+    ok = mol is not None and not any("failed" in f or "no_valid" in f for f in flags)
+    smiles = None
+    if ok:
+        from rdkit import Chem
+        try:
+            smiles = Chem.MolToSmiles(mol) or None
+        except Exception:  # noqa: BLE001
+            ok, smiles = False, None
+    return {"valid": bool(ok), "smiles": smiles, "flags": flags}
+
+
+def pocket_containment(coords: np.ndarray, example) -> float:
+    """Fraction of generated atoms within the pocket's radius of its centroid
+    (both are in the pocket-centered frame, so the origin is the pocket center)."""
+    pk = np.asarray(example.pocket_coords)
+    if len(pk) == 0 or len(coords) == 0:
+        return 0.0
+    radius = float(np.linalg.norm(pk, axis=1).max())
+    dist = np.linalg.norm(np.asarray(coords), axis=1)
+    return float((dist <= radius).mean())
+
+
+def evaluate_samples(samples, example=None) -> dict:
+    """samples: list of (coords, type_idx). Aggregate validity + geometry (+ containment)."""
+    geos, valids, contains = [], [], []
+    smiles = []
+    for coords, types in samples:
+        g = geometry_metrics(coords)
+        v = validity(types, coords)
+        geos.append(g)
+        valids.append(v["valid"])
+        if v["smiles"]:
+            smiles.append(v["smiles"])
+        if example is not None:
+            contains.append(pocket_containment(coords, example))
+
+    def meanf(key):
+        vals = [g[key] for g in geos if g[key] is not None]
+        return float(np.mean(vals)) if vals else None
+
+    out = {
+        "n_samples": len(samples),
+        "validity_rate": float(np.mean(valids)) if valids else 0.0,
+        "mean_clash_rate": meanf("clash_rate"),
+        "mean_frac_bonded_nn": meanf("frac_bonded_nn"),
+        "mean_min_pair_dist": meanf("min_pair_dist"),
+        "unique_valid_smiles": len(set(smiles)),
+    }
+    if contains:
+        out["mean_pocket_containment"] = float(np.mean(contains))
+    return out

@@ -1,0 +1,120 @@
+"""Generator interface for the M5 baseline: train / sample / reconstruct.
+
+Wraps the pocket-conditioned diffusion model. Behind this one interface the
+generative formulation can later be swapped (flow-matching, autoregressive) — the
+roadmap's M6 intent. CPU-first; GPU only changes speed.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+import torch
+
+from esp_dti.common.device import resolve_device
+from esp_dti.common.seeding import seed_everything
+from esp_dti.dti_gen.diffusion import PocketConditionedDenoiser, PocketDiffusion
+from esp_dti.dti_gen.represent import N_LIGAND_TYPES
+
+
+@dataclass
+class GenConfig:
+    pocket_context_k: int = 64     # nearest pocket atoms used as context
+    feat_dim: int = 64
+    hidden_dim: int = 64
+    n_layers: int = 4
+    timesteps: int = 500
+    epochs: int = 100
+    lr: float = 1e-3
+    batch_size: int = 8
+    device: str = "cpu"
+    seed: int = 42
+
+
+def _nearest_pocket(example, k: int):
+    lig_centroid = example.ligand_coords.mean(axis=0)
+    d = np.linalg.norm(example.pocket_coords - lig_centroid, axis=1)
+    idx = np.argsort(d)[:k]
+    return example.pocket_coords[idx], example.pocket_types[idx]
+
+
+def make_batch(examples, k: int, device: str):
+    nl = max(e.n_ligand for e in examples)
+    mp = min(k, max(e.n_pocket for e in examples))
+    b = len(examples)
+    x0 = np.zeros((b, nl, 3)); h0 = np.zeros((b, nl, N_LIGAND_TYPES))
+    lig_mask = np.zeros((b, nl), dtype=bool)
+    pc = np.zeros((b, mp, 3)); pt = np.zeros((b, mp), dtype=np.int64)
+    pmask = np.zeros((b, mp), dtype=bool)
+    for i, e in enumerate(examples):
+        n = e.n_ligand
+        x0[i, :n] = e.ligand_coords
+        h0[i, np.arange(n), e.ligand_types] = 1.0
+        lig_mask[i, :n] = True
+        pcoords, ptypes = _nearest_pocket(e, mp)
+        m = len(ptypes)
+        pc[i, :m] = pcoords; pt[i, :m] = ptypes; pmask[i, :m] = True
+    f = lambda a: torch.tensor(a, device=device)
+    return {
+        "x0": f(x0).float(), "h0": f(h0).float(), "lig_mask": f(lig_mask),
+        "pocket_coords": f(pc).float(), "pocket_types": f(pt), "pocket_mask": f(pmask),
+    }
+
+
+class Generator:
+    def __init__(self, cfg: GenConfig | None = None):
+        self.cfg = cfg or GenConfig()
+        self.device = resolve_device(self.cfg.device)
+        denoiser = PocketConditionedDenoiser(self.cfg.feat_dim, self.cfg.hidden_dim,
+                                             self.cfg.n_layers)
+        self.model = PocketDiffusion(denoiser, timesteps=self.cfg.timesteps).to(self.device)
+
+    def train(self, examples, *, verbose: bool = False):
+        seed_everything(self.cfg.seed)
+        opt = torch.optim.AdamW(self.model.parameters(), lr=self.cfg.lr)
+        rng = np.random.default_rng(self.cfg.seed)
+        history = []
+        for epoch in range(self.cfg.epochs):
+            order = rng.permutation(len(examples))
+            self.model.train()
+            tot = 0.0
+            nb = 0
+            for s in range(0, len(order), self.cfg.batch_size):
+                idx = order[s:s + self.cfg.batch_size]
+                batch = make_batch([examples[i] for i in idx], self.cfg.pocket_context_k,
+                                   self.device)
+                loss, _ = self.model.loss(batch)
+                opt.zero_grad(); loss.backward(); opt.step()
+                tot += loss.item(); nb += 1
+            rec = {"epoch": epoch, "loss": round(tot / max(nb, 1), 4)}
+            history.append(rec)
+            if verbose and (epoch % max(1, self.cfg.epochs // 10) == 0 or epoch == self.cfg.epochs - 1):
+                print(f"  epoch {epoch:4d} loss {rec['loss']:.4f}")
+        return history
+
+    def _pocket_tensors(self, example):
+        pc, pt = _nearest_pocket(example, self.cfg.pocket_context_k)
+        m = len(pt)
+        return (torch.tensor(pc, device=self.device).float().unsqueeze(0),
+                torch.tensor(pt, device=self.device).unsqueeze(0),
+                torch.ones(1, m, dtype=torch.bool, device=self.device))
+
+    def sample(self, example, n_atoms: int | None = None, *, seed=None):
+        """Sample a ligand conditioned on example's pocket. Returns (coords, type_idx)."""
+        self.model.eval()
+        n = n_atoms or example.n_ligand
+        pc, pt, pmask = self._pocket_tensors(example)
+        return self.model.sample(n, pt, pc, pmask, device=self.device, seed=seed)
+
+    def reconstruct(self, example, *, start_t: int | None = None, seed=None):
+        """Noise the real ligand to start_t then denoise; return (coords, type_idx, rmsd)."""
+        self.model.eval()
+        pc, pt, pmask = self._pocket_tensors(example)
+        x0 = torch.tensor(example.ligand_coords, device=self.device).float().unsqueeze(0)
+        st = start_t if start_t is not None else self.cfg.timesteps // 2
+        coords, type_idx = self.model.sample(example.n_ligand, pt, pc, pmask,
+                                             device=self.device, start_x=x0,
+                                             start_t=st, seed=seed)
+        rmsd = float(np.sqrt(((coords - example.ligand_coords) ** 2).sum(axis=1).mean()))
+        return coords, type_idx, rmsd
