@@ -19,7 +19,7 @@ trainable systems over shared infrastructure:
 ## Status
 
 **Complete through M11 (CPU).** All three subsystems are built, integrated, and
-evidenced; the full test suite (135 tests) passes CPU-only. Honest headline: this
+evidenced; the full test suite (144 tests) passes CPU-only. Honest headline: this
 is a correct, leakage-controlled, reproducible *method* — not a usable drug
 designer. The structural track runs in a 6-complex memorization regime; corpus
 scale, a real docking engine, and external validation are gated on blocked data
@@ -65,7 +65,7 @@ python -I scripts/demo.py
 ```bash
 pip install -e ".[ml-cpu]"  # CPU ML stack: numpy, torch (CPU), rdkit, transformers, scipy
 python scripts/show_env.py  # print detected compute environment
-python -m pytest -q         # full suite: 135 passed (CPU-only)
+python -m pytest -q         # full suite: 144 passed (CPU-only)
 ```
 
 For the ML stack (torch CPU wheel, RDKit, etc.) see

@@ -1,0 +1,107 @@
+{
+  "compute": {
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.13.18",
+    "torch_available": true,
+    "cuda_available": false,
+    "mps_available": false,
+    "resolved_auto_device": "cpu",
+    "cpu_count": 4,
+    "torch_version": "2.15.0+cu132"
+  },
+  "config": {
+    "method": "bonds",
+    "device": "auto",
+    "epochs": 300,
+    "batch_size": 16,
+    "timesteps": 200,
+    "feat_dim": 64,
+    "hidden_dim": 64,
+    "n_layers": 4,
+    "lr": 0.001,
+    "seed": 0
+  },
+  "resolved_device": "cpu",
+  "dataset": {
+    "n_examples": 76,
+    "n_distinct_ligands": 63,
+    "n_scaffolds": 55,
+    "ligand_atoms_mean": 23.7,
+    "ligand_atoms_min": 16,
+    "ligand_atoms_max": 43,
+    "pocket_atoms_mean": 362.1
+  },
+  "split_audit": {
+    "split_type": "scaffold_cold",
+    "passed": true,
+    "findings": [
+      {
+        "check": "scaffold",
+        "shared": 0,
+        "severity": "OK"
+      },
+      {
+        "check": "ligand_smiles",
+        "shared": 0,
+        "severity": "OK"
+      },
+      {
+        "check": "pdb_id",
+        "shared": 0,
+        "severity": "OK"
+      }
+    ],
+    "n_train": 52,
+    "n_val": 7,
+    "n_test": 17
+  },
+  "train_seconds": 721.0,
+  "train_history_tail": {
+    "epoch": 299,
+    "loss": 0.9838
+  },
+  "test_roundtrip": {
+    "n": 17,
+    "sanitize": 17,
+    "match": 17,
+    "sanitize_rate": 1.0,
+    "match_rate": 1.0
+  },
+  "test_denovo": {
+    "n": 102,
+    "valid": 102,
+    "connected": 0,
+    "valid_rate": 1.0,
+    "connected_rate": 0.0,
+    "mean_largest_frag_frac": 0.098
+  },
+  "test_reconstruction_curve": [
+    {
+      "start_t": 10,
+      "n": 68,
+      "connected": 68,
+      "type_change": 0.0
+    },
+    {
+      "start_t": 14,
+      "n": 68,
+      "connected": 68,
+      "type_change": 0.0026
+    },
+    {
+      "start_t": 18,
+      "n": 68,
+      "connected": 58,
+      "type_change": 0.0196
+    },
+    {
+      "start_t": 25,
+      "n": 68,
+      "connected": 23,
+      "type_change": 0.0473
+    }
+  ],
+  "build_report": null
+}

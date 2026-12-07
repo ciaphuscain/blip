@@ -41,14 +41,33 @@ and run. This is deliberately under-powered — few dozen complexes, short CPU
 training — so it validates the plumbing and gives an honest in-regime data point,
 **not** a trained generator.
 
-<!-- RESULTS: filled from docs/experiments/m12-runs/run-cpu-80.json -->
-_The small-scale CPU validation run (≈76 complexes, 300 epochs, scaffold-cold
-held-out test split) is in progress; its held-out numbers — round-trip
-sanitize/match, de-novo `connected_rate`, and the reconstruction curve — will be
-recorded here and in `docs/experiments/m12-runs/` once it completes. The result
-is expected to remain fragmented at this scale and short CPU schedule; it
-validates the pipeline, and the GPU run above is what tests the data-scale
-hypothesis._
+<!-- RESULTS: docs/experiments/m12-runs/run-cpu-80.json -->
+Run: 76 bond-annotated complexes built from an 80-entry RCSB manifest, 63 distinct
+ligands, 55 scaffolds, ligand heavy atoms 16–43 (mean 23.7), pocket mean 362 atoms.
+Scaffold-cold split **train 52 / val 7 / test 17**, leakage audit passed. Trained on
+CPU (721 s, 300 epochs, 200 diffusion steps); all metrics are on the **held-out test
+split** (molecules whose scaffolds the model never saw).
+
+| held-out metric | value | reading |
+|---|---|---|
+| round-trip sanitize | **17 / 17** | representation decodes unseen ligands to real molecules |
+| round-trip constitutional match | **17 / 17** | …with the correct 2D graph + bond orders |
+| de-novo RDKit-valid | 102 / 102 | samples sanitize |
+| **de-novo connected** | **0 / 102** | …but none forms a single connected molecule |
+| de-novo mean largest fragment | 9.8% of atoms | the geometry is a diffuse cloud |
+| reconstruction connected @ start_t=10 / 14 / 18 / 25 | 68/68 · 68/68 · 58/68 · 23/68 | connected only at near-copy noise (type-change ≈0) |
+
+**Two honest findings.** (1) The representation **generalizes**: it round-trips
+unseen scaffold-cold drug molecules losslessly (17/17 sanitize *and* constitutional
+match) — a real step beyond M11's in-set round-trip. (2) De-novo generation **still
+fragments** (0/102 connected) even after scaling the training set 6 → 52 complexes
+with a proper held-out split; the connectivity-vs-change cliff from M11 §4 reappears
+on held-out ligands. On this short CPU schedule, more data did not fix de-novo
+connectivity. This is not the final word — the GPU command above runs the real
+schedule — but it is direct evidence that connectivity is likely an **architectural**
+limit of diffusing coordinates and reading bonds off a cloud, not merely a data-volume
+limit. It is the empirical basis for the BLIP-Gen pivot to graph-first generation
+(generate a connected, valence-valid molecular graph, then condition 3D on it).
 
 ## How to run the real thing (GPU)
 
