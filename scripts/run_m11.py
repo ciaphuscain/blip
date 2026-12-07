@@ -207,6 +207,7 @@ def main():
     ap.add_argument("--timesteps", type=int, default=200)
     ap.add_argument("--k", type=int, default=6)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--device", default="auto", help="auto|cpu|cuda|cuda:N|mps")
     ap.add_argument("--out", default="docs/experiments/m11-runs/rcsb-demo.json")
     args = ap.parse_args()
 
@@ -224,7 +225,7 @@ def main():
               f"(S{r['n_single']}/D{r['n_double']}/T{r['n_triple']}/A{r['n_aromatic']})")
 
     cfg = GenConfig(method="bonds", epochs=args.epochs, timesteps=args.timesteps,
-                    seed=args.seed)
+                    seed=args.seed, device=args.device)
     print(f"training bond generator (epochs={args.epochs}, timesteps={args.timesteps})...")
     t0 = time.perf_counter()
     gen = Generator(cfg)
@@ -246,7 +247,7 @@ def main():
 
     print("experiment 3: native-bond recovery (per-pocket memorize+reconstruct)...")
     rec_cfg = GenConfig(method="bonds", epochs=max(200, args.epochs),
-                        timesteps=args.timesteps, seed=args.seed)
+                        timesteps=args.timesteps, seed=args.seed, device=args.device)
     recovery = experiment_bond_recovery(examples, rec_cfg, args.seed)
     for r in recovery:
         print(f"  {r['pdb_id']}: edge_acc={r['edge_accuracy']} "

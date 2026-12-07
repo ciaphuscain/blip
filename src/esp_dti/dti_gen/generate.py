@@ -7,7 +7,7 @@ roadmap's M6 intent. CPU-first; GPU only changes speed.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
 import numpy as np
 import torch
@@ -209,3 +209,31 @@ class Generator:
                                              start_t=st, seed=seed)
         rmsd = float(np.sqrt(((coords - lig_example.ligand_coords) ** 2).sum(axis=1).mean()))
         return coords, type_idx, rmsd
+
+    # ---- checkpointing (M12: persist GPU runs) ----
+
+    def save(self, path):
+        """Serialize config, model weights and the fitted size prior to one file."""
+        from pathlib import Path
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        torch.save({
+            "cfg": asdict(self.cfg),
+            "model_state": self.model.state_dict(),
+            "size_prior": asdict(self.size_prior) if self.size_prior is not None else None,
+        }, path)
+
+    @classmethod
+    def load(cls, path, *, device: str | None = None):
+        """Rebuild a Generator from a checkpoint. ``device`` overrides the saved
+        one (e.g. load a GPU-trained model on CPU for evaluation)."""
+        from esp_dti.dti_gen.size_prior import SizePrior
+        ckpt = torch.load(path, map_location="cpu", weights_only=False)
+        cfg = GenConfig(**ckpt["cfg"])
+        if device is not None:
+            cfg.device = device
+        gen = cls(cfg)
+        gen.model.load_state_dict(ckpt["model_state"])
+        gen.model.to(gen.device)
+        if ckpt.get("size_prior") is not None:
+            gen.size_prior = SizePrior(**ckpt["size_prior"])
+        return gen

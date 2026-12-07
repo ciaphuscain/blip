@@ -19,8 +19,12 @@ htmlcov/
 data/raw/*
 data/processed/*
 !data/**/.gitkeep
+# M12 data-scale set: track the manifest, never the downloaded PDB/SDF bytes or cache
+data/m12/raw/
+data/m12/*.pkl
 checkpoints/*
 !checkpoints/.gitkeep
+ckpt/
 experiments/*
 !experiments/.gitkeep
 

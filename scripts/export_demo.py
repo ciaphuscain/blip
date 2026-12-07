@@ -154,6 +154,7 @@ def main():
     ap.add_argument("--timesteps", type=int, default=200)
     ap.add_argument("--k", type=int, default=8)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--device", default="auto", help="auto|cpu|cuda|cuda:N|mps")
     ap.add_argument("--out", default="docs/demo/demo-data.json")
     args = ap.parse_args()
 
@@ -162,7 +163,7 @@ def main():
     print(f"{len(examples)} bond-annotated targets")
 
     cfg = GenConfig(method="bonds", epochs=args.epochs, timesteps=args.timesteps,
-                    seed=args.seed)
+                    seed=args.seed, device=args.device)
     print(f"training bond generator (epochs={args.epochs})...")
     gen = Generator(cfg)
     gen.train(examples)
