@@ -162,6 +162,28 @@ def test_sampled_graph_decodes():
                    for f in flags)
 
 
+# ---- end-to-end graph -> 3D conformer ----
+
+def test_sample_3d_conformer_or_honest_failure():
+    train = [_synth(s, seed=i) for i, s in enumerate(_SMILES)]
+    gg = GraphGenerator(GraphGenConfig(epochs=20, d_model=32, device="cpu", seed=0))
+    gg.train(train)
+    got_a_conformer = False
+    for i, ex in enumerate(train):
+        mol, flags = gg.sample_3d(ex, seed=30 + i, optimize=False)
+        assert isinstance(flags, list) and flags
+        if mol is not None and mol.GetNumConformers() > 0:
+            # a produced conformer must be labelled, and placed, not docked
+            assert "etkdg_3d" in flags
+            assert "centred_on_pocket_centroid" in flags
+            got_a_conformer = True
+        else:
+            # failure is allowed but must be explicit, never a silent drop
+            assert any(f in ("graph_invalid_no_3d", "etkdg_embed_failed_2d_only")
+                       for f in flags)
+    assert got_a_conformer  # at least one small molecule embeds
+
+
 # ---- checkpoint reproduces samples ----
 
 def test_checkpoint_roundtrip_reproduces_samples(tmp_path):

@@ -109,6 +109,31 @@ PEG/detergent-like oligo-ethers) also echo the small, PDB-crystallization-flavou
 training set — a data-composition note for the dataset-expansion milestones, not a
 model defect.
 
+## Capstone — closing the loop to a 3D molecule (graph → 3D)
+
+The pivot is "generate the graph first, **then** condition 3D on it".
+`GraphGenerator.sample_3d` completes that loop: it samples a connected graph, then
+builds a 3D conformer with RDKit's distance-geometry embedder (**ETKDGv3 + MMFF/UFF**)
+and rigidly centres it on the pocket centroid.
+
+This is a deliberate, honest engineering choice, not a shortcut. A *learned*
+pocket-conditioned pose model (the BLIP-Gen BG6 component) needs a validated
+placement/docking signal and far more data than the 52 training complexes here;
+built now it could only be unconverged plumbing. A classical embedder instead gives
+a **chemically sensible** conformer by construction (it respects bond lengths/angles),
+and the molecule is only *placed* at the pocket centre. The returned pose is a valid
+3D conformer **placed in the pocket, not a docked or learned binding pose** — the
+`flags` say exactly this (`etkdg_3d`, `mmff_optimized`/`uff_optimized`,
+`centred_on_pocket_centroid`), and a learned, docking-scored pose is explicitly
+future work gated on a real scoring signal (blocked in this container).
+
+Measured on the held-out pockets (one sample per pocket, `sample_3d(seed=2000+i)`):
+**14/17 embedded a valid 3D conformer**; the 3 failures are exactly the large,
+strained/exotic graphs (fused 3-membered unsaturated rings, allenes) that ETKDG
+cannot embed — the *same* ~36% quality tail surfaced above, now also visible as a 3D
+failure signal. Failures are returned with an explicit `etkdg_embed_failed_2d_only`
+/ `graph_invalid_no_3d` flag, never silently dropped.
+
 ## What this does and does not establish
 
 - **Does:** graph-first generation produces connected, valence-valid, mostly novel

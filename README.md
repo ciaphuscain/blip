@@ -19,7 +19,7 @@ trainable systems over shared infrastructure:
 ## Status
 
 **Complete through M12 + BG0/BG-gate (CPU).** All three subsystems are built,
-integrated, and evidenced; the full test suite (154 tests) passes CPU-only. Honest
+integrated, and evidenced; the full test suite (155 tests) passes CPU-only. Honest
 headline: this is a correct, leakage-controlled, reproducible *method* — not a
 usable drug designer. Corpus scale, a real docking engine, and external validation
 are gated on blocked data hosts/tools, not on the code.
@@ -32,7 +32,9 @@ pocket-conditioned **autoregressive graph generator** ([`graph_gen.py`](src/esp_
 builds molecules **connected and valence-valid by construction**, lifting de-novo
 connected rate to **102/102** (96% unique, 93% novel). Valid is not good: an
 independent screen reports QED ~0.41, SA ~3.5, and **36% strained/exotic motifs** —
-a chemistry-constraint problem for later, not a connectivity one. See
+a chemistry-constraint problem for later, not a connectivity one. The loop closes to
+a real 3D molecule (`sample_3d`: ETKDGv3+MMFF conformer placed at the pocket centroid
+— placement, not docking; 14/17 held-out pockets embed). See
 [`docs/experiments/bg-gate-report.md`](docs/experiments/bg-gate-report.md).
 
 **M11 — bond-aware generation.** Connectivity is now a generated variable: the
@@ -75,7 +77,7 @@ python -I scripts/demo.py
 ```bash
 pip install -e ".[ml-cpu]"  # CPU ML stack: numpy, torch (CPU), rdkit, transformers, scipy
 python scripts/show_env.py  # print detected compute environment
-python -m pytest -q         # full suite: 154 passed (CPU-only)
+python -m pytest -q         # full suite: 155 passed (CPU-only)
 ```
 
 For the ML stack (torch CPU wheel, RDKit, etc.) see

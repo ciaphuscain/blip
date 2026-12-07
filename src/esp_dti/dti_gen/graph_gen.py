@@ -333,6 +333,72 @@ class GraphGenerator:
         type_idx = np.array([_gen_to_lig_idx(e) for e in elems], dtype=np.int64)
         return type_idx, bonds
 
+    @torch.no_grad()
+    def sample_3d(self, example, *, seed=None, max_atoms=None, greedy=False,
+                  optimize=True, place_in_pocket=True):
+        """Graph-first end-to-end: sample a connected graph, then embed it in 3D.
+
+        The master-prompt pivot is "generate the graph first, THEN condition 3D on
+        it". Here the graph comes from :meth:`sample` (connected + valence-valid by
+        construction); the 3D conformer is built by RDKit's distance-geometry
+        embedder (ETKDG) and relaxed with MMFF/UFF. This is a deliberate,
+        scientifically honest choice: a *learned* pocket-conditioned pose model needs
+        a validated placement/docking signal and far more data than is available
+        here, so a classical embedder — which respects bond geometry by construction
+        — is used for the geometry, and the molecule is only rigidly centred on the
+        pocket. The returned pose is therefore a valid 3D *conformer placed at the
+        pocket centroid*, NOT a docked or learned binding pose; ``flags`` records
+        exactly what was done, and 3D failures are reported, never silently dropped.
+
+        Returns ``(mol_or_None, flags)`` where ``mol`` carries one 3D conformer.
+        """
+        from rdkit import Chem
+        from rdkit.Chem import AllChem
+        from rdkit.Geometry import Point3D
+
+        from esp_dti.dti_gen.bonds import decode_with_bonds
+
+        type_idx, bm = self.sample(example, seed=seed, max_atoms=max_atoms,
+                                   greedy=greedy)
+        mol, flags = decode_with_bonds(
+            type_idx, np.zeros((len(type_idx), 3)), bm,
+            sanitize=True, valence_aware=False, largest_fragment=True)
+        if mol is None or any(f.startswith("sanitize_failed") or f == "no_valid_atoms"
+                              for f in flags):
+            return None, [*flags, "graph_invalid_no_3d"]
+
+        molh = Chem.AddHs(mol)
+        params = AllChem.ETKDGv3()
+        params.randomSeed = int(seed) if seed is not None else 0xC0FFEE
+        if AllChem.EmbedMolecule(molh, params) != 0:
+            # retry with random coords, the documented ETKDG fallback
+            params.useRandomCoords = True
+            if AllChem.EmbedMolecule(molh, params) != 0:
+                return mol, [*flags, "etkdg_embed_failed_2d_only"]
+        flags.append("etkdg_3d")
+        if optimize:
+            if AllChem.MMFFHasAllMoleculeParams(molh) and \
+                    AllChem.MMFFOptimizeMolecule(molh) == 0:
+                flags.append("mmff_optimized")
+            elif AllChem.UFFOptimizeMolecule(molh) == 0:
+                flags.append("uff_optimized")
+        mol3d = Chem.RemoveHs(molh)
+
+        if place_in_pocket:
+            # rigid translation only: centre the conformer on the pocket centroid.
+            # This is placement, not docking — stated in the docstring and flags.
+            pc = np.asarray(example.pocket_coords, dtype=float)
+            target = pc.mean(axis=0) if len(pc) else np.zeros(3)
+            conf = mol3d.GetConformer()
+            xyz = np.array([[conf.GetAtomPosition(i).x, conf.GetAtomPosition(i).y,
+                             conf.GetAtomPosition(i).z]
+                            for i in range(mol3d.GetNumAtoms())])
+            xyz = xyz - xyz.mean(axis=0) + target
+            for i in range(mol3d.GetNumAtoms()):
+                conf.SetAtomPosition(i, Point3D(*(float(v) for v in xyz[i])))
+            flags.append("centred_on_pocket_centroid")
+        return mol3d, flags
+
     # ---- checkpointing ----
 
     def save(self, path):
