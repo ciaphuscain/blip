@@ -1,0 +1,188 @@
+{
+  "experiment": "BG-gate: graph-first de-novo connectivity",
+  "dataset": {
+    "cache": "data/m12/cache.pkl",
+    "n": 76,
+    "n_train": 52,
+    "n_test": 17,
+    "split": "scaffold-cold",
+    "audit": {
+      "split_type": "scaffold_cold",
+      "passed": true,
+      "findings": [
+        {
+          "check": "scaffold",
+          "shared": 0,
+          "severity": "OK"
+        },
+        {
+          "check": "ligand_smiles",
+          "shared": 0,
+          "severity": "OK"
+        },
+        {
+          "check": "pdb_id",
+          "shared": 0,
+          "severity": "OK"
+        }
+      ],
+      "n_train": 52,
+      "n_val": 7,
+      "n_test": 17
+    }
+  },
+  "config": {
+    "d_model": 64,
+    "epochs": 300,
+    "samples_per_pocket": 6,
+    "seed": 0
+  },
+  "compute": {
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.13.18",
+    "torch_available": true,
+    "cuda_available": false,
+    "mps_available": false,
+    "resolved_auto_device": "cpu",
+    "cpu_count": 4,
+    "torch_version": "2.15.0+cu132"
+  },
+  "train_final_loss": 0.184,
+  "baseline_diffusion_denovo": {
+    "source": "docs/experiments/m12-report.md",
+    "connected": "0/102",
+    "connected_rate": 0.0
+  },
+  "denovo": {
+    "n_samples": 102,
+    "samples_per_pocket": 6,
+    "n_pockets": 17,
+    "connected_rate": 1.0,
+    "valid_rate": 1.0,
+    "unique_rate_over_valid": 0.9608,
+    "novel_rate_over_valid": 0.9314,
+    "n_connected": 102,
+    "n_valid": 102,
+    "n_unique_valid": 98,
+    "n_novel_valid": 95,
+    "size_mean": 18.64,
+    "size_std": 10.16,
+    "size_min": 3,
+    "size_max": 51,
+    "element_hist": {
+      "C": 1431,
+      "N": 92,
+      "O": 331,
+      "S": 27,
+      "F": 4,
+      "P": 3,
+      "CL": 13
+    },
+    "sample_molecules": [
+      {
+        "pocket": "5OU0",
+        "n_atoms": 38,
+        "connected": true,
+        "smiles": "C=C(OCC(=O)O)C(O)=C1C=Cc2ccc(C)c(c2)C=C1CCCCCCCCCCCCCCC(=O)O"
+      },
+      {
+        "pocket": "5XTV",
+        "n_atoms": 9,
+        "connected": true,
+        "smiles": "OCC1=CCOCCO1"
+      },
+      {
+        "pocket": "6SY3",
+        "n_atoms": 30,
+        "connected": true,
+        "smiles": "CC1=C=C1C1=C(c2c3c[nH]c2-3)C2=C(C3=C(C)NC3=C=C1NC1=C=C1)C1OP(=O)(O2)O1"
+      },
+      {
+        "pocket": "6TE2",
+        "n_atoms": 48,
+        "connected": true,
+        "smiles": "O=C1OC2C3(S)OC(N4CO4)C3C23NOC1=CC1=CCCOC2C(OCCOC(O)C12OCCO)C1OC1C(O)OC1COOC1OO3"
+      },
+      {
+        "pocket": "7FEU",
+        "n_atoms": 25,
+        "connected": true,
+        "smiles": "CCCCCCCCCCCCCCCCCCCCCCC(=O)O"
+      },
+      {
+        "pocket": "7FF6",
+        "n_atoms": 40,
+        "connected": true,
+        "smiles": "CCCCCCCC=C1OOC2C1=CCC2OC1SC(N2CCC2)=C(N2CCC2)C1ON=C1NNCC1=NN=N"
+      },
+      {
+        "pocket": "7FFK",
+        "n_atoms": 15,
+        "connected": true,
+        "smiles": "O=C(O)c1csc(C2CCCCOC2)n1"
+      },
+      {
+        "pocket": "7OTU",
+        "n_atoms": 19,
+        "connected": true,
+        "smiles": "CCCCCCCCCCCCCCCCC(=O)O"
+      },
+      {
+        "pocket": "7OUZ",
+        "n_atoms": 15,
+        "connected": true,
+        "smiles": "CC1CCCCCCCCCCC(=O)O1"
+      },
+      {
+        "pocket": "7VB1",
+        "n_atoms": 20,
+        "connected": true,
+        "smiles": "NCCC(N)C1OC(CO)=C2C(O)=C2OCCOC1O"
+      },
+      {
+        "pocket": "7X4J",
+        "n_atoms": 25,
+        "connected": true,
+        "smiles": "O=C(O)C1C=CCCCC=CCCCCCCCCCCCCCC1"
+      },
+      {
+        "pocket": "8UVZ",
+        "n_atoms": 16,
+        "connected": true,
+        "smiles": "O=C1CCCCCC2=CC(=CCCO1)C=C2"
+      },
+      {
+        "pocket": "9HDS",
+        "n_atoms": 13,
+        "connected": true,
+        "smiles": "OCCOCCOCCOCCO"
+      },
+      {
+        "pocket": "9HDW",
+        "n_atoms": 15,
+        "connected": true,
+        "smiles": "CCCCCCCC=CC=C(Cl)C(=O)O"
+      },
+      {
+        "pocket": "9HOO",
+        "n_atoms": 7,
+        "connected": true,
+        "smiles": "C1=COCCOC1"
+      },
+      {
+        "pocket": "9PWM",
+        "n_atoms": 32,
+        "connected": true,
+        "smiles": "O=C(O)c1c(C=CC2=C3C=C(O3)C(Cl)=CC=COC(C(Cl)=CC3=CC3)=C2Cl)ccsc1=O"
+      },
+      {
+        "pocket": "9TCU",
+        "n_atoms": 18,
+        "connected": true,
+        "smiles": "OC1=C(OC2C=C(C=P)N=C3C4=C(C4)N3C2O)C1"
+      }
+    ]
+  }
+}

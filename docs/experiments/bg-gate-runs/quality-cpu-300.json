@@ -1,0 +1,39 @@
+{
+  "experiment": "BG-gate quality screen (valid != good)",
+  "n_valid_scored": 102,
+  "qed": {
+    "n": 102,
+    "median": 0.414,
+    "mean": 0.431,
+    "max": 0.84
+  },
+  "sa_score": {
+    "n": 102,
+    "median": 3.52,
+    "note": "1 (easy) .. 10 (hard); Ertl & Schuffenhauer"
+  },
+  "pains_alert_rate": 0.039,
+  "exotic_substructure_rate": 0.363,
+  "exotic_counts": {
+    "allene_or_cumulene": 9,
+    "peroxide": 7,
+    "C=P_phosphaalkene": 1,
+    "three_membered_unsaturated": 27,
+    "N-N-N_chain": 0
+  },
+  "clean_rate_no_pains_no_exotic": 0.608,
+  "examples_flagged": [
+    "COC(=O)CC1=C2C3=C2[SH]1C(C1=CC1)=C3C  <- three_membered_unsaturated",
+    "CCCCCCCCC1CC(C2C3OS(=O)(=O)ON32)C1  <- allene_or_cumulene",
+    "COC1=C(O)c2cc3c(c(c2O)OC(C=C2C=CO2)=C1)C1=c2c4cc5c(c6c([nH]c2=5)=C6C(=O)NC2=C=C2CCC(C4)NC(CCC2=CC2)C3)N=N1  <- allene_or_cumulene,three_membered_unsaturated",
+    "C1=C2C=COC3CCOC=1C3OCCOCCO2  <- allene_or_cumulene",
+    "OCCOCCOCCOC1=CC1  <- three_membered_unsaturated",
+    "OCCOCCOC1=CC1  <- three_membered_unsaturated",
+    "CC1=C=C1C1=C(c2c3c[nH]c2-3)C2=C(C3=C(C)NC3=C=C1NC1=C=C1)C1OP(=O)(O2)O1  <- allene_or_cumulene,three_membered_unsaturated",
+    "CC(=O)COOC1C(ON=C(C)C)C2OC3C(OC4C(C)OC45OC35)C(O)C3=C(SC12N)C3N  <- peroxide,three_membered_unsaturated",
+    "NC1(SC(=O)OC2CCC2)CC2(NOO2)C1OCC(=O)O  <- peroxide",
+    "O=S(OCCO)ONC1C=C1  <- three_membered_unsaturated",
+    "O=C1OC2C3(S)OC(N4CO4)C3C23NOC1=CC1=CCCOC2C(OCCOC(O)C12OCCO)C1OC1C(O)OC1COOC1OO3  <- peroxide",
+    "CC=CC1=C2C=C=CC(=CC3=C(C(=O)O)C=C[SH]4C2=C34)O1  <- allene_or_cumulene,three_membered_unsaturated"
+  ]
+}

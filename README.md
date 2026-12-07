@@ -18,12 +18,22 @@ trainable systems over shared infrastructure:
 
 ## Status
 
-**Complete through M11 (CPU).** All three subsystems are built, integrated, and
-evidenced; the full test suite (144 tests) passes CPU-only. Honest headline: this
-is a correct, leakage-controlled, reproducible *method* — not a usable drug
-designer. The structural track runs in a 6-complex memorization regime; corpus
-scale, a real docking engine, and external validation are gated on blocked data
-hosts/tools, not on the code.
+**Complete through M12 + BG0/BG-gate (CPU).** All three subsystems are built,
+integrated, and evidenced; the full test suite (154 tests) passes CPU-only. Honest
+headline: this is a correct, leakage-controlled, reproducible *method* — not a
+usable drug designer. Corpus scale, a real docking engine, and external validation
+are gated on blocked data hosts/tools, not on the code.
+
+**BG-gate — the connectivity fix.** The M11/M12 coordinate-diffusion generator
+produced **0/102** connected molecules de novo on a scaffold-cold held-out split
+(the representation round-trips losslessly — 17/17 — but de-novo samples fragment).
+BG0 diagnosed this as architectural, and the graph-first pivot fixes it: a
+pocket-conditioned **autoregressive graph generator** ([`graph_gen.py`](src/esp_dti/dti_gen/graph_gen.py))
+builds molecules **connected and valence-valid by construction**, lifting de-novo
+connected rate to **102/102** (96% unique, 93% novel). Valid is not good: an
+independent screen reports QED ~0.41, SA ~3.5, and **36% strained/exotic motifs** —
+a chemistry-constraint problem for later, not a connectivity one. See
+[`docs/experiments/bg-gate-report.md`](docs/experiments/bg-gate-report.md).
 
 **M11 — bond-aware generation.** Connectivity is now a generated variable: the
 generator jointly diffuses atom coordinates, element types **and a per-pair bond
@@ -65,7 +75,7 @@ python -I scripts/demo.py
 ```bash
 pip install -e ".[ml-cpu]"  # CPU ML stack: numpy, torch (CPU), rdkit, transformers, scipy
 python scripts/show_env.py  # print detected compute environment
-python -m pytest -q         # full suite: 144 passed (CPU-only)
+python -m pytest -q         # full suite: 154 passed (CPU-only)
 ```
 
 For the ML stack (torch CPU wheel, RDKit, etc.) see
