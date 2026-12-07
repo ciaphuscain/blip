@@ -1,0 +1,20 @@
+{
+  "experiment": "reconstruct_bonds connectivity-vs-change curve",
+  "description": "Forward-noise each real ligand (coords+types+bond matrix) to start_t, then denoise. Measures whether partial-noise reconstruction yields CONNECTED molecules and how much they actually differ from the seed. 6 RCSB complexes, 4 seeds each (n=24), timesteps=100, 300 epochs, seed 0.",
+  "columns": ["start_t", "valid", "n", "connected", "bond_change", "type_change", "rmsd_angstrom"],
+  "rows": [
+    [10, 24, 24, 22, 0.000, 0.006, 1.12],
+    [12, 24, 24, 16, 0.002, 0.020, 1.37],
+    [14, 24, 24, 10, 0.005, 0.049, 1.58],
+    [16, 24, 24, 3, 0.011, 0.082, 1.79],
+    [18, 24, 24, 0, 0.016, 0.114, 1.98],
+    [20, 24, 24, 0, 0.025, 0.158, 2.18],
+    [22, 24, 24, 0, 0.032, 0.194, 2.36],
+    [25, 24, 24, 0, 0.053, 0.187, 2.47],
+    [40, 23, 24, 0, 0.085, 0.335, 3.62],
+    [60, 20, 24, 0, 0.098, 0.427, 4.98],
+    [80, 20, 24, 0, 0.101, 0.467, 6.03],
+    [100, 18, 24, 0, 0.113, 0.511, 7.44]
+  ],
+  "finding": "Connectivity and change are mutually exclusive at n=6. Connected outputs occur only while the sample stays within ~2% atom-type change of the seed (near-copy); once >~5% of atoms change, connectivity collapses to 0. There is no start_t that gives both a materially different molecule and a connected one. The model memorizes 6 molecules; it has not learned a connected-geometry manifold, so de novo and meaningful-variant generation both fragment. Honest viable modes: start_t=0 lossless round-trip (proven 6/6) and start_t<=12 pose denoising / near-copy reconstruction."
+}

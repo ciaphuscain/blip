@@ -47,6 +47,7 @@ class GenExample:
     pocket_coords: np.ndarray     # (M,3) float, pocket-centered
     center: np.ndarray            # (3,) original pocket centroid
     smiles: str | None = None
+    bond_types: np.ndarray | None = None  # (N,N) int into BOND_TYPES (M11), or None
 
     @property
     def n_ligand(self):
@@ -120,6 +121,78 @@ def build_gen_example(parsed, *, ligand_resname=None, sdf_mol=None, cutoff: floa
         pocket_coords=pk_coords,
         center=np.asarray(center, dtype=float),
         smiles=smiles,
+    )
+
+
+def build_gen_example_bonds(parsed, *, template_mol, resname, cutoff: float = 8.0,
+                            pocket_max_atoms: int | None = 600,
+                            bond_sanity: float = 2.4) -> GenExample | None:
+    """Build a bond-annotated GenExample from a crystal complex (M11).
+
+    Ligand *coordinates and elements* come from the PDB (so they are in the
+    crystal frame, aligned with the pocket); ligand *bonds* come from a template
+    mol (the component's CCD ideal SDF, which carries authoritative bond orders).
+    Crystal ligands are stored in canonical CCD atom order, so bonds transfer by
+    position — guarded by an element-order check (:func:`bond_matrix_from_template`)
+    and then by a distance check: every transferred bond must join two atoms
+    within ``bond_sanity`` Å in the real coordinates, which rejects any wrong
+    correspondence (e.g. a same-element transposition). Everything is centered on
+    the pocket centroid.
+
+    Returns None if the ligand/pocket is empty, the template cannot be matched,
+    or a transferred bond fails the distance sanity check."""
+    from esp_dti.dti_gen.bonds import bond_matrix_from_template
+    from esp_dti.structural.pocket import extract_pocket
+    from esp_dti.structural.prep import largest_ligand_by_resname, prep_structure
+
+    if template_mol is None:
+        return None
+    prep = prep_structure(parsed.atoms, drop_hydrogens=True)
+    het = prep.ligand_candidates
+    cand = het.mask(het.resname == resname)
+    if len(cand) == 0:
+        return None
+    sub = largest_ligand_by_resname(cand)
+    lig = cand.mask(sub["mask"])
+    heavy = ~lig.is_hydrogen
+    lig_coords = lig.coords[heavy]
+    lig_elems = [e.upper() for e in lig.element[heavy]]
+    if len(lig_coords) == 0:
+        return None
+
+    try:
+        lig_types, bm = bond_matrix_from_template(template_mol, lig_elems)
+    except ValueError:
+        return None
+    # distance sanity: a correct bond joins atoms within a covalent-plausible range
+    for i in range(len(lig_coords)):
+        for j in range(i + 1, len(lig_coords)):
+            if bm[i, j] > 0 and float(np.linalg.norm(lig_coords[i] - lig_coords[j])) > bond_sanity:
+                return None
+
+    pocket = extract_pocket(prep.protein, lig_coords, cutoff=cutoff)
+    pocket_atoms = prep.protein.mask(pocket.atom_mask & ~prep.protein.is_hydrogen)
+    if len(pocket_atoms) == 0:
+        return None
+
+    center = lig_coords.mean(axis=0) if pocket.n_residues == 0 else pocket.center
+    pk_coords = pocket_atoms.coords - center
+    pk_types = _elem_indices(pocket_atoms.element, POCKET_ELEM_TO_IDX)
+    if pocket_max_atoms is not None and len(pk_coords) > pocket_max_atoms:
+        d = np.linalg.norm(pk_coords - (lig_coords.mean(0) - center), axis=1)
+        keep = np.argsort(d)[:pocket_max_atoms]
+        pk_coords, pk_types = pk_coords[keep], pk_types[keep]
+
+    from rdkit import Chem
+    try:
+        smiles = Chem.MolToSmiles(template_mol)
+    except Exception:  # noqa: BLE001
+        smiles = None
+
+    return GenExample(
+        pdb_id=parsed.pdb_id, ligand_types=lig_types, ligand_coords=lig_coords - center,
+        pocket_types=pk_types, pocket_coords=pk_coords,
+        center=np.asarray(center, dtype=float), smiles=smiles, bond_types=bm,
     )
 
 

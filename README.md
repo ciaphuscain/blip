@@ -18,12 +18,22 @@ trainable systems over shared infrastructure:
 
 ## Status
 
-**Complete through M10 (CPU).** All three subsystems are built, integrated, and
-evidenced; the full test suite (120 tests) passes CPU-only. Honest headline: this
+**Complete through M11 (CPU).** All three subsystems are built, integrated, and
+evidenced; the full test suite (135 tests) passes CPU-only. Honest headline: this
 is a correct, leakage-controlled, reproducible *method* — not a usable drug
 designer. The structural track runs in a 6-complex memorization regime; corpus
 scale, a real docking engine, and external validation are gated on blocked data
 hosts/tools, not on the code.
+
+**M11 — bond-aware generation.** Connectivity is now a generated variable: the
+generator jointly diffuses atom coordinates, element types **and a per-pair bond
+matrix** on one E(3)-equivariant trunk, so a sample decodes (via RDKit
+sanitization) into a real molecule with double/triple/aromatic bonds — not a
+single-bond skeleton. The bond representation is lossless (6/6 real drugs
+round-trip exactly); a valence-aware decoder lifts sampled validity to 0.97, 58%
+carrying a real multi-bond. Validity is not quality: QED/SA stay poor at n=6, and
+exact bond-graph recovery is weak — both reported, not hidden. There is a
+shareable interactive demo in [`docs/demo/`](docs/demo/).
 
 Read these to assess the project:
 
@@ -55,7 +65,7 @@ python -I scripts/demo.py
 ```bash
 pip install -e ".[ml-cpu]"  # CPU ML stack: numpy, torch (CPU), rdkit, transformers, scipy
 python scripts/show_env.py  # print detected compute environment
-python -m pytest -q         # full suite: 120 passed (CPU-only)
+python -m pytest -q         # full suite: 135 passed (CPU-only)
 ```
 
 For the ML stack (torch CPU wheel, RDKit, etc.) see

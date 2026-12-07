@@ -1,0 +1,120 @@
+{
+  "n_examples": 6,
+  "method": "bonds",
+  "train_sec_per_epoch": 0.1853,
+  "roundtrip": [
+    {
+      "pdb_id": "1IEP",
+      "sanitizes": true,
+      "constitution_matches_ref": true,
+      "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "n_bonds": 41,
+      "n_single": 28,
+      "n_double": 13,
+      "n_triple": 0,
+      "n_aromatic": 0
+    },
+    {
+      "pdb_id": "1STP",
+      "sanitizes": true,
+      "constitution_matches_ref": true,
+      "smiles": "O=C(O)CCCCC1SCC2NC(=O)NC21",
+      "n_bonds": 17,
+      "n_single": 15,
+      "n_double": 2,
+      "n_triple": 0,
+      "n_aromatic": 0
+    },
+    {
+      "pdb_id": "2RH1",
+      "sanitizes": true,
+      "constitution_matches_ref": true,
+      "smiles": "CC(C)NCC(O)COc1cccc2[nH]c3ccccc3c12",
+      "n_bonds": 24,
+      "n_single": 18,
+      "n_double": 6,
+      "n_triple": 0,
+      "n_aromatic": 0
+    },
+    {
+      "pdb_id": "3ERT",
+      "sanitizes": true,
+      "constitution_matches_ref": true,
+      "smiles": "CCC(=C(c1ccc(O)cc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+      "n_bonds": 31,
+      "n_single": 21,
+      "n_double": 10,
+      "n_triple": 0,
+      "n_aromatic": 0
+    },
+    {
+      "pdb_id": "3PBL",
+      "sanitizes": true,
+      "constitution_matches_ref": true,
+      "smiles": "CCc1cc(Cl)c(OC)c(C(=O)NCC2CCCN2CC)c1O",
+      "n_bonds": 24,
+      "n_single": 20,
+      "n_double": 4,
+      "n_triple": 0,
+      "n_aromatic": 0
+    },
+    {
+      "pdb_id": "4DKL",
+      "sanitizes": true,
+      "constitution_matches_ref": true,
+      "smiles": "COC(=O)CCC(=O)NC1CCC2(O)C3Cc4ccc(O)c5c4C2(CCN3CC2CC2)C1O5",
+      "n_bonds": 38,
+      "n_single": 33,
+      "n_double": 5,
+      "n_triple": 0,
+      "n_aromatic": 0
+    }
+  ],
+  "roundtrip_sanitize_rate": 1.0,
+  "roundtrip_match_rate": 1.0,
+  "sampled_bond_aware": {
+    "n": 36,
+    "valid_rate": 0.8611,
+    "connected_rate": 0.25,
+    "mean_largest_frag_frac": 0.3197,
+    "multibond_rate": 0.5,
+    "mean_qed_valid": 0.3708,
+    "mean_sa_valid": 7.5777
+  },
+  "sampled_geometry_only_valid_rate": 1.0,
+  "bond_recovery": [
+    {
+      "pdb_id": "1IEP",
+      "edge_accuracy": 0.0,
+      "bond_order_accuracy_on_true_bonds": 0.0
+    },
+    {
+      "pdb_id": "1STP",
+      "edge_accuracy": 0.15,
+      "bond_order_accuracy_on_true_bonds": 0.8824
+    },
+    {
+      "pdb_id": "2RH1",
+      "edge_accuracy": 0.2424,
+      "bond_order_accuracy_on_true_bonds": 0.625
+    },
+    {
+      "pdb_id": "3ERT",
+      "edge_accuracy": 0.2192,
+      "bond_order_accuracy_on_true_bonds": 0.129
+    },
+    {
+      "pdb_id": "3PBL",
+      "edge_accuracy": 0.0,
+      "bond_order_accuracy_on_true_bonds": 0.0
+    },
+    {
+      "pdb_id": "4DKL",
+      "edge_accuracy": 0.4394,
+      "bond_order_accuracy_on_true_bonds": 0.4474
+    }
+  ],
+  "mean_edge_accuracy": 0.1752,
+  "mean_bond_order_accuracy_on_true_bonds": 0.3473,
+  "regime_note": "6 complexes: memorization regime. Signal is round-trip losslessness + sampled molecules sanitizing WITH real bond orders, not generalization."
+}

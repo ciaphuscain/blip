@@ -14,6 +14,8 @@ import torch
 
 from esp_dti.common.device import resolve_device
 from esp_dti.common.seeding import seed_everything
+from esp_dti.dti_gen.bond_diffusion import BondConditionedDenoiser, PocketBondDiffusion
+from esp_dti.dti_gen.bonds import N_BOND_TYPES
 from esp_dti.dti_gen.diffusion import PocketConditionedDenoiser, PocketDiffusion
 from esp_dti.dti_gen.flow import PocketFlow
 from esp_dti.dti_gen.represent import N_LIGAND_TYPES
@@ -30,7 +32,7 @@ class GenConfig:
     epochs: int = 100
     lr: float = 1e-3
     batch_size: int = 8
-    method: str = "diffusion"      # "diffusion" (DDPM) | "flow" (rectified flow)
+    method: str = "diffusion"      # "diffusion" (DDPM) | "flow" | "bonds" (joint bond DDPM)
     device: str = "cpu"
     seed: int = 42
 
@@ -42,7 +44,7 @@ def _nearest_pocket(example, k: int):
     return example.pocket_coords[idx], example.pocket_types[idx]
 
 
-def make_batch(examples, k: int, device: str):
+def make_batch(examples, k: int, device: str, *, with_bonds: bool = False):
     nl = max(e.n_ligand for e in examples)
     mp = min(k, max(e.n_pocket for e in examples))
     b = len(examples)
@@ -50,33 +52,51 @@ def make_batch(examples, k: int, device: str):
     lig_mask = np.zeros((b, nl), dtype=bool)
     pc = np.zeros((b, mp, 3)); pt = np.zeros((b, mp), dtype=np.int64)
     pmask = np.zeros((b, mp), dtype=bool)
+    e0 = np.zeros((b, nl, nl, N_BOND_TYPES)) if with_bonds else None
     for i, e in enumerate(examples):
         n = e.n_ligand
         x0[i, :n] = e.ligand_coords
         h0[i, np.arange(n), e.ligand_types] = 1.0
         lig_mask[i, :n] = True
+        if with_bonds:
+            bm = e.bond_types
+            if bm is None:
+                raise ValueError(f"example {e.pdb_id} has no bond_types for method='bonds'")
+            ii, jj = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
+            e0[i, ii, jj, bm] = 1.0
         pcoords, ptypes = _nearest_pocket(e, mp)
         m = len(ptypes)
         pc[i, :m] = pcoords; pt[i, :m] = ptypes; pmask[i, :m] = True
     f = lambda a: torch.tensor(a, device=device)
-    return {
+    batch = {
         "x0": f(x0).float(), "h0": f(h0).float(), "lig_mask": f(lig_mask),
         "pocket_coords": f(pc).float(), "pocket_types": f(pt), "pocket_mask": f(pmask),
     }
+    if with_bonds:
+        batch["e0"] = f(e0).float()
+    return batch
 
 
 class Generator:
     def __init__(self, cfg: GenConfig | None = None):
         self.cfg = cfg or GenConfig()
         self.device = resolve_device(self.cfg.device)
-        denoiser = PocketConditionedDenoiser(self.cfg.feat_dim, self.cfg.hidden_dim,
-                                             self.cfg.n_layers)
-        if self.cfg.method == "flow":
-            self.model = PocketFlow(denoiser, timesteps=self.cfg.timesteps).to(self.device)
-        elif self.cfg.method == "diffusion":
-            self.model = PocketDiffusion(denoiser, timesteps=self.cfg.timesteps).to(self.device)
+        self.with_bonds = self.cfg.method == "bonds"
+        if self.with_bonds:
+            denoiser = BondConditionedDenoiser(self.cfg.feat_dim, self.cfg.hidden_dim,
+                                               self.cfg.n_layers)
+            self.model = PocketBondDiffusion(denoiser,
+                                             timesteps=self.cfg.timesteps).to(self.device)
         else:
-            raise ValueError(f"unknown method {self.cfg.method!r} (diffusion|flow)")
+            denoiser = PocketConditionedDenoiser(self.cfg.feat_dim, self.cfg.hidden_dim,
+                                                 self.cfg.n_layers)
+            if self.cfg.method == "flow":
+                self.model = PocketFlow(denoiser, timesteps=self.cfg.timesteps).to(self.device)
+            elif self.cfg.method == "diffusion":
+                self.model = PocketDiffusion(denoiser,
+                                             timesteps=self.cfg.timesteps).to(self.device)
+            else:
+                raise ValueError(f"unknown method {self.cfg.method!r} (diffusion|flow|bonds)")
         self.size_prior: SizePrior | None = None
 
     def train(self, examples, *, verbose: bool = False):
@@ -93,7 +113,7 @@ class Generator:
             for s in range(0, len(order), self.cfg.batch_size):
                 idx = order[s:s + self.cfg.batch_size]
                 batch = make_batch([examples[i] for i in idx], self.cfg.pocket_context_k,
-                                   self.device)
+                                   self.device, with_bonds=self.with_bonds)
                 loss, _ = self.model.loss(batch)
                 opt.zero_grad(); loss.backward(); opt.step()
                 tot += loss.item(); nb += 1
@@ -128,6 +148,43 @@ class Generator:
             n = example.n_ligand
         pc, pt, pmask = self._pocket_tensors(example)
         return self.model.sample(n, pt, pc, pmask, device=self.device, seed=seed)
+
+    def sample_bonds(self, example, n_atoms: int | None = None, *,
+                     use_size_prior: bool = False, seed=None):
+        """Sample a *bonded* molecule (method='bonds'): returns (coords (n,3),
+        type_idx (n,), bond_matrix (n,n))."""
+        if not self.with_bonds:
+            raise ValueError("sample_bonds requires GenConfig(method='bonds')")
+        self.model.eval()
+        if n_atoms is not None:
+            n = n_atoms
+        elif use_size_prior and self.size_prior is not None:
+            n = self.size_prior.sample(example.n_pocket, np.random.default_rng(seed))
+        else:
+            n = example.n_ligand
+        pc, pt, pmask = self._pocket_tensors(example)
+        return self.model.sample(n, pt, pc, pmask, device=self.device, seed=seed)
+
+    def reconstruct_bonds(self, example, *, start_t: int | None = None, seed=None,
+                          seed_coords=True, seed_types=True, seed_bonds=True):
+        """Bond-model variant generation: forward-noise the real ligand pose
+        (coords, atom types, bond matrix) to ``start_t`` then denoise, so the
+        sample starts from a connected geometry. Returns (coords, type_idx,
+        bond_matrix). Channels with their ``seed_*`` flag off start from noise.
+        """
+        if not self.with_bonds:
+            raise ValueError("reconstruct_bonds requires GenConfig(method='bonds')")
+        if example.bond_types is None:
+            raise ValueError("example has no bond_types to seed from")
+        self.model.eval()
+        pc, pt, pmask = self._pocket_tensors(example)
+        st = start_t if start_t is not None else self.cfg.timesteps // 2
+        return self.model.sample(
+            example.n_ligand, pt, pc, pmask, device=self.device, seed=seed,
+            start_t=st,
+            start_coords=example.ligand_coords if seed_coords else None,
+            start_type_idx=example.ligand_types if seed_types else None,
+            start_bond_matrix=example.bond_types if seed_bonds else None)
 
     def reconstruct(self, example, *, start_t: int | None = None, seed=None):
         """Noise the real ligand to start_t then denoise; return (coords, type_idx, rmsd)."""

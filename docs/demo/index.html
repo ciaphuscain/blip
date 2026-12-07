@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP-DTI · bond-aware molecular representation & generation</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --panel:#ffffff; --ink:#15181d; --muted:#5b6672; --line:#e4e8ee;
+    --accent:#3b6ea5; --good:#2e7d57; --warn:#b4802a; --bad:#b0413e;
+    --chip:#eef2f7; --shadow:0 1px 2px rgba(20,24,29,.06),0 4px 16px rgba(20,24,29,.05);
+    --mol-ink:#23282f;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f1216; --panel:#171b21; --ink:#e8ecf1; --muted:#9aa6b2; --line:#262c34;
+      --accent:#6ba3d6; --good:#5bbd8e; --warn:#d6a24a;
+      --bad:#e0716d; --chip:#1e242c; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35);
+      --mol-ink:#d7dde4;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 72px}
+  header h1{font-size:25px;letter-spacing:-.02em;margin:0 0 6px}
+  header .sub{color:var(--muted);max-width:74ch;margin:0 0 4px}
+  .method{font-size:13px;color:var(--accent);font-weight:600;margin:10px 0 0}
+  .banner{margin:18px 0 6px;padding:12px 15px;border:1px solid var(--line);
+    border-left:3px solid var(--warn);border-radius:9px;background:var(--panel);
+    color:var(--muted);font-size:13px;box-shadow:var(--shadow)}
+  .banner b{color:var(--ink)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+    margin:30px 0 13px;font-weight:700}
+  .scorecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0 6px}
+  .sc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+    box-shadow:var(--shadow)}
+  .sc .big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+  .sc .big.good{color:var(--good)} .sc .big.bad{color:var(--bad)}
+  .sc .lbl{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .sc .sub{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+  .targets{display:grid;grid-template-columns:repeat(auto-fill,minmax(166px,1fr));gap:12px}
+  .tcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:12px;cursor:pointer;text-align:left;color:inherit;font:inherit;
+    transition:border-color .12s,transform .12s;box-shadow:var(--shadow)}
+  .tcard:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .tcard[aria-selected=true]{border-color:var(--accent);outline:2px solid var(--accent);
+    outline-offset:-1px}
+  .tcard .mol{height:104px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+  .tcard .name{font-weight:650;font-size:14px;line-height:1.25}
+  .tcard .pid{color:var(--muted);font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
+  .mol svg{max-width:100%;max-height:100%;height:auto}
+  .mol :where(svg) *{stroke:var(--mol-ink)!important}
+  .mol text{fill:var(--mol-ink)!important;stroke:none!important}
+
+  .detail{margin-top:10px}
+  .detailhead{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;box-shadow:var(--shadow)}
+  .detailhead h3{margin:0 0 4px;font-size:18px}
+  .detailhead .pid{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media (max-width:560px){.pair{grid-template-columns:1fr}}
+  .panelcard{background:var(--panel);border:1px solid var(--line);border-radius:13px;
+    box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .panelcard .cap{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+    font-weight:700;padding:12px 14px 0}
+  .panelcard .mol{height:200px;margin:4px 12px;display:flex;align-items:center;justify-content:center}
+  .panelcard .smiles{font:11px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);
+    padding:0 14px 8px;word-break:break-all;max-height:4.4em;overflow:hidden}
+  .statusrow{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 13px;margin-top:auto}
+  .stat{font-size:11.5px;background:var(--chip);border-radius:6px;padding:2px 8px;
+    font-variant-numeric:tabular-nums;color:var(--muted)}
+  .stat b{font-weight:650}
+  .stat.good b{color:var(--good)} .stat.bad b{color:var(--bad)}
+  .bondtag{font-size:10.5px;padding:1px 6px;border-radius:5px;font-weight:650}
+  .bd-s{background:var(--chip);color:var(--muted)}
+  .bd-d{background:rgba(59,110,165,.16);color:var(--accent)}
+  .bd-t{background:rgba(176,65,62,.14);color:var(--bad)}
+  .bd-a{background:rgba(46,125,87,.16);color:var(--good)}
+  .denovo{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--bad);
+    border-radius:12px;padding:15px 17px;box-shadow:var(--shadow);margin-top:14px;font-size:13.5px}
+  .denovo h4{margin:0 0 7px;font-size:14px}
+  .denovo code{background:var(--chip);padding:1px 6px;border-radius:5px;font-size:11px;word-break:break-all}
+  .denovo .muted{color:var(--muted)}
+  footer{margin-top:44px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);
+    padding-top:16px}
+  .loading,.error{padding:40px 0;color:var(--muted)}
+  .error{color:var(--bad)}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 0}
+  .legend span b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">ESP-DTI · bond-aware molecular representation &amp; generation</h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="method" id="method"></p>
+  </header>
+  <div class="banner" id="banner"></div>
+
+  <div class="scorecards" id="scorecards"></div>
+
+  <h2>Real drug–target complexes</h2>
+  <div class="targets" id="targets"><div class="loading">Loading…</div></div>
+
+  <div class="detail" id="detail" hidden>
+    <h2>Native vs. pipeline round-trip <span id="detailfor" style="text-transform:none;letter-spacing:0;color:var(--ink)"></span></h2>
+    <div class="detailhead" id="detailhead"></div>
+    <div class="legend">
+      <span>Round-trip = represent the ligand as atoms + 3D coords + a bond matrix, then decode back through RDKit sanitization.</span>
+      <span class="bondtag bd-d">=</span>double
+      <span class="bondtag bd-t">≡</span>triple
+      <span class="bondtag bd-a">◯</span>aromatic (perceived)
+    </div>
+    <div class="pair" id="pair"></div>
+  </div>
+
+  <h2>De-novo generation — honest status</h2>
+  <div class="denovo" id="denovo"></div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s => (s==null?"":String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function bondTags(g){
+  const t=[];
+  if(g.n_single) t.push(`<span class="bondtag bd-s" title="${g.n_single} single">–${g.n_single}</span>`);
+  if(g.n_double) t.push(`<span class="bondtag bd-d" title="${g.n_double} double">=${g.n_double}</span>`);
+  if(g.n_triple) t.push(`<span class="bondtag bd-t" title="${g.n_triple} triple">≡${g.n_triple}</span>`);
+  if(g.n_aromatic) t.push(`<span class="bondtag bd-a" title="${g.n_aromatic} aromatic">◯${g.n_aromatic}</span>`);
+  return t.join(' ');
+}
+
+function renderTargets(data){
+  const box=$('#targets'); box.innerHTML='';
+  data.targets.forEach((t,i)=>{
+    const n=t.native, rt=t.roundtrip;
+    const ok = rt && rt.sanitizes && rt.constitution_matches;
+    const b=document.createElement('button');
+    b.className='tcard'; b.setAttribute('role','tab'); b.dataset.i=i;
+    b.setAttribute('aria-selected', i===0?'true':'false');
+    b.innerHTML=`<div class="mol">${n.svg||''}</div>
+      <div class="name">${esc(n.name)}</div>
+      <div class="pid">${esc(n.pdb_id)} · ${esc(n.ligand_code)} · round-trip ${ok?'✓':'✗'}</div>`;
+    b.onclick=()=>select(data,i);
+    box.appendChild(b);
+  });
+}
+
+function select(data,i){
+  document.querySelectorAll('.tcard').forEach(c=>c.setAttribute('aria-selected', c.dataset.i==i?'true':'false'));
+  const t=data.targets[i], n=t.native, rt=t.roundtrip||{};
+  $('#detail').hidden=false;
+  $('#detailfor').textContent = '· '+n.name;
+  $('#detailhead').innerHTML=`
+    <h3>${esc(n.name)}</h3>
+    <div class="pid">PDB ${esc(n.pdb_id)} · native ligand ${esc(n.ligand_code)} · ${n.n_ligand_atoms} heavy atoms · ${n.n_pocket_atoms} pocket atoms</div>`;
+  const matchCls = rt.constitution_matches?'good':'bad';
+  const sanCls = rt.sanitizes?'good':'bad';
+  $('#pair').innerHTML=`
+    <div class="panelcard">
+      <div class="cap">Native co-crystal ligand</div>
+      <div class="mol">${n.svg||''}</div>
+      <div class="smiles" title="${esc(n.smiles)}">${esc(n.smiles)}</div>
+      <div class="statusrow"><span class="stat">reference</span></div>
+    </div>
+    <div class="panelcard">
+      <div class="cap">Pipeline round-trip ${bondTags(rt)}</div>
+      <div class="mol">${rt.svg||''}</div>
+      <div class="smiles" title="${esc(rt.smiles)}">${esc(rt.smiles||'—')}</div>
+      <div class="statusrow">
+        <span class="stat ${sanCls}">RDKit sanitizes <b>${rt.sanitizes?'✓':'✗'}</b></span>
+        <span class="stat ${matchCls}">constitution match <b>${rt.constitution_matches?'✓':'✗'}</b></span>
+      </div>
+    </div>`;
+}
+
+function renderScorecards(data){
+  const d=data.de_novo||{};
+  const cards=[
+    {big:data.roundtrip_sanitize, cls:'good', lbl:'round-trip RDKit-sanitizes',
+     sub:'Decode native atoms+coords+bonds back to a real molecule.'},
+    {big:data.roundtrip_match, cls:'good', lbl:'constitutional match to native',
+     sub:'Same 2D graph &amp; bond orders (stereochemistry excluded by design).'},
+    {big:`${d.connected||0}/${d.n||0}`, cls:'bad', lbl:'de-novo samples connected',
+     sub:`They sanitize but fragment; mean largest fragment ${Math.round((d.mean_largest_frag_frac||0)*100)}% of atoms.`},
+  ];
+  $('#scorecards').innerHTML=cards.map(c=>
+    `<div class="sc"><div class="big ${c.cls}">${esc(c.big)}</div>
+      <div class="lbl">${c.lbl}</div><div class="sub">${c.sub}</div></div>`).join('');
+}
+
+function renderDenovo(data){
+  const d=data.de_novo||{};
+  $('#denovo').innerHTML=`
+    <h4>De-novo generation does not yet produce connected molecules at this data scale.</h4>
+    <p class="muted">Unconditional samples (${d.n||0} across all targets) pass RDKit sanitization
+    ${d.valid||0}/${d.n||0} of the time, but <b>${d.connected||0}/${d.n||0}</b> form a single
+    connected molecule — the generated 3D geometry is a diffuse cloud, so samples fall apart into
+    disconnected pieces (mean largest fragment ≈ ${Math.round((d.mean_largest_frag_frac||0)*100)}% of atoms).
+    Partial-noise reconstruction stays connected only when it barely changes the seed molecule;
+    connectivity and change are mutually exclusive at six training complexes. This is a data-scale
+    limit, reported rather than hidden.</p>
+    ${d.example_fragmented_smiles?`<p class="muted">Representative fragmented sample:
+      <code>${esc(d.example_fragmented_smiles)}</code></p>`:''}`;
+}
+
+fetch('./demo-data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(data=>{
+    $('#title').textContent=data.title||$('#title').textContent;
+    document.title=data.title||document.title;
+    $('#subtitle').textContent=`${data.n_targets} real drug–target crystal complexes. The pipeline represents each ligand as atoms + 3D coordinates + a jointly-modelled bond matrix, and decodes it back — through RDKit sanitization — to a real molecule with bond orders.`;
+    $('#method').textContent=data.method||'';
+    $('#banner').innerHTML=`<b>How to read this.</b> ${esc(data.regime||'')}`;
+    $('#footer').innerHTML=`ESP-DTI — target-conditioned 3D molecular generation with jointly-modelled bond orders. Structures depicted with RDKit. Round-trip is lossless recovery of real ligands; de-novo generation is reported honestly and not depicted as molecules. Nothing here is a binding-affinity or efficacy claim.`;
+    renderScorecards(data);
+    renderTargets(data);
+    renderDenovo(data);
+    select(data,0);
+  })
+  .catch(e=>{
+    $('#targets').innerHTML=`<div class="error">Could not load demo-data.json (${esc(e.message)}). This page is published alongside that data file.</div>`;
+  });
+</script>
+</body>
+</html>
