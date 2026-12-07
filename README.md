@@ -35,7 +35,9 @@ independent screen reports QED ~0.41, SA ~3.5, and **36% strained/exotic motifs*
 a chemistry-constraint problem for later, not a connectivity one. The loop closes to
 a real 3D molecule (`sample_3d`: ETKDGv3+MMFF conformer placed at the pocket centroid
 — placement, not docking; 14/17 held-out pockets embed). See
-[`docs/experiments/bg-gate-report.md`](docs/experiments/bg-gate-report.md).
+[`docs/experiments/bg-gate-report.md`](docs/experiments/bg-gate-report.md) and the
+[BG-gate → BLIP-Gen handoff](docs/bg-gate-handoff.md) (what's proven, what's gated on
+GPU/data, scale-up commands).
 
 **M11 — bond-aware generation.** Connectivity is now a generated variable: the
 generator jointly diffuses atom coordinates, element types **and a per-pair bond

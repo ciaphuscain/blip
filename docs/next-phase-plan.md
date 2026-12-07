@@ -40,6 +40,14 @@ across several seeds, with the gap larger than the seed-to-seed spread.
 
 ## B. Generation — change the representation, then scale
 
+> **Update (BG-gate):** step 1 below — "fix the representation first" — has been
+> done and validated. The autoregressive, connected-by-construction graph generator
+> (`src/esp_dti/dti_gen/graph_gen.py`) lifts de-novo connectivity from **0/102 to
+> 102/102** on a scaffold-cold held-out split. Steps 2–5 (stereochemistry, real
+> corpus, proper measurement, trusted-evaluator training) are the remaining,
+> resource-gated work. See [`bg-gate-handoff.md`](bg-gate-handoff.md) for the proven
+> results, the design problems scale will not fix, and the GPU scale-up commands.
+
 **Success test.** Generated molecules are chemically valid, drug-like, and
 diverse, and they fit the pocket better than published baselines on the *same*
 protocol.
