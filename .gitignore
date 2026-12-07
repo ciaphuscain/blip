@@ -25,6 +25,8 @@ data/m12/*.pkl
 checkpoints/*
 !checkpoints/.gitkeep
 ckpt/
+# BG-gate: track the run JSON (under docs/), never the model checkpoint binary
+data/bg-gate/
 experiments/*
 !experiments/.gitkeep
 
