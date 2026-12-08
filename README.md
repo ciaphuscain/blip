@@ -18,11 +18,11 @@ trainable systems over shared infrastructure:
 
 ## Status
 
-**Complete through M12 + BG0/BG-gate (CPU).** All three subsystems are built,
-integrated, and evidenced; the full test suite (155 tests) passes CPU-only. Honest
-headline: this is a correct, leakage-controlled, reproducible *method* — not a
-usable drug designer. Corpus scale, a real docking engine, and external validation
-are gated on blocked data hosts/tools, not on the code.
+**Complete through M12 + BG0/BG-gate + the C1–C5 BLIP-Gen build (CPU).** All three
+subsystems are built, integrated, and evidenced; the full test suite (186 tests)
+passes CPU-only. Honest headline: this is a correct, leakage-controlled, reproducible
+*method* — not a usable drug designer. Corpus scale, a real docking engine, and
+external validation are gated on blocked data hosts/tools, not on the code.
 
 **BG-gate — the connectivity fix.** The M11/M12 coordinate-diffusion generator
 produced **0/102** connected molecules de novo on a scaffold-cold held-out split
@@ -32,12 +32,28 @@ pocket-conditioned **autoregressive graph generator** ([`graph_gen.py`](src/esp_
 builds molecules **connected and valence-valid by construction**, lifting de-novo
 connected rate to **102/102** (96% unique, 93% novel). Valid is not good: an
 independent screen reports QED ~0.41, SA ~3.5, and **36% strained/exotic motifs** —
-a chemistry-constraint problem for later, not a connectivity one. The loop closes to
+a chemistry-constraint problem, not a connectivity one. The loop closes to
 a real 3D molecule (`sample_3d`: ETKDGv3+MMFF conformer placed at the pocket centroid
 — placement, not docking; 14/17 held-out pockets embed). See
 [`docs/experiments/bg-gate-report.md`](docs/experiments/bg-gate-report.md) and the
 [BG-gate → BLIP-Gen handoff](docs/bg-gate-handoff.md) (what's proven, what's gated on
 GPU/data, scale-up commands).
+
+**BLIP-Gen build (C1–C5).** Extending the connectivity fix toward the BG0 stack, with
+the honesty line drawn at *what CPU can evidence*. **Real CPU evidence:** the
+strained/exotic tail is driven **36.3% → 0%** by an opt-in strain filter (C2/BG7); a
+signed-volume parity feature distinguishes enantiomers the reflection-invariant EGNN
+cannot (C2); a learned pocket-conditioned 3D placer works mechanically but is
+**beaten by ETKDG at this scale** — an honest negative, ETKDG stays the default
+(C1/BG6); and a reproducible head-to-head benchmark harness scores graph-first vs
+coordinate-diffusion on one cold split (C3). **Correctness-tested, value GPU-gated:**
+the multimodal stack `dti_blipgen/` (token encoders, fusion, PMC wired *non-inert*,
+PMM with an explicit no-affinity guard) passes 12 acceptance tests for the properties
+the audit required, but any claim of *better generation* needs a GPU convergence run
+and is not made (C4/BG1–BG4). Integration keeps the default path bit-for-bit
+pocket-only and adds opt-in multimodal conditioning + Pareto multi-objective ranking
+(C5/BG9/BG12). Full write-up:
+[`docs/experiments/blipgen-report.md`](docs/experiments/blipgen-report.md).
 
 **M11 — bond-aware generation.** Connectivity is now a generated variable: the
 generator jointly diffuses atom coordinates, element types **and a per-pair bond

@@ -260,9 +260,17 @@ class GraphGenerator:
     # ---- sampling: connected + valence-valid by construction ----
 
     @torch.no_grad()
-    def sample(self, example, *, seed=None, max_atoms=None, greedy=False):
+    def sample(self, example, *, seed=None, max_atoms=None, greedy=False,
+               extra_cond=None):
         """Generate (type_idx (n,) into LIGAND_ELEMENTS, bond_matrix (n,n)).
-        Connected by construction; empty molecules are returned as-is (n=0)."""
+        Connected by construction; empty molecules are returned as-is (n=0).
+
+        ``extra_cond`` (optional, shape (d_model,)) is added to the pocket
+        conditioning vector before every element/bond decision. It is the hook by
+        which an external conditioner (e.g. the multimodal BLIP stack) actually
+        reaches generation — so its effect is non-inert and testable. When ``None``
+        (the default) the conditioning is exactly the pocket-only path, bit-for-bit,
+        so the proven baseline is preserved."""
         self.model.eval()
         max_atoms = max_atoms or self.cfg.max_atoms
         gen = torch.Generator(device=self.device)
@@ -271,6 +279,8 @@ class GraphGenerator:
         c = self.model.pocket(
             torch.tensor(example.pocket_types, device=self.device),
             torch.tensor(example.pocket_coords, device=self.device).float())
+        if extra_cond is not None:
+            c = c + extra_cond.to(device=c.device, dtype=c.dtype)
 
         def pick(logits):
             if greedy:
@@ -335,7 +345,7 @@ class GraphGenerator:
 
     @torch.no_grad()
     def sample_constrained(self, example, *, seed=None, max_atoms=None, greedy=False,
-                           max_tries=8):
+                           max_tries=8, extra_cond=None):
         """Opt-in strain-constrained sampling (C2/BG7): draw graphs and reject any
         with a strained/exotic motif (``chem_filters``), returning the first clean
         one within ``max_tries`` (else the last draw). The unconstrained :meth:`sample`
@@ -348,7 +358,8 @@ class GraphGenerator:
         last = None
         for t in range(max_tries):
             type_idx, bonds = self.sample(example, seed=base + t * 100003,
-                                          max_atoms=max_atoms, greedy=greedy)
+                                          max_atoms=max_atoms, greedy=greedy,
+                                          extra_cond=extra_cond)
             last = (type_idx, bonds)
             if len(type_idx) == 0:
                 continue
@@ -363,7 +374,8 @@ class GraphGenerator:
 
     @torch.no_grad()
     def sample_3d(self, example, *, seed=None, max_atoms=None, greedy=False,
-                  optimize=True, place_in_pocket=True, method="etkdg", placer=None):
+                  optimize=True, place_in_pocket=True, method="etkdg", placer=None,
+                  extra_cond=None):
         """Graph-first end-to-end: sample a connected graph, then put it in 3D.
 
         The master-prompt pivot is "generate the graph first, THEN condition 3D on
@@ -392,7 +404,7 @@ class GraphGenerator:
         from esp_dti.dti_gen.bonds import decode_with_bonds
 
         type_idx, bm = self.sample(example, seed=seed, max_atoms=max_atoms,
-                                   greedy=greedy)
+                                   greedy=greedy, extra_cond=extra_cond)
         mol, flags = decode_with_bonds(
             type_idx, np.zeros((len(type_idx), 3)), bm,
             sanitize=True, valence_aware=False, largest_fragment=True)
