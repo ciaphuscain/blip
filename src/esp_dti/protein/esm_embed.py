@@ -97,6 +97,31 @@ class _ESMEncoder:
         pooled = hidden[mask].mean(dim=0)
         return pooled.cpu().numpy().astype(np.float64)
 
+    def embed_residues(self, seq: str) -> np.ndarray:
+        """Per-residue embeddings (L, H), BOS/EOS removed — the token stream for
+        token-level multimodal fusion. Mean-pooling this over L recovers ``embed``."""
+        torch = self._torch
+        seq = (seq or "")[:_MAX_RESIDUES]
+        if not seq:
+            return np.zeros((0, self.model.config.hidden_size), dtype=np.float64)
+        enc = self.tokenizer(seq, return_tensors="pt", add_special_tokens=True)
+        enc = {k: v.to(self.device) for k, v in enc.items()}
+        with torch.no_grad():
+            out = self.model(**enc)
+        hidden = out.last_hidden_state[0]  # (L, H) incl. BOS/EOS
+        mask = enc["attention_mask"][0].bool()
+        mask[0] = False
+        if mask.sum() > 1:
+            mask[mask.nonzero()[-1]] = False  # drop EOS
+        return hidden[mask].cpu().numpy().astype(np.float64)
+
+
+def esm_residue_embedding(seq: str, *, model_name: str = "esm2_t6_8M_UR50D",
+                          device: str = "cpu") -> np.ndarray:
+    """Residue-level ESM-2 embedding (L, H) for one sequence. Not disk-cached (the
+    matrices are larger and used in fusion, not the pooled prediction path)."""
+    return _ESMEncoder(model_name, device=device).embed_residues(seq)
+
 
 def esm_protein_matrix(
     seqs,
