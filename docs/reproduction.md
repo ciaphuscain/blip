@@ -15,7 +15,7 @@ Verify:
 
 ```bash
 python -I scripts/show_env.py
-python -I -m pytest -q          # full suite: 120 passed
+python -I -m pytest -q          # full suite: 186 passed
 ```
 
 ## 2. Zero-data demo (start here)
@@ -85,6 +85,43 @@ python -I scripts/run_m9.py --pdb-dir $PDB --ligands $LIG --ligand-sdf-dir $PDB/
 Each writes a JSON (and M8 a Markdown) artifact under
 `docs/experiments/m*-runs/`. Expected headline results are summarized in the
 matching `docs/experiments/m*-report.md` and in `docs/evidence-ledger.md`.
+
+## 4b. Graph-first generation + BLIP-Gen (M11–M12, BG-gate, C1–C5)
+
+These use a cached bond-annotated RCSB dataset (`data/m12/cache.pkl`, built by
+`scripts/fetch_complexes.py` + the dataset builder; 76 complexes, scaffold-cold split,
+leakage-audited). All CPU, `--device auto`, small-scale — **not convergence runs**.
+
+```bash
+# connectivity gate: graph-first de-novo connected rate (the 0/102 → 102/102 result)
+python -I scripts/run_bg_gate.py --cache data/m12/cache.pkl --epochs 300 \
+    --out docs/experiments/bg-gate-runs/run-cpu-300.json --ckpt data/bg-gate/graphgen-cpu-300.pt
+python -I scripts/analyze_bg_gate.py --ckpt data/bg-gate/graphgen-cpu-300.pt --cache data/m12/cache.pkl
+
+# C1 learned 3D placement vs the ETKDG baseline (honest negative at this scale)
+python -I scripts/run_graph3d.py --device auto --epochs 400 \
+    --out docs/experiments/graph3d-runs/run-cpu-400.json --ckpt data/graph3d/placer-cpu-400.pt
+
+# C2 strain constraint: exotic-rate before/after (36.3% → 0%)
+python -I scripts/run_strain_eval.py --ckpt data/bg-gate/graphgen-cpu-300.pt \
+    --cache data/m12/cache.pkl --out docs/experiments/bg-gate-runs/strain-cpu.json
+
+# C3 head-to-head benchmark (graph-first, strain-constrained, coordinate-diffusion)
+python -I scripts/run_blipgen_benchmark.py --device auto --graph-epochs 300 --diff-epochs 400 \
+    --samples 6 --out docs/experiments/blipgen-benchmark-runs/run-cpu.json
+```
+
+C4/C5 (multimodal conditioning + integration) are correctness-tested, not run-driven —
+their value is GPU-gated. Verify the properties directly:
+
+```bash
+python -I -m pytest -q tests/test_graph3d.py tests/test_stereo_strain.py \
+    tests/test_benchmark.py tests/test_blipgen.py tests/test_integration_c5.py
+```
+
+The full C1–C5 write-up with the honesty labels is `docs/experiments/blipgen-report.md`.
+GPU scale-up commands (larger data, longer schedules, training the multimodal
+conditioner) are in `docs/bg-gate-handoff.md`.
 
 ## 5. What to read to assess the project
 

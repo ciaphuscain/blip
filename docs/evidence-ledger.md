@@ -7,10 +7,12 @@ supporting evidence*. Evidence types: **test** (automated, in `tests/`), **run**
 analysis). Claims are stated as they are actually supported — including the
 honest negatives and the data-scale ceiling.
 
-Standing caveat (applies throughout the structural track, M4–M9): all structural
-work runs in a **6-complex memorization regime**. Corpus-scale training is gated
-on blocked data hosts, not on the code — every driver consumes any directory of
-M4 examples. Claims below are scoped accordingly.
+Standing caveat (applies throughout the structural track): early structural work
+(M4–M9) runs in a **6-complex memorization regime**; M12/BG-gate/C1–C5 expand to
+**n=52 train / 76 complexes** on a short CPU schedule — still small-scale, **not a
+convergence run**. Corpus-scale training is gated on blocked data hosts, not on the
+code — every driver consumes any directory of examples and is `--device auto`. Claims
+below are scoped accordingly.
 
 ## Data & prediction (M1–M3)
 
@@ -56,9 +58,40 @@ M4 examples. Claims below are scoped accordingly.
 | 23 | De novo sampling is high-variance (mean docking std 1.68 vs mean 0.19) → sample-and-rank, don't trust one draw | holds | report `m9`; **run** `m9` (uncertainty) |
 | 24 | External validation is not possible here (external data gated); stated as a known gap | holds (honest gap) | report `m9` |
 
+## Bond-aware generation + graph-first pivot (M11–M12, BG-gate)
+
+| # | Claim | Support | Evidence |
+|---|---|---|---|
+| 25 | Bonds are a generated variable: joint atom+coord+bond diffusion decodes to molecules with real bond orders (not single-bond skeletons) | holds | report `m11`; **tests** (bond round-trip); **run** `m11` |
+| 26 | The representation round-trips losslessly on **unseen scaffolds** (M12 scaffold-cold: 17/17 sanitize+match) — the decoder generalizes | holds | report `m12`; **run** `m12` |
+| 27 | Coordinate diffusion fails de-novo connectivity (**0/102** connected, scaffold-cold), and scaling 6→52 complexes does not fix it — an architectural failure, not a data one | holds (negative) | report `m12`,`bg-gate`; **run** `m12` |
+| 28 | Graph-first generation fixes it: de-novo **connected 0/102 → 102/102**, 96% unique, 93% novel; connectivity + valence are **construction guarantees** | holds | report `bg-gate`; **run** `bg-gate-runs/run-cpu-300.json`; **tests** `test_graph_gen.py` |
+| 29 | Valid ≠ good: the same graph-first samples carry QED ~0.41, SA ~3.5, **36% strained/exotic motifs** — a chemistry-constraint problem | holds (tempered) | report `bg-gate`; screen `analyze_bg_gate.py` |
+
+## BLIP-Gen build (C1–C5)
+
+| # | Claim | Support | Evidence |
+|---|---|---|---|
+| 30 | A learned pocket-conditioned 3D placer places a fixed graph with bonded ≪ non-bonded distances, near-zero clashes, E(3)-equivariant output | holds (mechanism) | **test** `test_graph3d.py`; **run** `graph3d-runs/run-cpu-400.json` |
+| 31 | At n=52/CPU the learned placer is **beaten by ETKDG** on every geometry metric (bonded-in-range 0.998 vs 0.409; RMSD 2.45 vs 3.10 Å) → ETKDG stays the default | holds (honest negative) | **run** `graph3d-runs/run-cpu-400.json`; report `blipgen` |
+| 32 | An opt-in strain filter drives the exotic-motif rate **36.3% → 0%** with coverage preserved (102/102 valid); default path unchanged | holds | **run** `bg-gate-runs/strain-cpu.json`; **test** `test_stereo_strain.py` |
+| 33 | A signed-volume parity feature distinguishes enantiomers that squared-distance features cannot (the EGNN is reflection-invariant) | holds | **test** `test_stereo_strain.py` |
+| 34 | A reproducible head-to-head benchmark scores graph-first vs coordinate-diffusion on one scaffold-cold split, identical metric family + independent `dti_eval` panel | holds | **run** `blipgen-benchmark-runs/run-cpu.json`; **test** `test_benchmark.py`; report `blipgen` |
+| 35 | Multimodal stack has the BG0-required properties: mol encoder perm-equivariant + chirality-sensitive; pocket encoder + fused conditioning E(3)-invariant; PMC **non-inert** (a contrastive step moves the conditioning); PMM leakage-safe negatives | holds (correctness) | **tests** `test_blipgen.py` (12) |
+| 36 | The PMM match score is **never** presented as binding affinity (explicit guard raises) | holds (by construction) | **test** `test_blipgen.py::test_pmm_probability_in_range_and_not_affinity` |
+| 37 | Multimodal conditioning changing generation is **not** a claim that it improves generation — value is GPU-gated, not shown at n=52/CPU | holds (honest scope) | report `blipgen` |
+| 38 | Integration keeps the default path bit-for-bit pocket-only; the multimodal hook is non-inert and opt-in; BG9 Pareto ranking keeps trade-offs explicit | holds | **tests** `test_integration_c5.py` (7) |
+| 39 | Evaluator independence preserved: `dti_eval` (incl. new `pareto.py`) imports nothing from the generator | holds (by construction) | grep check; `dti_eval` package |
+
 ## What is explicitly NOT claimed
 
-- No affinity prediction (docking is a validated geometric proxy, not an engine).
-- No usable de novo generator (6-complex memorization regime; single-bond graphs).
-- No chirality handling (reflection-invariant network).
+- No affinity prediction (docking is a validated geometric proxy, not an engine; the
+  PMM match head carries an explicit no-affinity guard).
+- No usable de novo generator **at this scale** (n=52, short CPU schedule). The
+  connectivity blocker is fixed (graph-first 102/102, real bond orders — the
+  "single-bond graphs" limitation is superseded), but quality is small-scale and a
+  learned 3D placer lost to ETKDG here.
+- Chirality handling is **partial** (opt-in parity feature, C2), not the default path.
+- Multimodal BLIP-Gen conditioning is correctness-tested; its generation value is
+  GPU-gated and not demonstrated here.
 - No clinical/biological efficacy — outputs are computational hypotheses.

@@ -58,13 +58,53 @@ self<cross RMSD both methods, correct pocket best 4/6. Beats a random-cloud null
 on every axis (docking 0.19 vs −1.61) but far below native (6.99). High sampling
 variance (docking std 1.68).
 
-**Limitations.** Memorization regime; single-bond connectivity only;
-**reflection-invariant → cannot distinguish enantiomers** (unit-tested); fixed
-pocket frame (not zero-CoM EDM); atom count from an n=6 empirical prior;
-generalization unproven (LOO inconclusive at n=6).
+**Limitations.** Memorization regime at M5–M6; **reflection-invariant → cannot
+distinguish enantiomers** (unit-tested); fixed pocket frame (not zero-CoM EDM); atom
+count from a small empirical prior. Two M10-era limitations are **superseded by the
+graph-first line (card 2b)**: single-bond-only connectivity (M11 adds real bond orders)
+and de-novo fragmentation (graph-first is connected by construction). This coordinate
+generator is retained as a **baseline**, not the recommended de-novo path.
 
-**Evidence.** `docs/experiments/m5-,m6-,m9-report.md`; `tests/test_gen_m5.py`,
-`tests/test_gen_m6.py`; ledger rows 8–13, 20–23.
+**Evidence.** `docs/experiments/m5-,m6-,m9-,m11-,m12-report.md`; `tests/test_gen_m5.py`,
+`tests/test_gen_m6.py`; ledger rows 8–13, 20–27.
+
+---
+
+## 2b. ESP-DTI-BLIP-Gen — graph-first generation + multimodal conditioning
+
+**What it is.** The recommended de-novo path. A pocket-conditioned **autoregressive
+graph generator** (`dti_gen/graph_gen.py`) builds molecules connected and valence-valid
+**by construction** (BFS order + valence masking + forced parent-bond), then places the
+fixed graph in 3D (`sample_3d`: ETKDGv3+MMFF by default; an opt-in learned EGNN placer,
+`graph3d.py`). An opt-in strain filter and a signed-volume chirality feature (`stereo.py`,
+`chem_filters.py`) address chemistry/stereo. A separate, opt-in multimodal stack
+(`dti_blipgen/`: token encoders, token-level fusion, PMC contrastive head wired
+non-inert, PMM match head) conditions generation on protein sequence+structure.
+
+**Intended use.** Research demonstrator for connectivity-correct, target-conditioned
+molecule generation and multimodal conditioning. **Not** a usable drug designer; outputs
+are hypotheses.
+
+**Training data.** Bond-annotated RCSB complexes (`data/m12/cache.pkl`, n=52 train / 76
+total), scaffold-cold split, leakage-audited. Small-scale CPU — **not a convergence run**.
+
+**Metrics.** De-novo **connected 0/102 → 102/102**, 96% unique, 93% novel (BG-gate).
+Strain filter: exotic motifs **36.3% → 0%**, coverage preserved. Learned 3D placer: the
+mechanism holds but **ETKDG wins at this scale** (bonded-in-range 0.998 vs 0.409; RMSD
+2.45 vs 3.10 Å) — ETKDG stays default. Multimodal stack: 12 acceptance tests pass
+(perm-equivariance, chirality-sensitivity, E(3)-invariant fusion, PMC non-inertness,
+PMM no-affinity guard) — **correctness only; generation value is GPU-gated**.
+
+**Limitations.** Connected + valence-valid are *construction guarantees*, not drug
+quality (QED ~0.41, SA ~3.5 at this scale). Graph→3D is **placement, not docking** — no
+binding pose, no affinity. The learned placer and the parity/strain features are opt-in,
+not defaults. Multimodal conditioning is not shown to improve generation (needs GPU +
+larger data). The PMM match score is explicitly **never** affinity.
+
+**Evidence.** `docs/experiments/bg-gate-report.md`, `blipgen-report.md`,
+`bg-gate-handoff.md`; `tests/test_graph_gen.py`, `test_graph3d.py`,
+`test_stereo_strain.py`, `test_benchmark.py`, `test_blipgen.py`,
+`test_integration_c5.py`; ledger rows 28–39.
 
 ---
 
