@@ -1,0 +1,85 @@
+{
+  "experiment": "C3/BG10 head-to-head de-novo generation benchmark",
+  "dataset": {
+    "cache": "data/m12/cache.pkl",
+    "n_train": 52,
+    "n_test": 17,
+    "split": "scaffold-cold",
+    "audit": {
+      "split_type": "scaffold_cold",
+      "passed": true,
+      "findings": [
+        {
+          "check": "scaffold",
+          "shared": 0,
+          "severity": "OK"
+        },
+        {
+          "check": "ligand_smiles",
+          "shared": 0,
+          "severity": "OK"
+        },
+        {
+          "check": "pdb_id",
+          "shared": 0,
+          "severity": "OK"
+        }
+      ],
+      "n_train": 52,
+      "n_val": 7,
+      "n_test": 17
+    }
+  },
+  "config": {
+    "graph_epochs": 300,
+    "diff_epochs": 400,
+    "diff_timesteps": 500,
+    "samples_per_pocket": 6,
+    "seed": 0
+  },
+  "compute": {
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.13.18",
+    "torch_available": true,
+    "cuda_available": false,
+    "mps_available": false,
+    "resolved_auto_device": "cpu",
+    "cpu_count": 4,
+    "torch_version": "2.15.0+cu132"
+  },
+  "not_a_convergence_run": true,
+  "models": {
+    "graph_first": {
+      "n_samples": 102,
+      "connected_rate": 1.0,
+      "valid_rate": 1.0,
+      "unique_rate_over_valid": 0.9314,
+      "novel_rate_over_valid": 0.9314,
+      "qed_median": 0.425,
+      "sa_median": 4.01,
+      "pains_rate": 0.0686
+    },
+    "graph_first_strain_constrained": {
+      "n_samples": 102,
+      "connected_rate": 1.0,
+      "valid_rate": 1.0,
+      "unique_rate_over_valid": 0.8431,
+      "novel_rate_over_valid": 0.8333,
+      "qed_median": 0.488,
+      "sa_median": 2.84,
+      "pains_rate": 0.0
+    },
+    "diffusion_bonds": {
+      "n_samples": 102,
+      "connected_rate": 0.0,
+      "valid_rate": 1.0,
+      "unique_rate_over_valid": 0.9706,
+      "novel_rate_over_valid": 0.9706,
+      "qed_median": 0.492,
+      "sa_median": null,
+      "pains_rate": 0.0
+    }
+  }
+}

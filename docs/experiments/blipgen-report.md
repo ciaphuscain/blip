@@ -113,13 +113,31 @@ silently apples-to-oranges.
 **Tests (`tests/test_benchmark.py`, pass):** the harness runs end-to-end on synthetic
 examples and emits every metric for every model, with the same split given to all.
 
-<!-- C3-RUN-PENDING: fill from the benchmark run JSON once run_blipgen_benchmark.py
-     completes on the M12 cache; do not fabricate. -->
+**Result** (`docs/experiments/blipgen-benchmark-runs/run-cpu.json`, M12 cache: 52 train /
+17 test pockets × 6 samples = 102 draws per model, graph 300 ep / diffusion 400 ep, CPU,
+one seed — not a convergence run):
 
-**Honest reading:** the headline the BG-gate already established is connectivity
-(graph-first 102/102 connected vs coordinate-diffusion 0/102). This harness is what makes
-that comparison reproducible and extends it to the quality panel; the quality numbers at
-n=52/CPU are small-scale and labelled as such.
+| model | connected | valid | unique | novel | QED med | SA med | PAINS |
+|---|---|---|---|---|---|---|---|
+| graph-first | **1.00** | 1.00 | 0.931 | 0.931 | 0.425 | 4.01 | 6.9% |
+| graph-first + strain (C2) | **1.00** | 1.00 | 0.843 | 0.833 | **0.488** | **2.84** | **0.0%** |
+| coordinate-diffusion (bonds) | **0.00** | 1.00† | 0.971 | 0.971 | 0.492 | — ‡ | 0.0% |
+
+† For coordinate-diffusion, `valid_rate` scores the **largest fragment** of each draw:
+every draw yields a sanitizable piece, but **none is a single connected molecule**
+(`connected_rate` 0.00). "Valid" here therefore means "its biggest fragment parses," not
+"a whole molecule" — the point-cloud decoder fragments, exactly the failure graph-first
+fixes. ‡ `SA median` is null because those largest fragments are too small/degenerate for
+the Ertl scorer to score — consistent with heavy fragmentation.
+
+**Honest reading.** The central result reproduces in the benchmark: **graph-first is
+connected by construction (1.00) where coordinate-diffusion is 0.00** — this is the
+connectivity fix, now measured head-to-head on one identical cold split. The C2 strain
+constraint is a real, measurable quality trade-off: it lifts the independent panel (QED
+0.425→0.488, SA 4.01→2.84 — lower is easier to make, PAINS 6.9%→0.0%) at a cost in
+uniqueness/novelty (0.931→0.843 / 0.833), because rejection sampling narrows the output
+set. All quality numbers are n=52/CPU small-scale and not a convergence run; the robust
+claim is connectivity, not drug quality.
 
 ---
 
