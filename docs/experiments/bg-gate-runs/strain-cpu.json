@@ -1,0 +1,17 @@
+{
+  "experiment": "C2/BG7 strain constraint: exotic-rate before/after",
+  "checkpoint": "data/bg-gate/graphgen-cpu-300.pt",
+  "samples_per_pocket": 6,
+  "unconstrained": {
+    "n_valid": 102,
+    "n_exotic": 37,
+    "exotic_rate": 0.3627
+  },
+  "constrained": {
+    "n_valid": 102,
+    "n_exotic": 0,
+    "exotic_rate": 0.0
+  },
+  "absolute_reduction": 0.3627,
+  "note": "Constrained rejection-samples away strained/exotic motifs (chem_filters). Trades coverage for plausibility; baseline preserved."
+}

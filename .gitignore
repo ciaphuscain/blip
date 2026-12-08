@@ -27,6 +27,8 @@ checkpoints/*
 ckpt/
 # BG-gate: track the run JSON (under docs/), never the model checkpoint binary
 data/bg-gate/
+data/graph3d/
+data/big/
 experiments/*
 !experiments/.gitkeep
 

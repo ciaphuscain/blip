@@ -1,0 +1,75 @@
+{
+  "experiment": "C1/BG6 learned graph-conditioned 3D vs ETKDG",
+  "dataset": {
+    "cache": "data/m12/cache.pkl",
+    "n_train": 52,
+    "n_test": 17,
+    "split": "scaffold-cold",
+    "audit": {
+      "split_type": "scaffold_cold",
+      "passed": true,
+      "findings": [
+        {
+          "check": "scaffold",
+          "shared": 0,
+          "severity": "OK"
+        },
+        {
+          "check": "ligand_smiles",
+          "shared": 0,
+          "severity": "OK"
+        },
+        {
+          "check": "pdb_id",
+          "shared": 0,
+          "severity": "OK"
+        }
+      ],
+      "n_train": 52,
+      "n_val": 7,
+      "n_test": 17
+    }
+  },
+  "config": {
+    "feat_dim": 64,
+    "hidden_dim": 64,
+    "n_layers": 4,
+    "timesteps": 500,
+    "epochs": 400,
+    "seed": 0
+  },
+  "compute": {
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.13.18",
+    "torch_available": true,
+    "cuda_available": false,
+    "mps_available": false,
+    "resolved_auto_device": "cpu",
+    "cpu_count": 4,
+    "torch_version": "2.15.0+cu132"
+  },
+  "train_final_loss": 0.1867,
+  "not_a_convergence_run": true,
+  "metrics": {
+    "n_placed": 17,
+    "learned": {
+      "mean_bonded": 1.635,
+      "mean_nonbonded": 5.237,
+      "frac_bonded_in_range": 0.409,
+      "clash_rate": 0.003
+    },
+    "etkdg_baseline": {
+      "mean_bonded": 1.443,
+      "mean_nonbonded": 6.268,
+      "frac_bonded_in_range": 0.998,
+      "clash_rate": 0.0
+    },
+    "reconstruction_rmsd_to_crystal": {
+      "learned_mean": 3.096,
+      "etkdg_mean": 2.45,
+      "note": "Kabsch-aligned RMSD to the crystal pose; lower is better. Neither is docking; both place a FIXED graph."
+    }
+  }
+}

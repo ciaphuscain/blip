@@ -334,23 +334,56 @@ class GraphGenerator:
         return type_idx, bonds
 
     @torch.no_grad()
+    def sample_constrained(self, example, *, seed=None, max_atoms=None, greedy=False,
+                           max_tries=8):
+        """Opt-in strain-constrained sampling (C2/BG7): draw graphs and reject any
+        with a strained/exotic motif (``chem_filters``), returning the first clean
+        one within ``max_tries`` (else the last draw). The unconstrained :meth:`sample`
+        is unchanged, so the BG-gate baseline is preserved; this only trades a little
+        coverage for fewer implausible outputs. Returns ``(type_idx, bond_matrix)``."""
+        from esp_dti.dti_gen.bonds import decode_with_bonds
+        from esp_dti.dti_gen.chem_filters import has_exotic
+
+        base = 0 if seed is None else int(seed)
+        last = None
+        for t in range(max_tries):
+            type_idx, bonds = self.sample(example, seed=base + t * 100003,
+                                          max_atoms=max_atoms, greedy=greedy)
+            last = (type_idx, bonds)
+            if len(type_idx) == 0:
+                continue
+            mol, flags = decode_with_bonds(
+                type_idx, np.zeros((len(type_idx), 3)), bonds,
+                sanitize=True, valence_aware=False, largest_fragment=True)
+            bad = mol is None or any(f.startswith("sanitize_failed")
+                                     or f == "no_valid_atoms" for f in flags)
+            if not bad and not has_exotic(mol):
+                return type_idx, bonds
+        return last
+
+    @torch.no_grad()
     def sample_3d(self, example, *, seed=None, max_atoms=None, greedy=False,
-                  optimize=True, place_in_pocket=True):
-        """Graph-first end-to-end: sample a connected graph, then embed it in 3D.
+                  optimize=True, place_in_pocket=True, method="etkdg", placer=None):
+        """Graph-first end-to-end: sample a connected graph, then put it in 3D.
 
         The master-prompt pivot is "generate the graph first, THEN condition 3D on
-        it". Here the graph comes from :meth:`sample` (connected + valence-valid by
-        construction); the 3D conformer is built by RDKit's distance-geometry
-        embedder (ETKDG) and relaxed with MMFF/UFF. This is a deliberate,
-        scientifically honest choice: a *learned* pocket-conditioned pose model needs
-        a validated placement/docking signal and far more data than is available
-        here, so a classical embedder — which respects bond geometry by construction
-        — is used for the geometry, and the molecule is only rigidly centred on the
-        pocket. The returned pose is therefore a valid 3D *conformer placed at the
-        pocket centroid*, NOT a docked or learned binding pose; ``flags`` records
-        exactly what was done, and 3D failures are reported, never silently dropped.
+        it". The graph comes from :meth:`sample` (connected + valence-valid by
+        construction). Two ways to realise the 3D coordinates:
 
-        Returns ``(mol_or_None, flags)`` where ``mol`` carries one 3D conformer.
+        * ``method="etkdg"`` (default): RDKit's distance-geometry embedder (ETKDGv3)
+          + MMFF/UFF, then the conformer is rigidly centred on the pocket centroid.
+          A validated classical method that respects bond geometry by construction;
+          the result is a 3D conformer **placed** in the pocket, NOT a docked or
+          learned binding pose.
+        * ``method="learned"`` (pass a trained ``placer``, a
+          :class:`esp_dti.dti_gen.graph3d.Graph3DPlacer`): a learned,
+          pocket-conditioned coordinate model generates the coordinates for the fixed
+          graph. This is the BG6 learned 3D path; it is still placement, not docking
+          (no binding-affinity claim), and at small data scale it is not a convergence
+          run — see ``docs/experiments/graph3d-report.md``.
+
+        ``flags`` records exactly what was done; 3D failures are reported with an
+        explicit flag, never silently dropped. Returns ``(mol_or_None, flags)``.
         """
         from rdkit import Chem
         from rdkit.Chem import AllChem
@@ -366,6 +399,21 @@ class GraphGenerator:
         if mol is None or any(f.startswith("sanitize_failed") or f == "no_valid_atoms"
                               for f in flags):
             return None, [*flags, "graph_invalid_no_3d"]
+
+        if method == "learned":
+            if placer is None:
+                raise ValueError("method='learned' requires a trained Graph3DPlacer")
+            # The graph is connected by construction (single fragment), so decode
+            # keeps every atom in type_idx order → learned coords align 1:1.
+            if mol.GetNumAtoms() != len(type_idx):
+                return mol, [*flags, "atom_count_mismatch_no_learned_3d"]
+            coords = placer.place(example, type_idx, bm, seed=seed)
+            conf = Chem.Conformer(mol.GetNumAtoms())
+            for i in range(mol.GetNumAtoms()):
+                conf.SetAtomPosition(i, Point3D(*(float(v) for v in coords[i])))
+            mol.RemoveAllConformers()
+            mol.AddConformer(conf, assignId=True)
+            return mol, [*flags, "learned_3d", "placed_in_pocket_frame"]
 
         molh = Chem.AddHs(mol)
         params = AllChem.ETKDGv3()
