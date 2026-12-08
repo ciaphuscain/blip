@@ -18,6 +18,9 @@ python -I scripts/show_env.py
 python -I -m pytest -q          # full suite: 186 passed
 ```
 
+For GPU machines, see [`gpu-setup.md`](gpu-setup.md): the CUDA torch install, the
+preflight check (`scripts/gpu_preflight.py`), and the GPU smoke tests.
+
 ## 2. Zero-data demo (start here)
 
 Runs the entire generate→evaluate stack on synthetic pockets in seconds — no

@@ -133,9 +133,9 @@ class _GraphEncoder(nn.Module):
         """elems: list of GEN-element indices; bonds: (k,k) int bond-type matrix.
         Returns node embeddings (k,d) and graph embedding (d,)."""
         k = len(elems)
+        dev = self.empty.device                                    # all tensors on one device
         if k == 0:
-            return torch.zeros(0, self.empty.numel()), self.empty
-        dev = self.empty.device
+            return torch.zeros(0, self.empty.numel(), device=dev), self.empty
         h = self.elem_emb(torch.tensor(elems, device=dev))         # (k,d)
         if k > 1:
             bt = torch.tensor(bonds, device=dev, dtype=torch.long)  # (k,k)
