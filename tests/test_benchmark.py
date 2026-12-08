@@ -50,8 +50,11 @@ def test_score_samples_emits_full_metric_family_and_graph_is_connected():
     for k in _METRICS:
         assert k in m, k
     assert m["n_samples"] == 6
-    # graph-first connectivity is a construction guarantee
-    assert m["connected_rate"] == 1.0
+    # Graph-first connectivity is a construction guarantee: EVERY valid draw is a single
+    # connected fragment. (An empty draw — the generator may STOP at step 0, more likely
+    # under the short training used here — is invalid, not a fragmented molecule, so the
+    # guarantee is "connected == valid", not "connected == all draws".)
+    assert m["connected_rate"] == m["valid_rate"]
     assert 0.0 <= m["valid_rate"] <= 1.0
 
 
