@@ -1,0 +1,264 @@
+{
+  "experiment": "Part B step 2: reranking baseline (selection, not learned generation)",
+  "checkpoint": "data/bg-gate/graphgen-cpu-300.pt",
+  "dataset": {
+    "cache": "data/m12/cache.pkl",
+    "n_test_pockets": 17,
+    "split": "scaffold-cold"
+  },
+  "config": {
+    "pool_per_pocket": 32,
+    "k": 5,
+    "seed": 0,
+    "criteria": {
+      "min_qed": 0.5,
+      "max_sa": 4.0,
+      "allow_pains": false,
+      "require_ro5": true,
+      "require_connected": true
+    }
+  },
+  "aggregate": {
+    "pool_draws": 544,
+    "pool_pass_rate": 0.0938,
+    "top_k_candidates": 85,
+    "top_k_pass_rate": 0.4588
+  },
+  "per_pocket": [
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.1562,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.498,
+        "sa_median": 4.88,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.6
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.125,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.387,
+        "sa_median": 2.98,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.6
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.0312,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.381,
+        "sa_median": 6.27,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.2
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.0938,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.471,
+        "sa_median": 6.08,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.6
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.0938,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.309,
+        "sa_median": 2.31,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.4
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.125,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.387,
+        "sa_median": 2.35,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.8
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.0625,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.402,
+        "sa_median": 2.31,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.4
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.0938,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.384,
+        "sa_median": 2.37,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.4
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.125,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.385,
+        "sa_median": 2.37,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.6
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.0938,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.395,
+        "sa_median": 2.35,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.6
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.125,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.408,
+        "sa_median": 2.56,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.4
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.0312,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.43,
+        "sa_median": 4.29,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.2
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.125,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.378,
+        "sa_median": 2.37,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.6
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.1562,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.416,
+        "sa_median": 2.9,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.6
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.125,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.39,
+        "sa_median": 2.55,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.6
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.0312,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.358,
+        "sa_median": 5.54,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.2
+    },
+    {
+      "pocket": null,
+      "pool": {
+        "n": 32,
+        "pass_rate": 0.0,
+        "valid_connected_rate": 1.0,
+        "qed_median": 0.378,
+        "sa_median": 6.62,
+        "sa_unavailable": 0
+      },
+      "top_k": 5,
+      "top_k_pass_rate": 0.0
+    }
+  ],
+  "compute": {
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.13.18",
+    "torch_available": true,
+    "cuda_available": false,
+    "mps_available": false,
+    "resolved_auto_device": "cpu",
+    "cpu_count": 4,
+    "torch_version": "2.15.0+cu132"
+  },
+  "not_a_convergence_run": true,
+  "caveat": "Top-k is selected from the same generator's pool by the criteria-aligned composite. The difference between top-k and pool rates describes the ranking, not an improvement in the generator."
+}
